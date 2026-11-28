@@ -161,7 +161,7 @@ body {
 }
 
 /* =================================
-   HỘP THOẠI CHỌN NHẠC
+   POPUP LỰA CHỌN NHẠC
 ================================= */
 
 #music-popup {
@@ -172,19 +172,91 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background: rgba(0,0,0,.75);
+    background: rgba(0,5,18,.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
-.popup-content {
+.music-card {
     width: 100%;
-    max-width: 350px;
-    padding: 28px 20px;
+    max-width: 360px;
+    padding: 27px 19px;
     text-align: center;
+    color: white;
+    border: 1px solid rgba(80,180,255,.45);
+    border-radius: 22px;
+    background: linear-gradient(145deg,#102c50,#061326);
+    box-shadow: 0 0 35px rgba(0,140,255,.22);
+    animation: popupIn .5s ease both;
+}
+
+.music-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,145,255,.18);
     border: 1px solid rgba(100,190,255,.5);
-    border-radius: 18px;
-    background: #08182d;
-    box-shadow: 0 0 30px rgba(0,130,255,.2);
-    animation: popupIn .4s ease both;
+    font-size: 27px;
+    animation: musicPulse 2s infinite;
+}
+
+.music-card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.music-card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #c7ddf6;
+}
+
+.popup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.popup-buttons button {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 25px;
+    border: 1px solid rgba(120,200,255,.5);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#yes-button {
+    background: linear-gradient(135deg,#087acb,#164a91);
+}
+
+#no-button {
+    background: rgba(255,255,255,.08);
+}
+
+.popup-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0,145,255,.2);
+}
+
+.popup-buttons button:active {
+    transform: scale(.96);
+}
+
+.music-signature {
+    margin-top: 20px;
+    font-size: 9px;
+    color: #91bde8;
+    letter-spacing: 1px;
 }
 
 @keyframes popupIn {
@@ -198,40 +270,13 @@ body {
     }
 }
 
-.popup-content h2 {
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.popup-content p {
-    color: #c8d9ed;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-.popup-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.popup-actions button {
-    padding: 11px 25px;
-    border: none;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-#yes-button {
-    background: #0788e8;
-    color: white;
-}
-
-#no-button {
-    background: #26374c;
-    color: white;
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0,145,255,.2);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(0,145,255,0);
+    }
 }
 
 /* =================================
@@ -815,6 +860,11 @@ footer {
         font-size: 10px;
         padding: 9px 12px;
     }
+
+    .music-card {
+        max-width: 360px;
+        padding: 25px 18px;
+    }
 }
 
 @media(max-width:340px) {
@@ -837,6 +887,11 @@ footer {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
+    }
+
+    .music-card,
+    .music-icon {
+        animation: none;
     }
 }
 </style>
@@ -867,13 +922,9 @@ footer {
 <div id="welcome-screen">
 
     <video id="welcome-video" autoplay muted loop playsinline>
-
         <source
-
             src="https://www.image2url.com/r2/default/videos/1795797257691-3ddd03d4-da01-49fd-a5df-c30228d30fc0.mp4"
-
             type="video/mp4">
-
     </video>
 
     <div class="welcome-overlay"></div>
@@ -881,47 +932,32 @@ footer {
     <div class="welcome-content">
 
         <img
-
             class="welcome-avatar"
-
             src="https://cdn.upanhlaylink.com/i/7KlbleXR.png"
-
             alt="Ảnh đại diện">
 
         <h2 class="welcome-title">
-
             WELCOME TO MY WEBSITE
-
         </h2>
 
         <h1 class="welcome-name">
-
             Nguyen Le Thanh Loc
-
         </h1>
 
         <p class="welcome-subtitle">
-
             Personal Website • TP. Huế
-
         </p>
 
         <p class="welcome-description">
-
             I know a little bit about information technology. 📌
-
         </p>
 
         <button class="enter-button" id="enter-button" type="button">
-
             TRUY CẬP WEBSITE →
-
         </button>
 
         <div class="welcome-footer">
-
             WELCOME • EXPLORE • ENJOY
-
         </div>
 
     </div>
@@ -929,34 +965,41 @@ footer {
 </div>
 
 <!-- =================================
-
-     HỘP THOẠI LỰA CHỌN NHẠC
-
+     POPUP LỰA CHỌN NHẠC
 ================================= -->
 
 <div id="music-popup">
 
-    <div class="popup-content">
+    <div class="music-card">
 
-        <h2>🎵 BẬT NHẠC WEBSITE?</h2>
+        <div class="music-icon">♫</div>
+
+        <h2>WELCOME TO MY WEBSITE</h2>
 
         <p>
-
             Bạn có muốn bật nhạc nền khi truy cập website không?
-
         </p>
 
-        <div class="popup-actions">
+        <div class="popup-buttons">
 
-            <button id="yes-button" type="button">CÓ</button>
+            <button id="yes-button" type="button">
+                ♫ CÓ, BẬT NHẠC
+            </button>
 
-            <button id="no-button" type="button">KHÔNG</button>
+            <button id="no-button" type="button">
+                KHÔNG, CẢM ƠN
+            </button>
 
+        </div>
+
+        <div class="music-signature">
+            ENJOY YOUR EXPERIENCE
         </div>
 
     </div>
 
 </div>
+
 <!-- =================================
      NỀN WEBSITE CHÍNH
 ================================= -->
@@ -972,8 +1015,6 @@ footer {
 <main id="main-website">
 
 <div class="container" id="top">
-
-    <!-- PROFILE HEADER -->
 
     <header class="profile-header">
 
@@ -1002,8 +1043,6 @@ footer {
 
     </header>
 
-    <!-- NAVIGATION -->
-
     <nav class="navigation">
         <a href="#about">ABOUT ME</a>
         <a href="#information">INFORMATION</a>
@@ -1011,8 +1050,6 @@ footer {
         <a href="#skills">SKILLS</a>
         <a href="#goals">MY GOALS</a>
     </nav>
-
-    <!-- ABOUT ME -->
 
     <section class="section-card" id="about">
 
@@ -1039,8 +1076,6 @@ footer {
         </p>
 
     </section>
-
-    <!-- PERSONAL INFORMATION -->
 
     <section class="section-card" id="information">
 
@@ -1074,8 +1109,6 @@ footer {
 
     </section>
 
-    <!-- INTERESTS -->
-
     <section class="section-card" id="interests">
 
         <h2 class="section-title">
@@ -1107,8 +1140,6 @@ footer {
         </div>
 
     </section>
-
-    <!-- SKILLS -->
 
     <section class="section-card" id="skills">
 
@@ -1162,8 +1193,6 @@ footer {
 
     </section>
 
-    <!-- GOALS -->
-
     <section class="section-card" id="goals">
 
         <h2 class="section-title">
@@ -1196,8 +1225,6 @@ footer {
 
     </section>
 
-    <!-- ENDING -->
-
     <section class="ending">
 
         <h2>THANK YOU FOR VISITING</h2>
@@ -1212,13 +1239,11 @@ footer {
             WELCOME • EXPLORE • ENJOY
         </div>
 
-        <a href="#welcome-screen" class="back-home" id="back-home">
+        <a href="#top" class="back-home" id="back-home">
             ↑ QUAY LẠI ĐẦU TRANG
         </a>
 
     </section>
-
-    <!-- FOOTER -->
 
     <footer>
         © 2026 Nguyen Le Thanh Loc
@@ -1236,8 +1261,6 @@ footer {
 <button class="music-control" id="music-button" type="button">
     ♫ BẬT NHẠC
 </button>
-
-<!-- BACK TO TOP -->
 
 <a href="#top" class="back-top" id="back-top" aria-label="Lên đầu trang">
     ↑
@@ -1292,17 +1315,6 @@ function startWelcomeMusic() {
 
 }
 
-/* Trình duyệt có thể chặn autoplay có âm thanh.
-   Người dùng có thể tương tác để thử phát lại. */
-
-document.addEventListener("pointerdown", function retryWelcomeMusic() {
-
-    if (!enteredWebsite && welcomeMusic.paused) {
-        startWelcomeMusic();
-    }
-
-}, { once: true });
-
 /* Thử phát nhạc mở đầu */
 
 startWelcomeMusic();
@@ -1331,138 +1343,7 @@ function stopWelcomeMusic() {
 }
 
 /* =================================
-   6. MỞ WEBSITE CHÍNH
-================================= */
-
-function openWebsite() {
-
-    if (enteredWebsite) return;
-
-    enteredWebsite = true;
-
-    stopWelcomeMusic();
-
-    welcomeScreen.classList.add("hide");
-
-    popup.style.display = "none";
-
-    mainWebsite.style.display = "block";
-
-    requestAnimationFrame(() => {
-        mainWebsite.classList.add("show");
-    });
-
-    musicButton.style.display = "block";
-    backTop.style.display = "flex";
-
-    welcomeVideo.pause();
-
-    updateMusicButton();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "instant"
-    });
-
-    /* Hiển thị các phần nội dung */
-    sections.forEach(section => {
-        observer
-            ? observer.observe(section)
-            : section.classList.add("visible");
-    });
-
-}
-
-/* =================================
-   7. NÚT TRUY CẬP WEBSITE
-================================= */
-
-enterButton.addEventListener("click", () => {
-
-    stopWelcomeMusic();
-
-    popup.style.display = "flex";
-
-});
-
-/* =================================
-   8. CHỌN CÓ BẬT NHẠC
-================================= */
-
-yesButton.addEventListener("click", async () => {
-
-    stopWelcomeMusic();
-
-    mainMusic.volume = 0.7;
-
-    openWebsite();
-
-    try {
-
-        await mainMusic.play();
-
-    } catch (error) {
-
-        console.log("Không thể phát nhạc website:", error);
-
-    }
-
-    updateMusicButton();
-
-});
-
-/* =================================
-   9. CHỌN KHÔNG BẬT NHẠC
-================================= */
-
-noButton.addEventListener("click", () => {
-
-    stopWelcomeMusic();
-
-    mainMusic.pause();
-    mainMusic.currentTime = 0;
-
-    openWebsite();
-
-    updateMusicButton();
-
-});
-
-/* =================================
-   10. NÚT BẬT / TẮT NHẠC
-================================= */
-
-musicButton.addEventListener("click", async () => {
-
-    if (mainMusic.paused) {
-
-        mainMusic.volume = 0.7;
-
-        try {
-
-            await mainMusic.play();
-
-        } catch (error) {
-
-            console.log("Không thể phát nhạc:", error);
-
-        }
-
-    } else {
-
-        mainMusic.pause();
-
-    }
-
-    updateMusicButton();
-
-});
-
-mainMusic.addEventListener("play", updateMusicButton);
-mainMusic.addEventListener("pause", updateMusicButton);
-
-/* =================================
-   11. HIỆU ỨNG CUỘN TRANG
+   6. HIỆU ỨNG CUỘN TRANG
 ================================= */
 
 const sections = document.querySelectorAll(".section-card");
@@ -1496,6 +1377,143 @@ if ("IntersectionObserver" in window) {
     });
 
 }
+
+/* =================================
+   7. MỞ WEBSITE CHÍNH
+================================= */
+
+function openWebsite() {
+
+    if (enteredWebsite) return;
+
+    enteredWebsite = true;
+
+    stopWelcomeMusic();
+
+    welcomeScreen.classList.add("hide");
+
+    popup.style.display = "none";
+
+    mainWebsite.style.display = "block";
+
+    requestAnimationFrame(() => {
+        mainWebsite.classList.add("show");
+    });
+
+    musicButton.style.display = "block";
+    backTop.style.display = "flex";
+
+    welcomeVideo.pause();
+
+    updateMusicButton();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    sections.forEach(section => {
+
+        if (observer) {
+            observer.observe(section);
+        } else {
+            section.classList.add("visible");
+        }
+
+    });
+
+}
+
+/* =================================
+   8. NÚT TRUY CẬP WEBSITE
+================================= */
+
+enterButton.addEventListener("click", () => {
+
+    stopWelcomeMusic();
+
+    popup.style.display = "flex";
+
+});
+
+/* =================================
+   9. CHỌN CÓ BẬT NHẠC
+================================= */
+
+yesButton.addEventListener("click", async () => {
+
+    stopWelcomeMusic();
+
+    mainMusic.volume = 0.7;
+
+    /* Gọi play trực tiếp từ thao tác nhấn nút */
+    const playPromise = mainMusic.play();
+
+    openWebsite();
+
+    try {
+
+        await playPromise;
+
+    } catch (error) {
+
+        console.log("Không thể phát nhạc website:", error);
+
+    }
+
+    updateMusicButton();
+
+});
+
+/* =================================
+   10. CHỌN KHÔNG BẬT NHẠC
+================================= */
+
+noButton.addEventListener("click", () => {
+
+    stopWelcomeMusic();
+
+    mainMusic.pause();
+    mainMusic.currentTime = 0;
+
+    openWebsite();
+
+    updateMusicButton();
+
+});
+
+/* =================================
+   11. NÚT BẬT / TẮT NHẠC
+================================= */
+
+musicButton.addEventListener("click", async () => {
+
+    if (mainMusic.paused) {
+
+        mainMusic.volume = 0.7;
+
+        try {
+
+            await mainMusic.play();
+
+        } catch (error) {
+
+            console.log("Không thể phát nhạc:", error);
+
+        }
+
+    } else {
+
+        mainMusic.pause();
+
+    }
+
+    updateMusicButton();
+
+});
+
+mainMusic.addEventListener("play", updateMusicButton);
+mainMusic.addEventListener("pause", updateMusicButton);
 
 /* =================================
    12. NÚT QUAY LẠI ĐẦU TRANG

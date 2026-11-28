@@ -864,19 +864,9 @@ footer {
      MÀN HÌNH CHÀO MỪNG
 ================================= -->
 
-<section id="welcome-screen">
+<div id="welcome-screen">
 
-    <video id="welcome-video"
-
-           autoplay
-
-           muted
-
-           loop
-
-           playsinline
-
-           preload="auto">
+    <video id="welcome-video" autoplay muted loop playsinline>
 
         <source
 
@@ -892,29 +882,29 @@ footer {
 
         <img
 
-            class="avatar"
+            class="welcome-avatar"
 
             src="https://cdn.upanhlaylink.com/i/7KlbleXR.png"
 
-            alt="Avatar Nguyen Le Thanh Loc">
+            alt="Ảnh đại diện">
 
-        <h1 class="welcome-title">
+        <h2 class="welcome-title">
 
             WELCOME TO MY WEBSITE
 
-        </h1>
+        </h2>
 
-        <div class="welcome-name">
+        <h1 class="welcome-name">
 
             Nguyen Le Thanh Loc
 
-        </div>
+        </h1>
 
-        <div class="welcome-subtitle">
+        <p class="welcome-subtitle">
 
             Personal Website • TP. Huế
 
-        </div>
+        </p>
 
         <p class="welcome-description">
 
@@ -922,7 +912,7 @@ footer {
 
         </p>
 
-        <button id="enter-button">
+        <button class="enter-button" id="enter-button" type="button">
 
             TRUY CẬP WEBSITE →
 
@@ -936,17 +926,19 @@ footer {
 
     </div>
 
-</section>
+</div>
 
-<!-- POPUP CHỌN NHẠC -->
+<!-- =================================
 
-<div id="site-music-popup">
+     HỘP THOẠI LỰA CHỌN NHẠC
 
-    <div class="music-card">
+================================= -->
 
-        <div class="music-icon">♫</div>
+<div id="music-popup">
 
-        <h2>WELCOME TO MY WEBSITE</h2>
+    <div class="popup-content">
+
+        <h2>🎵 BẬT NHẠC WEBSITE?</h2>
 
         <p>
 
@@ -954,25 +946,11 @@ footer {
 
         </p>
 
-        <div class="music-actions">
+        <div class="popup-actions">
 
-            <button id="site-music-yes">
+            <button id="yes-button" type="button">CÓ</button>
 
-                ♫ CÓ, BẬT NHẠC
-
-            </button>
-
-            <button id="site-music-no">
-
-                KHÔNG, CẢM ƠN
-
-            </button>
-
-        </div>
-
-        <div class="music-signature">
-
-            NGUYEN LE THANH LOC
+            <button id="no-button" type="button">KHÔNG</button>
 
         </div>
 

@@ -1,0 +1,1511 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061326">
+<meta name="description" content="Personal Website - Nguyen Le Thanh Loc">
+
+<title>Nguyen Le Thanh Loc | Personal Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #16a8ff;
+    --light-blue: #8bd8ff;
+    --white: #ffffff;
+    --text: rgba(255,255,255,.84);
+    --glass: rgba(5,18,38,.72);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+    background: #030b18;
+    overflow-x: hidden;
+}
+
+/* =================================
+   MÀN HÌNH CHÀO MỪNG
+================================= */
+
+#welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #020817;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#welcome-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.welcome-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,5,18,.58);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    padding: 25px 18px;
+    margin: 15px;
+    text-align: center;
+    transform: translateY(50px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    background: rgba(5,15,32,.48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(0,150,255,.15);
+    animation: welcomeIn 1.2s ease both;
+}
+
+.welcome-avatar {
+    display: block;
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(101,202,255,.65);
+    opacity: 1;
+    filter: none;
+    box-shadow: 0 0 12px rgba(0,180,255,.2);
+    margin: 0 auto 12px;
+}
+
+.welcome-title {
+    font-size: clamp(12px,3.8vw,25px);
+    white-space: nowrap;
+    letter-spacing: .5px;
+    color: #fff;
+    text-shadow: 0 0 15px #159dff;
+    margin-bottom: 12px;
+}
+
+.welcome-name {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.welcome-subtitle,
+.welcome-description {
+    color: #d5eaff;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.enter-button {
+    margin-top: 15px;
+    padding: 13px 25px;
+    border: 1px solid #54c5ff;
+    border-radius: 30px;
+    background: rgba(0,130,255,.2);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter-button:hover {
+    background: #087ed5;
+    box-shadow: 0 0 20px #087ed5;
+    transform: translateY(-3px);
+}
+
+.welcome-footer {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a9dfff;
+}
+
+@keyframes welcomeIn {
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(50px) scale(1);
+    }
+}
+
+/* =================================
+   HỘP THOẠI CHỌN NHẠC
+================================= */
+
+#music-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,.75);
+}
+
+.popup-content {
+    width: 100%;
+    max-width: 350px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(100,190,255,.5);
+    border-radius: 18px;
+    background: #08182d;
+    box-shadow: 0 0 30px rgba(0,130,255,.2);
+    animation: popupIn .4s ease both;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.popup-content h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.popup-content p {
+    color: #c8d9ed;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.popup-actions button {
+    padding: 11px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#yes-button {
+    background: #0788e8;
+    color: white;
+}
+
+#no-button {
+    background: #26374c;
+    color: white;
+}
+
+/* =================================
+   NỀN WEBSITE CHÍNH
+================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        linear-gradient(
+            rgba(2,9,23,.72),
+            rgba(2,9,23,.87)
+        ),
+        url("https://cdn.upanhlaylink.com/i/KnhsX1eh.jpeg")
+        center center / cover no-repeat;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 15%,
+        rgba(0,135,255,.15),
+        transparent 48%
+    );
+}
+
+.glow {
+    position: fixed;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(0,135,255,.12);
+    filter: blur(90px);
+    z-index: -2;
+    pointer-events: none;
+}
+
+.glow-one {
+    top: 10%;
+    left: -120px;
+}
+
+.glow-two {
+    right: -120px;
+    bottom: 10%;
+}
+
+/* =================================
+   WEBSITE CHÍNH
+================================= */
+
+#main-website {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#main-website.show {
+    display: block;
+    opacity: 1;
+}
+
+.container {
+    width: min(900px,92%);
+    margin: auto;
+    padding: 82px 0 35px;
+}
+
+/* =================================
+   NHẠC
+================================= */
+
+#background-music {
+    display: none;
+}
+
+.music-control {
+    display: none;
+    position: fixed;
+    top: 16px;
+    right: 15px;
+    z-index: 20;
+    padding: 10px 15px;
+    border: 1px solid rgba(100,200,255,.4);
+    border-radius: 30px;
+    background: rgba(3,18,38,.9);
+    color: white;
+    font-size: 11px;
+    letter-spacing: .5px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0,140,255,.18);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-control:hover {
+    background: rgba(0,105,190,.75);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   PROFILE
+================================= */
+
+.profile-header {
+    text-align: center;
+    padding: 32px 20px;
+    border: 1px solid rgba(115,194,255,.23);
+    border-radius: 22px;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 0 35px rgba(0,100,200,.12);
+    animation: fadeUp .9s ease both;
+}
+
+.profile-avatar {
+    width: 112px;
+    height: 112px;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    border: 2px solid rgba(90,190,255,.8);
+    box-shadow: 0 0 25px rgba(0,155,255,.28);
+}
+
+.profile-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--light-blue);
+    margin-bottom: 13px;
+}
+
+.profile-name {
+    font-size: clamp(20px,5vw,31px);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(0,145,255,.5);
+}
+
+.profile-location {
+    color: var(--light-blue);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.profile-intro {
+    max-width: 570px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 23px 0;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: white;
+    font-size: 10px;
+    padding: 9px 13px;
+    border: 1px solid rgba(100,190,255,.25);
+    border-radius: 20px;
+    background: rgba(4,20,42,.8);
+    transition: .3s;
+}
+
+.navigation a:hover {
+    background: rgba(0,120,220,.4);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   SECTIONS
+================================= */
+
+.section-card {
+    padding: 25px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(115,194,255,.19);
+    border-radius: 18px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    scroll-margin-top: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.section-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--light-blue);
+    margin-bottom: 19px;
+}
+
+.section-title span {
+    color: rgba(100,190,255,.5);
+    font-size: 11px;
+    margin-right: 8px;
+}
+
+.section-text {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text);
+}
+
+/* =================================
+   INFORMATION
+================================= */
+
+.info-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.info-item {
+    padding: 15px;
+    border: 1px solid rgba(100,190,255,.15);
+    border-radius: 12px;
+    background: rgba(0,20,45,.4);
+}
+
+.info-label {
+    font-size: 10px;
+    color: var(--light-blue);
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+
+.info-value {
+    font-size: 13px;
+    color: white;
+    line-height: 1.5;
+}
+
+/* =================================
+   INTERESTS
+================================= */
+
+.interest-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.interest-item {
+    padding: 17px 13px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid rgba(100,190,255,.18);
+    background: rgba(0,25,55,.4);
+    transition: .3s;
+}
+
+.interest-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    box-shadow: 0 0 15px rgba(0,145,255,.12);
+}
+
+.interest-icon {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.interest-item p {
+    font-size: 12px;
+    color: white;
+}
+
+/* =================================
+   SKILLS
+================================= */
+
+.skill {
+    margin-bottom: 19px;
+}
+
+.skill:last-child {
+    margin-bottom: 0;
+}
+
+.skill-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.skill-heading span:last-child {
+    color: var(--light-blue);
+}
+
+.skill-bar {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.1);
+}
+
+.skill-progress {
+    height: 100%;
+    width: var(--progress);
+    border-radius: 20px;
+    background: linear-gradient(90deg,#0878d9,#4acaff);
+    box-shadow: 0 0 12px rgba(0,150,255,.4);
+    animation: growBar 1.5s ease both;
+}
+
+.skill-note {
+    margin-top: 15px;
+    font-size: 10px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.55);
+}
+
+/* =================================
+   GOALS
+================================= */
+
+.goal-list {
+    list-style: none;
+}
+
+.goal-list li {
+    position: relative;
+    padding: 12px 12px 12px 28px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+    background: rgba(0,25,55,.38);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.goal-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 11px;
+    color: var(--light-blue);
+}
+
+/* =================================
+   ENDING
+================================= */
+
+.ending {
+    padding: 38px 20px;
+    text-align: center;
+    border: 1px solid rgba(100,190,255,.2);
+    border-radius: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-top: 25px;
+}
+
+.ending h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--light-blue);
+    margin-bottom: 14px;
+    text-shadow: 0 0 15px rgba(0,145,255,.45);
+}
+
+.ending p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.ending-signature {
+    margin-top: 22px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(150,210,255,.7);
+}
+
+/* =================================
+   BACK HOME
+================================= */
+
+.back-home {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: 1px solid rgba(100,190,255,.35);
+    border-radius: 25px;
+    color: white;
+    background: rgba(0,25,55,.5);
+    text-decoration: none;
+    font-size: 10px;
+    transition: .3s;
+}
+
+.back-home:hover {
+    background: rgba(0,120,220,.4);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 28px 10px 15px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.5);
+}
+
+/* =================================
+   BACK TO TOP
+================================= */
+
+.back-top {
+    position: fixed;
+    right: 17px;
+    bottom: 20px;
+    width: 39px;
+    height: 39px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(100,190,255,.4);
+    border-radius: 50%;
+    color: white;
+    background: rgba(3,20,43,.9);
+    text-decoration: none;
+    font-size: 18px;
+    z-index: 10;
+    transition: .3s;
+}
+
+.back-top:hover {
+    background: #087bdb;
+    transform: translateY(-4px);
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from { width: 0; }
+    to { width: var(--progress); }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width:600px) {
+
+    .welcome-content {
+        padding: 22px 13px;
+        transform: translateY(50px);
+    }
+
+    .welcome-avatar {
+        width: 68px;
+        height: 68px;
+    }
+
+    .welcome-title {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .welcome-name {
+        font-size: 16px;
+    }
+
+    .welcome-subtitle,
+    .welcome-description {
+        font-size: 11px;
+    }
+
+    .welcome-footer {
+        font-size: 8px;
+    }
+
+    .container {
+        width: 92%;
+        padding-top: 78px;
+    }
+
+    .profile-header {
+        padding: 27px 15px;
+    }
+
+    .profile-avatar {
+        width: 95px;
+        height: 95px;
+    }
+
+    .profile-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .profile-intro {
+        font-size: 12px;
+    }
+
+    .section-card {
+        padding: 20px 16px;
+    }
+
+    .section-title {
+        font-size: 13px;
+    }
+
+    .info-list,
+    .interest-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .info-item {
+        padding: 12px 10px;
+    }
+
+    .info-value {
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 7px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .music-control {
+        top: 12px;
+        right: 12px;
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+}
+
+@media(max-width:340px) {
+    .welcome-title {
+        font-size: 11px;
+    }
+
+    .welcome-name {
+        font-size: 15px;
+    }
+
+    .info-list,
+    .interest-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     NHẠC MỞ ĐẦU
+================================= -->
+
+<audio id="welcome-music" loop preload="auto">
+    <source src="https://files.catbox.moe/bhcgr8.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =================================
+     NHẠC WEBSITE CHÍNH
+================================= -->
+
+<audio id="background-music" loop preload="none">
+    <source src="https://files.catbox.moe/mowxk1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =================================
+     MÀN HÌNH CHÀO MỪNG
+================================= -->
+
+<div id="welcome-screen">
+
+    <video id="welcome-video" autoplay muted loop playsinline>
+        <source
+            src="https://www.image2url.com/r2/default/videos/1795797257691-3ddd03d4-da01-49fd-a5df-c30228d30fc0.mp4"
+            type="video/mp4">
+    </video>
+
+    <div class="welcome-overlay"></div>
+
+    <div class="welcome-content">
+
+        <img
+            class="welcome-avatar"
+            src="https://cdn.upanhlaylink.com/i/7KlbleXR.png"
+            alt="Ảnh đại diện">
+
+        <h2 class="welcome-title">
+            WELCOME TO MY WEBSITE
+        </h2>
+
+        <h1 class="welcome-name">
+            Nguyen Le Thanh Loc
+        </h1>
+
+        <p class="welcome-subtitle">
+            Personal Website • TP. Huế
+        </p>
+
+        <p class="welcome-description">
+            I know a little bit about information technology. 📌
+        </p>
+
+        <button class="enter-button" id="enter-button" type="button">
+            TRUY CẬP WEBSITE →
+        </button>
+
+        <div class="welcome-footer">
+            WELCOME • EXPLORE • ENJOY
+        </div>
+
+    </div>
+</div>
+
+<!-- =================================
+     HỘP THOẠI LỰA CHỌN NHẠC
+================================= -->
+
+<div id="music-popup">
+    <div class="popup-content">
+
+        <h2>🎵 BẬT NHẠC WEBSITE?</h2>
+
+        <p>
+            Bạn có muốn bật nhạc nền khi truy cập website không?
+        </p>
+
+        <div class="popup-actions">
+            <button id="yes-button" type="button">CÓ</button>
+            <button id="no-button" type="button">KHÔNG</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- =================================
+     NỀN WEBSITE CHÍNH
+================================= -->
+
+<div class="background"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<!-- =================================
+     WEBSITE CHÍNH
+================================= -->
+
+<main id="main-website">
+
+<div class="container" id="top">
+
+    <!-- PROFILE HEADER -->
+
+    <header class="profile-header">
+
+        <img
+            class="profile-avatar"
+            src="https://cdn.upanhlaylink.com/i/7KlbleXR.png"
+            alt="Avatar Nguyen Le Thanh Loc">
+
+        <div class="profile-label">
+            PERSONAL WEBSITE
+        </div>
+
+        <h1 class="profile-name">
+            NGUYEN LE THANH LOC
+        </h1>
+
+        <div class="profile-location">
+            TP. Huế • Việt Nam
+        </div>
+
+        <p class="profile-intro">
+            Chào mừng bạn đến với website cá nhân của tôi.
+            Đây là nơi chia sẻ đôi nét về bản thân, sở thích,
+            những điều tôi đang học hỏi và định hướng trong tương lai.
+        </p>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+        <a href="#about">ABOUT ME</a>
+        <a href="#information">INFORMATION</a>
+        <a href="#interests">INTERESTS</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#goals">MY GOALS</a>
+    </nav>
+
+    <!-- ABOUT ME -->
+
+    <section class="section-card" id="about">
+
+        <h2 class="section-title">
+            <span>01 /</span> ABOUT ME
+        </h2>
+
+        <p class="section-text">
+            Xin chào! Tôi là Nguyen Le Thanh Loc, hiện đang sinh sống
+            tại thành phố Huế, Việt Nam.
+
+            <br><br>
+
+            Tôi là người có sự quan tâm đến công nghệ thông tin,
+            đặc biệt là thiết kế website, giao diện kỹ thuật số
+            và những ứng dụng công nghệ trong cuộc sống.
+
+            <br><br>
+
+            Tôi biết một chút về công nghệ thông tin và luôn muốn
+            tìm hiểu thêm những kiến thức mới. Đối với tôi, mỗi
+            trải nghiệm đều là cơ hội để học hỏi, hoàn thiện bản thân
+            và phát triển những khả năng của mình.
+        </p>
+
+    </section>
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="section-card" id="information">
+
+        <h2 class="section-title">
+            <span>02 /</span> PERSONAL INFORMATION
+        </h2>
+
+        <div class="info-list">
+
+            <div class="info-item">
+                <div class="info-label">FULL NAME</div>
+                <div class="info-value">Nguyen Le Thanh Loc</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">LOCATION</div>
+                <div class="info-value">TP. Huế, Việt Nam</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">INTEREST</div>
+                <div class="info-value">Technology & Design</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">DIRECTION</div>
+                <div class="info-value">Learning & Development</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERESTS -->
+
+    <section class="section-card" id="interests">
+
+        <h2 class="section-title">
+            <span>03 /</span> MY INTERESTS
+        </h2>
+
+        <div class="interest-list">
+
+            <div class="interest-item">
+                <span class="interest-icon">💻</span>
+                <p>Information Technology</p>
+            </div>
+
+            <div class="interest-item">
+                <span class="interest-icon">🎵</span>
+                <p>Music</p>
+            </div>
+
+            <div class="interest-item">
+                <span class="interest-icon">🎨</span>
+                <p>Graphic Design</p>
+            </div>
+
+            <div class="interest-item">
+                <span class="interest-icon">🌐</span>
+                <p>Digital Technology</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="section-card" id="skills">
+
+        <h2 class="section-title">
+            <span>04 /</span> MY SKILLS
+        </h2>
+
+        <div class="skill">
+
+            <div class="skill-heading">
+                <span>HTML</span>
+                <span>60%</span>
+            </div>
+
+            <div class="skill-bar">
+                <div class="skill-progress" style="--progress:60%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill">
+
+            <div class="skill-heading">
+                <span>CSS</span>
+                <span>50%</span>
+            </div>
+
+            <div class="skill-bar">
+                <div class="skill-progress" style="--progress:50%"></div>
+            </div>
+
+        </div>
+
+        <div class="skill">
+
+            <div class="skill-heading">
+                <span>Information Technology</span>
+                <span>55%</span>
+            </div>
+
+            <div class="skill-bar">
+                <div class="skill-progress" style="--progress:55%"></div>
+            </div>
+
+        </div>
+
+        <p class="skill-note">
+            Các tỷ lệ trên chỉ là mức tự đánh giá minh họa,
+            không phải kết quả kiểm tra chuyên môn.
+        </p>
+
+    </section>
+
+    <!-- GOALS -->
+
+    <section class="section-card" id="goals">
+
+        <h2 class="section-title">
+            <span>05 /</span> MY GOALS
+        </h2>
+
+        <ul class="goal-list">
+
+            <li>
+                Không ngừng học hỏi và trau dồi kiến thức mới.
+            </li>
+
+            <li>
+                Nâng cao hiểu biết về công nghệ thông tin.
+            </li>
+
+            <li>
+                Tìm hiểu và phát triển kỹ năng thiết kế website.
+            </li>
+
+            <li>
+                Tích lũy thêm kinh nghiệm thông qua thực hành.
+            </li>
+
+            <li>
+                Hoàn thiện bản thân và xây dựng định hướng tương lai.
+            </li>
+
+        </ul>
+
+    </section>
+
+    <!-- ENDING -->
+
+    <section class="ending">
+
+        <h2>THANK YOU FOR VISITING</h2>
+
+        <p>
+            Cảm ơn bạn đã dành thời gian ghé thăm website cá nhân
+            của tôi. Hy vọng bạn đã hiểu thêm một chút về tôi
+            thông qua những thông tin được chia sẻ tại đây.
+        </p>
+
+        <div class="ending-signature">
+            WELCOME • EXPLORE • ENJOY
+        </div>
+
+        <a href="#welcome-screen" class="back-home" id="back-home">
+            ↑ QUAY LẠI ĐẦU TRANG
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Nguyen Le Thanh Loc
+        <br>
+        PERSONAL WEBSITE • TP. HUẾ
+    </footer>
+
+</div>
+</main>
+
+<!-- =================================
+     NÚT ĐIỀU KHIỂN NHẠC
+================================= -->
+
+<button class="music-control" id="music-button" type="button">
+    ♫ BẬT NHẠC
+</button>
+
+<!-- BACK TO TOP -->
+
+<a href="#top" class="back-top" id="back-top" aria-label="Lên đầu trang">
+    ↑
+</a>
+
+<script>
+"use strict";
+
+/* =================================
+   1. LẤY CÁC PHẦN TỬ
+================================= */
+
+const welcomeScreen = document.getElementById("welcome-screen");
+const welcomeVideo = document.getElementById("welcome-video");
+const popup = document.getElementById("music-popup");
+const mainWebsite = document.getElementById("main-website");
+
+const enterButton = document.getElementById("enter-button");
+const yesButton = document.getElementById("yes-button");
+const noButton = document.getElementById("no-button");
+
+const welcomeMusic = document.getElementById("welcome-music");
+const mainMusic = document.getElementById("background-music");
+
+const musicButton = document.getElementById("music-button");
+const backTop = document.getElementById("back-top");
+const backHome = document.getElementById("back-home");
+
+let enteredWebsite = false;
+
+/* =================================
+   2. THIẾT LẬP ÂM LƯỢNG
+================================= */
+
+welcomeMusic.volume = 0.7;
+welcomeMusic.loop = true;
+
+mainMusic.volume = 0.7;
+mainMusic.loop = true;
+
+/* =================================
+   3. NHẠC MỞ ĐẦU
+================================= */
+
+function startWelcomeMusic() {
+
+    if (enteredWebsite) return;
+
+    welcomeMusic.play().catch(() => {
+        console.log("Trình duyệt đang chặn tự động phát nhạc.");
+    });
+
+}
+
+/* Trình duyệt có thể chặn autoplay có âm thanh.
+   Người dùng có thể tương tác để thử phát lại. */
+
+document.addEventListener("pointerdown", function retryWelcomeMusic() {
+
+    if (!enteredWebsite && welcomeMusic.paused) {
+        startWelcomeMusic();
+    }
+
+}, { once: true });
+
+/* Thử phát nhạc mở đầu */
+
+startWelcomeMusic();
+
+/* =================================
+   4. CẬP NHẬT NÚT NHẠC
+================================= */
+
+function updateMusicButton() {
+
+    musicButton.textContent = mainMusic.paused
+        ? "♫ BẬT NHẠC"
+        : "♫ TẮT NHẠC";
+
+}
+
+/* =================================
+   5. DỪNG NHẠC MỞ ĐẦU
+================================= */
+
+function stopWelcomeMusic() {
+
+    welcomeMusic.pause();
+    welcomeMusic.currentTime = 0;
+
+}
+
+/* =================================
+   6. MỞ WEBSITE CHÍNH
+================================= */
+
+function openWebsite() {
+
+    if (enteredWebsite) return;
+
+    enteredWebsite = true;
+
+    stopWelcomeMusic();
+
+    welcomeScreen.classList.add("hide");
+
+    popup.style.display = "none";
+
+    mainWebsite.style.display = "block";
+
+    requestAnimationFrame(() => {
+        mainWebsite.classList.add("show");
+    });
+
+    musicButton.style.display = "block";
+    backTop.style.display = "flex";
+
+    welcomeVideo.pause();
+
+    updateMusicButton();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    /* Hiển thị các phần nội dung */
+    sections.forEach(section => {
+        observer
+            ? observer.observe(section)
+            : section.classList.add("visible");
+    });
+
+}
+
+/* =================================
+   7. NÚT TRUY CẬP WEBSITE
+================================= */
+
+enterButton.addEventListener("click", () => {
+
+    stopWelcomeMusic();
+
+    popup.style.display = "flex";
+
+});
+
+/* =================================
+   8. CHỌN CÓ BẬT NHẠC
+================================= */
+
+yesButton.addEventListener("click", async () => {
+
+    stopWelcomeMusic();
+
+    mainMusic.volume = 0.7;
+
+    openWebsite();
+
+    try {
+
+        await mainMusic.play();
+
+    } catch (error) {
+
+        console.log("Không thể phát nhạc website:", error);
+
+    }
+
+    updateMusicButton();
+
+});
+
+/* =================================
+   9. CHỌN KHÔNG BẬT NHẠC
+================================= */
+
+noButton.addEventListener("click", () => {
+
+    stopWelcomeMusic();
+
+    mainMusic.pause();
+    mainMusic.currentTime = 0;
+
+    openWebsite();
+
+    updateMusicButton();
+
+});
+
+/* =================================
+   10. NÚT BẬT / TẮT NHẠC
+================================= */
+
+musicButton.addEventListener("click", async () => {
+
+    if (mainMusic.paused) {
+
+        mainMusic.volume = 0.7;
+
+        try {
+
+            await mainMusic.play();
+
+        } catch (error) {
+
+            console.log("Không thể phát nhạc:", error);
+
+        }
+
+    } else {
+
+        mainMusic.pause();
+
+    }
+
+    updateMusicButton();
+
+});
+
+mainMusic.addEventListener("play", updateMusicButton);
+mainMusic.addEventListener("pause", updateMusicButton);
+
+/* =================================
+   11. HIỆU ỨNG CUỘN TRANG
+================================= */
+
+const sections = document.querySelectorAll(".section-card");
+
+let observer = null;
+
+if ("IntersectionObserver" in window) {
+
+    observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+} else {
+
+    sections.forEach(section => {
+        section.classList.add("visible");
+    });
+
+}
+
+/* =================================
+   12. NÚT QUAY LẠI ĐẦU TRANG
+================================= */
+
+backHome.addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+/* =================================
+   13. NÚT LÊN ĐẦU TRANG
+================================= */
+
+backTop.addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+/* =================================
+   14. HOÀN TẤT
+================================= */
+
+updateMusicButton();
+
+</script>
+
+</body>
+</html>

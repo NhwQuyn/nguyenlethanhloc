@@ -1,5 +1,4 @@
-# For : Nguyen Le Thanh Loc 👤 
-
+# For : Nguyen Le Thanh Loc 👤 \n
 Form : Hue City 📌 
 
 Interest : information technology 🥸 

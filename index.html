@@ -11,71 +11,183 @@
 
 <style>
 
-/* FLOATING CONTACT WIDGET */
+
+/* =================================
+   FLOATING CONTACT - BOTTOM RIGHT
+================================= */
+
 .floating-contact {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
-    width: 260px;
-    z-index: 9999;
+    right: 18px;
+    bottom: 18px;
+
+    width: 270px;
+    max-width: calc(100vw - 30px);
+
+    z-index: 99999;
     padding: 15px;
+
     border: 1px solid rgba(70,170,255,.35);
-    border-radius: 16px;
-    background: rgba(3, 17, 36, .92);
+    border-radius: 17px;
+
+    background: rgba(3,17,36,.94);
     backdrop-filter: blur(18px);
-    box-shadow: 0 0 22px rgba(0,130,255,.18);
-    transition: .3s ease;
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 15px rgba(0,130,255,.15),
+        0 0 30px rgba(0,130,255,.12);
+
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s ease;
 }
 
 .floating-contact.hidden {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(20px);
     pointer-events: none;
+    transform: translateY(15px);
+}
+
+/* HEADER */
+.floating-contact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.floating-contact-header span {
+    color: #8bd8ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* CLOCK */
+.floating-contact .datetime-card,
+.floating-contact .message-card {
+    padding: 12px;
+    border: 1px solid rgba(80,170,255,.2);
+    border-radius: 12px;
+    background: rgba(8,35,68,.55);
+}
+
+.floating-contact .message-card {
+    margin-top: 10px;
+}
+
+.floating-contact .contact-heading {
+    color: #8bd8ff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
 }
 
 .floating-contact .clock-time {
-    font-size: 25px;
+    font-size: 27px;
+    font-weight: bold;
+    color: #b9eaff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(0,145,255,.4);
 }
 
 .floating-contact .clock-date {
+    margin-top: 5px;
+    color: #9cb8d4;
     font-size: 10px;
 }
 
+/* MESSAGE FORM */
 .floating-contact .message-form {
-    gap: 8px;
+    display: grid;
+    gap: 9px;
 }
 
 .floating-contact .message-form input,
 .floating-contact .message-form textarea {
-    padding: 9px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+
+    border: 1px solid rgba(100,190,255,.2);
+    border-radius: 8px;
+
+    outline: none;
+    background: rgba(0,10,25,.7);
+    color: white;
+
+    font-family: inherit;
     font-size: 11px;
+
+    transition: .25s ease;
+}
+
+.floating-contact .message-form input:focus,
+.floating-contact .message-form textarea:focus {
+    border-color: #35aaff;
+    box-shadow: 0 0 12px rgba(0,145,255,.2);
 }
 
 .floating-contact .message-form textarea {
     min-height: 65px;
+    resize: vertical;
 }
 
 .floating-contact .message-form button {
     padding: 10px;
-    font-size: 10px;
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(90deg,#07549a,#087bdb);
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: .25s ease;
 }
 
+.floating-contact .message-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(0,145,255,.4);
+}
+
+.floating-contact .message-status {
+    color: #8bd8ff;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* LETTER TOGGLE BUTTON */
 .contact-toggle {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 10000;
+    right: 18px;
+    bottom: 18px;
+
     width: 48px;
     height: 48px;
+
+    z-index: 100000;
+
     border: 1px solid rgba(80,180,255,.5);
     border-radius: 50%;
-    background: #07549a;
+
+    background: linear-gradient(145deg,#087bdb,#063c78);
     color: white;
+
     font-size: 20px;
     cursor: pointer;
-    box-shadow: 0 0 18px rgba(0,145,255,.35);
-    transition: .3s ease;
+
+    box-shadow: 0 0 20px rgba(0,145,255,.35);
+    transition: .25s ease;
 }
 
 .contact-toggle:hover {
@@ -83,11 +195,12 @@
     box-shadow: 0 0 25px #087bdb;
 }
 
-@media(max-width:600px) {
+/* MOBILE */
+@media (max-width:600px) {
     .floating-contact {
         right: 12px;
         bottom: 72px;
-        width: min(260px, calc(100vw - 24px));
+        width: min(270px,calc(100vw - 24px));
     }
 
     .contact-toggle {
@@ -95,6 +208,7 @@
         bottom: 14px;
     }
 }
+
 
 * {
     margin: 0;
@@ -1014,24 +1128,40 @@ footer {
 
 <body>
 
+
+<!-- FLOATING CONTACT -->
 <div class="floating-contact" id="floating-contact">
 
+    <div class="floating-contact-header">
+        <span>✉ MY CONTACT</span>
+    </div>
+
+    <!-- CURRENT DATE & TIME -->
     <div class="datetime-card">
-        <div class="contact-heading">◷ LOCAL TIME</div>
+
+        <div class="contact-heading">
+            ◷ CURRENT DATE & TIME
+        </div>
+
         <div class="clock-time" id="current-time">
             --:--:--
         </div>
+
         <div class="clock-date" id="current-date">
             Đang cập nhật...
         </div>
+
     </div>
 
-    <div class="message-card" style="margin-top:10px">
+    <!-- LEAVE A MESSAGE -->
+    <div class="message-card">
+
         <div class="contact-heading">
-            SEND A MESSAGE
+            LEAVE A MESSAGE
         </div>
 
         <form class="message-form" id="message-form">
+
             <input
                 type="text"
                 id="visitor-name"
@@ -1056,17 +1186,21 @@ footer {
                 id="message-status"
                 aria-live="polite">
             </div>
+
         </form>
+
     </div>
 
 </div>
 
+<!-- COLLAPSE BUTTON -->
 <button
     class="contact-toggle"
     id="contact-toggle"
-    aria-label="Open contact panel">
-    ✉
+    aria-label="Close contact panel">
+    ×
 </button>
+
 
 <!-- =================================
      NHẠC MỞ ĐẦU
@@ -2704,24 +2838,133 @@ closeButton.addEventListener("click", () => {
 
 updateMusicButton();
 
-/* FLOATING CONTACT PANEL */
-const contactPanel =
-    document.getElementById("floating-contact");
 
-const contactToggle =
-    document.getElementById("contact-toggle");
+/* =================================
+   FLOATING CONTACT SYSTEM
+================================= */
 
-contactToggle.addEventListener("click", () => {
-    const isHidden =
-        contactPanel.classList.toggle("hidden");
+document.addEventListener("DOMContentLoaded", function() {
 
-    contactToggle.textContent =
-        isHidden ? "✉" : "×";
+    const panel = document.getElementById("floating-contact");
+    const toggle = document.getElementById("contact-toggle");
+
+    const timeElement = document.getElementById("current-time");
+    const dateElement = document.getElementById("current-date");
+
+    const form = document.getElementById("message-form");
+    const status = document.getElementById("message-status");
+
+    if (!panel || !toggle) return;
+
+    /* CURRENT DATE & TIME */
+
+    function updateDateTime() {
+        const now = new Date();
+
+        if (timeElement) {
+            timeElement.textContent =
+                new Intl.DateTimeFormat("vi-VN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }).format(now);
+        }
+
+        if (dateElement) {
+            dateElement.textContent =
+                new Intl.DateTimeFormat("vi-VN", {
+                    weekday: "long",
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric"
+                }).format(now);
+        }
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    /* OPEN / CLOSE */
+
+    toggle.addEventListener("click", function() {
+
+        const isHidden = panel.classList.toggle("hidden");
+
+        toggle.textContent = isHidden ? "✉" : "×";
+
+        toggle.setAttribute(
+            "aria-label",
+            isHidden ? "Open contact panel" : "Close contact panel"
+        );
+
+    });
+
+    /* TELEGRAM MESSAGE */
+
+    if (form) {
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const name = document
+                .getElementById("visitor-name")
+                .value.trim();
+
+            const message = document
+                .getElementById("visitor-message")
+                .value.trim();
+
+            if (!name || !message) {
+                status.textContent =
+                    "Vui lòng nhập đầy đủ thông tin.";
+                return;
+            }
+
+            const text =
+                "NEW WEBSITE MESSAGE\n\n" +
+                "Name: " + name + "\n\n" +
+                "Message: " + message + "\n\n" +
+                "From: Nguyen Le Thanh Loc Personal Website";
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                navigator.clipboard.writeText(text)
+                    .then(function() {
+
+                        status.textContent =
+                            "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
+
+                        window.open(
+                            "https://t.me/reisenauerjenna",
+                            "_blank"
+                        );
+
+                    })
+                    .catch(function() {
+
+                        status.textContent =
+                            "Không thể sao chép tự động. Vui lòng thử lại.";
+
+                    });
+
+            } else {
+
+                status.textContent =
+                    "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
+
+                window.open(
+                    "https://t.me/reisenauerjenna",
+                    "_blank"
+                );
+
+            }
+
+        });
+    }
+
 });
 
-/* SHOW PANEL WHEN WEBSITE LOADS */
-contactPanel.classList.remove("hidden");
-contactToggle.textContent = "×";
 
 </script>
 

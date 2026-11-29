@@ -509,6 +509,7 @@ body {
     color: var(--text);
 }
 
+
 /* =================================
    PERSONAL INFORMATION
 ================================= */
@@ -523,13 +524,14 @@ body {
     width: 100%;
     padding: 16px;
     text-align: left;
-    border: 1px solid rgba(100,190,255,.15);
+    border: 1px solid rgba(100,190,255,.2);
     border-radius: 12px;
     background: rgba(0,20,45,.4);
     color: white;
     cursor: pointer;
-    transition: .3s ease;
     font-family: inherit;
+    transition: .25s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .info-item:hover {
@@ -558,6 +560,12 @@ body {
     font-size: 9px;
     color: #8bd8ff;
     letter-spacing: 1px;
+}
+
+@media(max-width:480px) {
+    .info-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* =================================
@@ -1098,7 +1106,8 @@ footer {
 
     </section>
 
-    <section class="section-card" id="information">
+   
+<section class="section-card" id="information">
 
     <h2 class="section-title">
         <span>02 /</span> PERSONAL INFORMATION
@@ -1106,71 +1115,39 @@ footer {
 
     <div class="info-list">
 
-        <!-- FULL NAME -->
-
         <button class="info-item" type="button"
             onclick="openDetailPage('fullname')">
 
             <div class="info-label">FULL NAME</div>
-
-            <div class="info-value">
-                Nguyen Le Thanh Loc
-            </div>
-
-            <span class="info-open">
-                VIEW DETAILS ↗
-            </span>
+            <div class="info-value">Nguyen Le Thanh Loc</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
         </button>
-
-        <!-- LOCATION -->
 
         <button class="info-item" type="button"
             onclick="openDetailPage('location')">
 
             <div class="info-label">LOCATION</div>
-
-            <div class="info-value">
-                TP. Huế, Việt Nam
-            </div>
-
-            <span class="info-open">
-                VIEW DETAILS ↗
-            </span>
+            <div class="info-value">TP. Huế, Việt Nam</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
         </button>
-
-        <!-- INTEREST -->
 
         <button class="info-item" type="button"
             onclick="openDetailPage('interest')">
 
             <div class="info-label">INTEREST</div>
-
-            <div class="info-value">
-                Technology & Design
-            </div>
-
-            <span class="info-open">
-                VIEW DETAILS ↗
-            </span>
+            <div class="info-value">Technology &amp; Design</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
         </button>
-
-        <!-- DIRECTION -->
 
         <button class="info-item" type="button"
             onclick="openDetailPage('direction')">
 
             <div class="info-label">DIRECTION</div>
-
-            <div class="info-value">
-                Learning & Development
-            </div>
-
-            <span class="info-open">
-                VIEW DETAILS ↗
-            </span>
+            <div class="info-value">Learning &amp; Development</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
         </button>
 
@@ -1613,8 +1590,9 @@ backTop.addEventListener("click", (event) => {
     });
 
 });
+
 /* =================================
-   PERSONAL INFORMATION DETAIL PAGES
+   PERSONAL INFORMATION DETAILS
 ================================= */
 
 const detailPages = {
@@ -1625,23 +1603,12 @@ const detailPages = {
         subtitle: "ABOUT ME",
         icon: "👤",
         content: `
-            <p>
-                Xin chào! Tôi là Nguyen Le Thanh Loc.
-                Chào mừng bạn đến với trang giới thiệu chi tiết
-                về bản thân tôi.
-            </p>
-
-            <p>
-                Tôi có sự quan tâm đến công nghệ thông tin,
-                đặc biệt là thiết kế website, giao diện kỹ thuật số
-                và những ứng dụng công nghệ trong cuộc sống.
-            </p>
-
-            <p>
-                Tôi luôn mong muốn học hỏi thêm kiến thức mới,
-                tích lũy kinh nghiệm và từng bước hoàn thiện
-                những khả năng của bản thân.
-            </p>
+            <p>Xin chào! Tôi là Nguyen Le Thanh Loc.</p>
+            <p>Tôi quan tâm đến công nghệ thông tin,
+            thiết kế website và những ứng dụng công nghệ
+            trong cuộc sống.</p>
+            <p>Tôi luôn mong muốn học hỏi kiến thức mới,
+            tích lũy kinh nghiệm và phát triển bản thân.</p>
         `
     },
 
@@ -1651,19 +1618,11 @@ const detailPages = {
         subtitle: "WHERE I LIVE",
         icon: "📍",
         content: `
-            <p>
-                Huế là địa điểm được giới thiệu trong
-                thông tin cá nhân của tôi.
-            </p>
-
-            <p>
-                Nơi đây nổi bật với những giá trị văn hóa,
-                lịch sử, kiến trúc và cảnh quan đặc trưng.
-            </p>
-
-            <p>
-                Địa điểm: Thành phố Huế, Việt Nam.
-            </p>
+            <p>Huế là địa điểm được giới thiệu trong
+            thông tin cá nhân của tôi.</p>
+            <p>Nơi đây nổi bật với những giá trị văn hóa,
+            lịch sử, kiến trúc và cảnh quan đặc trưng.</p>
+            <p>Địa điểm: Thành phố Huế, Việt Nam.</p>
         `
     },
 
@@ -1673,14 +1632,9 @@ const detailPages = {
         subtitle: "THINGS I LOVE",
         icon: "💻",
         content: `
-            <p>
-                Tôi quan tâm đến công nghệ thông tin,
-                đặc biệt là những kiến thức liên quan đến
-                thiết kế và xây dựng website.
-            </p>
-
+            <p>Tôi quan tâm đến công nghệ thông tin,
+            đặc biệt là thiết kế và xây dựng website.</p>
             <p>Những lĩnh vực tôi yêu thích:</p>
-
             <ul>
                 <li>Information Technology</li>
                 <li>Website Design</li>
@@ -1688,11 +1642,6 @@ const detailPages = {
                 <li>Digital Technology</li>
                 <li>Music</li>
             </ul>
-
-            <p>
-                Tôi muốn tiếp tục tìm hiểu và khám phá
-                những kiến thức mới trong các lĩnh vực này.
-            </p>
         `
     },
 
@@ -1702,269 +1651,266 @@ const detailPages = {
         subtitle: "MY FUTURE GOALS",
         icon: "🚀",
         content: `
-            <p>
-                Tôi mong muốn phát triển bản thân thông qua
-                việc học tập, thực hành và tích lũy kinh nghiệm.
-            </p>
-
+            <p>Tôi mong muốn phát triển bản thân
+            thông qua học tập, thực hành và tích lũy kinh nghiệm.</p>
             <p>Định hướng của tôi:</p>
-
             <ul>
-                <li>Nâng cao kiến thức về công nghệ thông tin.</li>
+                <li>Nâng cao kiến thức công nghệ thông tin.</li>
                 <li>Phát triển kỹ năng HTML và CSS.</li>
                 <li>Tìm hiểu sâu hơn về thiết kế website.</li>
-                <li>Thực hành xây dựng các dự án cá nhân.</li>
+                <li>Xây dựng các dự án cá nhân.</li>
                 <li>Không ngừng học hỏi và hoàn thiện bản thân.</li>
             </ul>
         `
     }
-
 };
 
 
 /* =================================
-   OPEN NEW DETAIL TAB
+   OPEN DETAIL PAGE
 ================================= */
 
 function openDetailPage(type) {
 
     const page = detailPages[type];
-
     if (!page) return;
 
     const newTab = window.open("", "_blank");
 
     if (!newTab) {
-        alert(
-            "Trình duyệt đang chặn cửa sổ mới. " +
-            "Hãy cho phép mở tab mới rồi thử lại."
-        );
+        alert("Trình duyệt đang chặn tab mới. Hãy cho phép mở cửa sổ mới.");
         return;
     }
 
     const pageHTML = `
-    <!DOCTYPE html>
-    <html lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061326">
 
-    <head>
+<title>${page.title} | Nguyen Le Thanh Loc</title>
 
-        <meta charset="UTF-8">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        <meta name="viewport"
-            content="width=device-width, initial-scale=1.0">
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background:
+        linear-gradient(rgba(2,9,23,.82),rgba(2,9,23,.94)),
+        url("https://cdn.upanhlaylink.com/i/KnhsX1eh.jpeg")
+        center / cover fixed;
+}
 
-        <meta name="theme-color" content="#061326">
+.container {
+    width: min(760px,100%);
+    margin: 45px auto;
+}
 
-        <title>${page.title} | Nguyen Le Thanh Loc</title>
+.detail-card {
+    padding: 35px 25px;
+    border: 1px solid rgba(115,194,255,.25);
+    border-radius: 22px;
+    background: rgba(5,18,38,.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 0 35px rgba(0,100,200,.15);
+    animation: fadeUp .45s ease both;
+    transition: opacity .16s ease, transform .16s ease;
+}
 
-        <style>
+.icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
 
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
+.label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #8bd8ff;
+    margin-bottom: 15px;
+}
 
-            body {
-                min-height: 100vh;
-                padding: 25px 15px;
-                font-family: Arial, Helvetica, sans-serif;
-                color: white;
+h1 {
+    font-size: clamp(21px,5vw,34px);
+    line-height: 1.4;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
 
-                background:
-                    linear-gradient(
-                        rgba(2,9,23,.82),
-                        rgba(2,9,23,.94)
-                    ),
-                    url("https://cdn.upanhlaylink.com/i/KnhsX1eh.jpeg")
-                    center / cover fixed;
-            }
+.subtitle {
+    font-size: 12px;
+    color: #8bd8ff;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
 
-            .container {
-                width: min(760px, 100%);
-                margin: 45px auto;
-            }
+.content {
+    padding-top: 22px;
+    border-top: 1px solid rgba(100,190,255,.2);
+}
 
-            .detail-card {
-                padding: 35px 25px;
-                border: 1px solid rgba(115,194,255,.25);
-                border-radius: 22px;
-                background: rgba(5,18,38,.82);
+.content p {
+    font-size: 14px;
+    line-height: 2;
+    color: rgba(255,255,255,.82);
+    margin-bottom: 18px;
+}
 
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
+.content ul {
+    padding-left: 22px;
+    margin: 15px 0 22px;
+}
 
-                box-shadow: 0 0 35px rgba(0,100,200,.15);
+.content li {
+    padding: 7px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d5eaff;
+}
 
-                animation: fadeUp .8s ease both;
-            }
+.back-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 20px;
+    border: 1px solid rgba(100,190,255,.4);
+    border-radius: 30px;
+    color: white;
+    background: rgba(0,100,190,.25);
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
 
-            .icon {
-                font-size: 42px;
-                margin-bottom: 20px;
-            }
+.back-button:hover {
+    background: #087bdb;
+}
 
-            .label {
-                font-size: 11px;
-                letter-spacing: 4px;
-                color: #8bd8ff;
-                margin-bottom: 15px;
-            }
+.back-button:active {
+    transform: scale(.96);
+}
 
-            h1 {
-                font-size: clamp(21px,5vw,34px);
-                line-height: 1.4;
-                margin-bottom: 12px;
-                overflow-wrap: anywhere;
-                text-shadow: 0 0 15px rgba(0,145,255,.4);
-            }
+body.closing .detail-card {
+    opacity: 0;
+    transform: translateY(5px) scale(.99);
+}
 
-            .subtitle {
-                font-size: 12px;
-                color: #8bd8ff;
-                letter-spacing: 2px;
-                margin-bottom: 30px;
-            }
+footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.45);
+}
 
-            .content {
-                padding-top: 22px;
-                border-top: 1px solid rgba(100,190,255,.2);
-            }
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-            .content p {
-                font-size: 14px;
-                line-height: 2;
-                color: rgba(255,255,255,.82);
-                margin-bottom: 18px;
-            }
+@media(max-width:600px) {
+    .container {
+        margin: 25px auto;
+    }
 
-            .content ul {
-                padding-left: 22px;
-                margin: 15px 0 22px;
-            }
+    .detail-card {
+        padding: 27px 19px;
+    }
 
-            .content li {
-                padding: 7px 0;
-                font-size: 13px;
-                line-height: 1.7;
-                color: #d5eaff;
-            }
+    .content p {
+        font-size: 13px;
+    }
+}
 
-            .back-button {
-                display: inline-block;
-                margin-top: 28px;
-                padding: 12px 20px;
-                border: 1px solid rgba(100,190,255,.4);
-                border-radius: 30px;
-                color: white;
-                background: rgba(0,100,190,.25);
-                font-size: 11px;
-                letter-spacing: 1px;
-                cursor: pointer;
-                transition: .3s;
-            }
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
 
-            .back-button:hover {
-                background: #087bdb;
-                transform: translateY(-3px);
-            }
+<body>
 
-            footer {
-                text-align: center;
-                margin-top: 25px;
-                font-size: 10px;
-                line-height: 2;
-                letter-spacing: 1px;
-                color: rgba(255,255,255,.45);
-            }
+<main class="container">
 
-            @keyframes fadeUp {
-                from {
-                    opacity: 0;
-                    transform: translateY(25px);
-                }
+    <section class="detail-card">
 
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
+        <div class="icon">${page.icon}</div>
 
-            @media(max-width:600px) {
+        <div class="label">${page.label}</div>
 
-                .container {
-                    margin: 25px auto;
-                }
+        <h1>${page.title}</h1>
 
-                .detail-card {
-                    padding: 27px 19px;
-                }
+        <div class="subtitle">${page.subtitle}</div>
 
-                .content p {
-                    font-size: 13px;
-                }
+        <div class="content">
+            ${page.content}
+        </div>
 
-            }
+        <button class="back-button" id="close-detail">
+            ✕ ĐÓNG TAB
+        </button>
 
-            @media(prefers-reduced-motion:reduce) {
+    </section>
 
-                *,*::before,*::after {
-                    animation: none !important;
-                }
+    <footer>
+        © 2026 Nguyen Le Thanh Loc
+        <br>
+        PERSONAL WEBSITE • TP. HUẾ
+    </footer>
 
-            }
+</main>
 
-        </style>
+<script>
+const closeButton = document.getElementById("close-detail");
 
-    </head>
+closeButton.addEventListener("click", () => {
 
-    <body>
+    if (document.body.classList.contains("closing")) return;
 
-        <main class="container">
+    document.body.classList.add("closing");
+    closeButton.disabled = true;
 
-            <section class="detail-card">
+    setTimeout(() => {
+        window.close();
 
-                <div class="icon">${page.icon}</div>
+        if (!window.closed) {
+            document.body.classList.remove("closing");
+            closeButton.disabled = false;
+        }
+    }, 160);
 
-                <div class="label">
-                    ${page.label}
-                </div>
+});
+<\/script>
 
-                <h1>${page.title}</h1>
-
-                <div class="subtitle">
-                    ${page.subtitle}
-                </div>
-
-                <div class="content">
-                    ${page.content}
-                </div>
-
-                <button class="back-button"
-                    onclick="window.close()">
-                    ✕ ĐÓNG TAB
-                </button>
-
-            </section>
-
-            <footer>
-                © 2026 Nguyen Le Thanh Loc
-                <br>
-                PERSONAL WEBSITE • TP. HUẾ
-            </footer>
-
-        </main>
-
-    </body>
-
-    </html>
-    `;
+</body>
+</html>
+`;
 
     newTab.document.open();
     newTab.document.write(pageHTML);
     newTab.document.close();
-
 }
+
 
 /* =================================
    14. HOÀN TẤT

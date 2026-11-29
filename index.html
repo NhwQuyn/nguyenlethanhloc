@@ -1127,6 +1127,166 @@ footer {
 </head>
 
 <body>
+   
+
+<style>
+/* =========================
+   THEME COLORS
+========================= */
+
+:root {
+    --bg: #061326;
+    --bg-secondary: #0b1d33;
+    --text: #ffffff;
+    --text-secondary: #a8bad0;
+    --accent: #4db8ff;
+    --border: rgba(255,255,255,0.1);
+}
+
+body.light-mode {
+    --bg: #f3f7fc;
+    --bg-secondary: #ffffff;
+    --text: #172b45;
+    --text-secondary: #60738a;
+    --accent: #168bd2;
+    --border: rgba(0,0,0,0.1);
+}
+
+/* =========================
+   APPLY THEME
+========================= */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+body, body * {
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.4s;
+    transition-timing-function: ease;
+}
+
+/* =========================
+   THEME BUTTON
+========================= */
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--bg-secondary);
+    color: var(--accent);
+
+    font-size: 20px;
+    cursor: pointer;
+
+    box-shadow: 0 0 15px rgba(77,184,255,0.15);
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+    box-shadow: 0 0 22px rgba(77,184,255,0.4);
+}
+
+.theme-toggle:active {
+    transform: scale(0.9);
+}
+
+/* ICON COLORS */
+
+.theme-toggle .fa-sun {
+    color: #f5b942;
+}
+
+.theme-toggle .fa-moon {
+    color: #4db8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, body * {
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+
+<!-- THEME TOGGLE BUTTON -->
+
+<button
+    class="theme-toggle"
+    id="themeToggle"
+    type="button"
+    aria-label="Chuyển đổi giao diện"
+    title="Chuyển đổi sáng/tối"
+>
+    <i class="fas fa-moon"></i>
+</button>
+
+<script>
+(function () {
+
+    const toggle = document.getElementById("themeToggle");
+    const icon = toggle.querySelector("i");
+
+    // KHÔI PHỤC GIAO DIỆN
+    const savedTheme = localStorage.getItem("website-theme");
+
+    document.body.classList.toggle(
+        "light-mode",
+        savedTheme === "light"
+    );
+
+    // CẬP NHẬT BIỂU TƯỢNG
+    function updateIcon() {
+
+        const isLight =
+            document.body.classList.contains("light-mode");
+
+        if (isLight) {
+            icon.className = "fas fa-sun";
+            toggle.title = "Giao diện sáng";
+        } else {
+            icon.className = "fas fa-moon";
+            toggle.title = "Giao diện tối";
+        }
+    }
+
+    updateIcon();
+
+    // CHUYỂN ĐỔI SÁNG / TỐI
+    toggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("light-mode");
+
+        const isLight =
+            document.body.classList.contains("light-mode");
+
+        localStorage.setItem(
+            "website-theme",
+            isLight ? "light" : "dark"
+        );
+
+        updateIcon();
+
+    });
+
+})();
+</script>
 
 
 <!-- FLOATING CONTACT -->

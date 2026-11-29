@@ -11,60 +11,88 @@
 
 <style>
 
-/* COMPACT CONTACT PANEL */
-.contact-section {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    margin: 25px 0 25px auto;
-}
-
-.contact-section .datetime-card,
-.contact-section .message-card {
+/* FLOATING CONTACT WIDGET */
+.floating-contact {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 260px;
+    z-index: 9999;
     padding: 15px;
-    border-radius: 14px;
+    border: 1px solid rgba(70,170,255,.35);
+    border-radius: 16px;
+    background: rgba(3, 17, 36, .92);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 22px rgba(0,130,255,.18);
+    transition: .3s ease;
 }
 
-.contact-section .clock-time {
-    font-size: 27px;
+.floating-contact.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    pointer-events: none;
 }
 
-.contact-section .clock-date {
+.floating-contact .clock-time {
+    font-size: 25px;
+}
+
+.floating-contact .clock-date {
     font-size: 10px;
 }
 
-.contact-section .contact-heading {
-    font-size: 11px;
-    margin-bottom: 10px;
+.floating-contact .message-form {
+    gap: 8px;
 }
 
-.contact-section .message-form {
-    gap: 9px;
-}
-
-.contact-section .message-form input,
-.contact-section .message-form textarea {
-    padding: 10px;
-    font-size: 12px;
-}
-
-.contact-section .message-form textarea {
-    min-height: 75px;
-}
-
-.contact-section .message-form button {
-    padding: 10px;
+.floating-contact .message-form input,
+.floating-contact .message-form textarea {
+    padding: 9px;
     font-size: 11px;
 }
 
-.contact-section .contact-note {
-    font-size: 9px;
+.floating-contact .message-form textarea {
+    min-height: 65px;
 }
 
-@media (max-width: 600px) {
-    .contact-section {
-        max-width: 100%;
-        margin: 20px 0;
+.floating-contact .message-form button {
+    padding: 10px;
+    font-size: 10px;
+}
+
+.contact-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(80,180,255,.5);
+    border-radius: 50%;
+    background: #07549a;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0,145,255,.35);
+    transition: .3s ease;
+}
+
+.contact-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #087bdb;
+}
+
+@media(max-width:600px) {
+    .floating-contact {
+        right: 12px;
+        bottom: 72px;
+        width: min(260px, calc(100vw - 24px));
+    }
+
+    .contact-toggle {
+        right: 14px;
+        bottom: 14px;
     }
 }
 
@@ -986,53 +1014,24 @@ footer {
 
 <body>
 
-<!-- =================================
-     CURRENT DATE & TIME
-================================= -->
-
-<section class="section-card contact-section">
-
-    <h2 class="section-title">
-        <span>07 /</span> CURRENT DATE & TIME
-    </h2>
+<div class="floating-contact" id="floating-contact">
 
     <div class="datetime-card">
-
-        <div class="contact-heading">
-            <span>◷</span> LOCAL TIME
-        </div>
-
+        <div class="contact-heading">◷ LOCAL TIME</div>
         <div class="clock-time" id="current-time">
             --:--:--
         </div>
-
         <div class="clock-date" id="current-date">
             Đang cập nhật...
         </div>
-
     </div>
 
-</section>
-
-
-<!-- =================================
-     LEAVE A MESSAGE
-================================= -->
-
-<section class="section-card contact-section">
-
-    <h2 class="section-title">
-        <span>08 /</span> LEAVE A MESSAGE
-    </h2>
-
-    <div class="message-card">
-
+    <div class="message-card" style="margin-top:10px">
         <div class="contact-heading">
-            SEND A MESSAGE TO ME
+            SEND A MESSAGE
         </div>
 
         <form class="message-form" id="message-form">
-
             <input
                 type="text"
                 id="visitor-name"
@@ -1055,19 +1054,19 @@ footer {
             <div
                 class="message-status"
                 id="message-status"
-                aria-live="polite"
-            ></div>
-
-            <div class="contact-note">
-                Your message will be prepared for Telegram.
-                Please review and send it in Telegram.
+                aria-live="polite">
             </div>
-
         </form>
-
     </div>
 
-</section>
+</div>
+
+<button
+    class="contact-toggle"
+    id="contact-toggle"
+    aria-label="Open contact panel">
+    ✉
+</button>
 
 <!-- =================================
      NHẠC MỞ ĐẦU
@@ -2705,95 +2704,24 @@ closeButton.addEventListener("click", () => {
 
 updateMusicButton();
 
+/* FLOATING CONTACT PANEL */
+const contactPanel =
+    document.getElementById("floating-contact");
 
-/* =================================
-   REAL-TIME DATE & CLOCK
-================================= */
+const contactToggle =
+    document.getElementById("contact-toggle");
 
-function updateDateTime() {
+contactToggle.addEventListener("click", () => {
+    const isHidden =
+        contactPanel.classList.toggle("hidden");
 
-    const now = new Date();
-
-    const time = new Intl.DateTimeFormat("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-    }).format(now);
-
-    const date = new Intl.DateTimeFormat("vi-VN", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-    }).format(now);
-
-    document.getElementById("current-time").textContent = time;
-
-    document.getElementById("current-date").textContent = date;
-}
-
-updateDateTime();
-setInterval(updateDateTime, 1000);
-
-
-/* =================================
-   TELEGRAM MESSAGE
-================================= */
-
-document.getElementById("message-form")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const name = document
-        .getElementById("visitor-name")
-        .value.trim();
-
-    const message = document
-        .getElementById("visitor-message")
-        .value.trim();
-
-    const status = document.getElementById("message-status");
-
-    if (!name || !message) {
-        status.textContent = "Vui lòng nhập đầy đủ thông tin.";
-        return;
-    }
-
-    const text =
-        "NEW WEBSITE MESSAGE\n\n" +
-        "Name: " + name + "\n\n" +
-        "Message: " + message + "\n\n" +
-        "Sent from Nguyen Le Thanh Loc Personal Website";
-
-    // Mở Telegram trong thao tác nhấn của người dùng.
-    window.open(
-        "https://t.me/reisenauerjenna",
-        "_blank"
-    );
-
-    // Sao chép nội dung để người gửi dán vào cuộc trò chuyện.
-    if (navigator.clipboard && window.isSecureContext) {
-
-        navigator.clipboard.writeText(text)
-        .then(() => {
-            status.textContent =
-                "Đã sao chép lời nhắn! Hãy dán vào Telegram và nhấn Gửi.";
-        })
-        .catch(() => {
-            status.textContent =
-                "Telegram đã được mở. Hãy sao chép lời nhắn thủ công.";
-        });
-
-    } else {
-
-        status.textContent =
-            "Telegram đã được mở. Hãy sao chép nội dung lời nhắn thủ công.";
-
-    }
-
+    contactToggle.textContent =
+        isHidden ? "✉" : "×";
 });
+
+/* SHOW PANEL WHEN WEBSITE LOADS */
+contactPanel.classList.remove("hidden");
+contactToggle.textContent = "×";
 
 </script>
 

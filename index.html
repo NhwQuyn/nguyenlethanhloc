@@ -1603,369 +1603,868 @@ const detailPages = {
         subtitle: "ABOUT ME",
         icon: "👤",
         content: `
-           
-<main class="container">
 
-<!-- 01. GENERAL INTRODUCTION -->
-<section class="section" id="about">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Website cá nhân - Giới thiệu bản thân, đam mê công nghệ, mục tiêu và hành trình phát triển.">
+
+<title>Nguyễn Lê Thành Lộc | Personal Website</title>
+
+<style>
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080808;
+    --card: #141414;
+    --gold: #ffd700;
+    --text: #eeeeee;
+    --muted: #bdbdbd;
+    --border: rgba(255,215,0,.16);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.8;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    text-align: center;
+    padding: 55px 20px 35px;
+    background: linear-gradient(135deg,#111,#080808);
+    border-bottom: 1px solid var(--border);
+}
+
+.header .welcome {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.header h1 {
+    margin-top: 20px;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 4px;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 15px;
+    background: rgba(8,8,8,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.navbar a {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    color: #ccc;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #080808;
+    background: var(--gold);
+}
+
+/* =====================================
+   MAIN
+===================================== */
+
+main {
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* =====================================
+   SECTION BASE
+===================================== */
+
+section {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 38px;
+    background: linear-gradient(145deg,#151515,#0d0d0d);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+section:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,215,0,.5);
+    box-shadow: 0 12px 35px rgba(0,0,0,.4);
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.section-heading {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    color: white;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.section-content p {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: justify;
+}
+
+.section-content ul {
+    list-style: none;
+}
+
+.section-content li {
+    position: relative;
+    margin-bottom: 13px;
+    padding-left: 25px;
+    color: #c9c9c9;
+    font-size: 15px;
+}
+
+.section-content li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+}
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.contact-section .section-content {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.contact-item {
+    padding: 18px;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.contact-item:hover {
+    background: #191919;
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.contact-item span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.contact-item p,
+.contact-item a {
+    color: #eee;
+    font-size: 14px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--gold);
+}
+
+/* =====================================
+   PHILOSOPHY
+===================================== */
+
+.philosophy-section blockquote {
+    padding: 22px;
+    background: rgba(255,215,0,.05);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    color: #eee;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.philosophy-section h3 {
+    margin: 25px 0 12px;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   SPECIAL SECTIONS
+===================================== */
+
+.development-section,
+.future-section,
+.goals-section,
+.journey-section {
+    background: linear-gradient(
+        135deg,
+        #151515,
+        #101010,
+        #17130a
+    );
+}
+
+/* =====================================
+   REVEAL ANIMATION
+===================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+.back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #151515;
+    color: var(--gold);
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .3s;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    color: #080808;
+    background: var(--gold);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #0d0d0d;
+    border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.footer p {
+    margin-top: 8px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:768px) {
+
+    section {
+        width: 92%;
+        margin: 28px auto;
+        padding: 27px 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .section-content p,
+    .section-content li {
+        font-size: 14px;
+    }
+
+    .contact-section .section-content {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width:480px) {
+
+    .header {
+        padding: 40px 18px 28px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .header h1 {
+        font-size: 14px;
+    }
+
+    section {
+        width: 94%;
+        margin: 22px auto;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .section-heading span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    .section-content p,
+    .section-content li {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .philosophy-section blockquote {
+        padding: 17px;
+        font-size: 14px;
+    }
+
+    .philosophy-section h3 {
+        font-size: 15px;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="header">
+    <div class="welcome">WELCOME TO MY PERSONAL WEBSITE</div>
+
+    <p>
+        Chào mừng bạn đến với website cá nhân của tôi!
+        <br>
+        Đây là nơi chia sẻ về bản thân, niềm đam mê công nghệ,
+        những mục tiêu và hành trình phát triển của tôi.
+    </p>
+
+    <h1>LEARNING – CREATING – DEVELOPING.</h1>
+</header>
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<nav class="navbar">
+    <a href="#about">Giới thiệu</a>
+    <a href="#interest">Quan tâm</a>
+    <a href="#hobbies">Sở thích</a>
+    <a href="#strengths">Điểm mạnh</a>
+    <a href="#weaknesses">Cải thiện</a>
+    <a href="#development">Phát triển</a>
+    <a href="#future">Tương lai</a>
+    <a href="#philosophy">Quan điểm</a>
+    <a href="#contact">Liên hệ</a>
+    <a href="#goals">Mục tiêu</a>
+    <a href="#journey">Hành trình</a>
+</nav>
+
+<main>
+
+<!-- 01 -->
+
+<section class="about-section reveal" id="about">
     <div class="section-heading">
-        <span>01 / GENERAL INTRODUCTION</span>
+        <span>01 / ABOUT ME</span>
         <h2>GIỚI THIỆU CHUNG</h2>
     </div>
 
-    <p>Xin chào! Tôi là Nguyễn Lê Thành Lộc. Chào mừng bạn đến với không gian cá nhân, nơi tôi chia sẻ về bản thân, những mối quan tâm, định hướng và hành trình phát triển của mình.</p>
+    <div class="section-content">
+        <p>
+            Xin chào! Tôi là Nguyễn Lê Thành Lộc. Tôi là người có niềm yêu thích
+            đối với công nghệ, máy tính và thế giới kỹ thuật số.
+        </p>
 
-    <p>Tôi có niềm yêu thích đặc biệt đối với công nghệ, máy tính và thế giới kỹ thuật số. Trong đó, Công nghệ thông tin là lĩnh vực tôi dành nhiều sự quan tâm, đặc biệt ở các khía cạnh lập trình, phát triển website, thiết kế giao diện và ứng dụng công nghệ vào thực tiễn.</p>
+        <p>
+            Tôi đặc biệt quan tâm đến lĩnh vực Công nghệ thông tin
+            (Information Technology), nhất là thiết kế website, lập trình
+            và sáng tạo nội dung số.
+        </p>
 
-    <p>Tôi luôn hứng thú với quá trình khám phá cách một hệ thống vận hành, cách những dòng mã được chuyển hóa thành sản phẩm và cách công nghệ có thể giải quyết các vấn đề trong cuộc sống.</p>
-
-    <p>Đối với tôi, học tập và phát triển là một quá trình liên tục. Mỗi kiến thức mới, mỗi trải nghiệm và mỗi sản phẩm được tạo ra đều góp phần xây dựng nền tảng cho chặng đường phía trước.</p>
-
-    <p>Website này được xây dựng như một hồ sơ cá nhân trực tuyến, đồng thời là nơi ghi lại những định hướng, thành quả và dấu mốc trong quá trình hoàn thiện bản thân.</p>
+        <p>
+            Tôi luôn mong muốn khám phá cách công nghệ vận hành, học hỏi
+            những kiến thức mới và từng bước biến ý tưởng thành những
+            sản phẩm thực tế.
+        </p>
+    </div>
 </section>
 
-<!-- 02. AREAS OF INTEREST -->
-<section class="section" id="interest">
+<!-- 02 -->
+
+<section class="interest-section reveal" id="interest">
     <div class="section-heading">
-        <span>02 / AREAS OF INTEREST</span>
+        <span>02 / MY INTERESTS</span>
         <h2>LĨNH VỰC QUAN TÂM</h2>
     </div>
 
-    <p>Những lĩnh vực dưới đây phản ánh các mối quan tâm và định hướng học tập mà tôi mong muốn tìm hiểu, trải nghiệm và phát triển trong thời gian tới.</p>
-
-    <div class="card-grid">
-        <div class="card">
-            <h3>01. Information Technology</h3>
-            <p>Tìm hiểu kiến thức nền tảng về máy tính, phần mềm, hệ điều hành, Internet và cách các hệ thống công nghệ hoạt động.</p>
-        </div>
-
-        <div class="card">
-            <h3>02. Web Development</h3>
-            <p>Khám phá quy trình xây dựng website, phát triển giao diện và từng bước tiếp cận các công nghệ lập trình web như HTML, CSS và JavaScript.</p>
-        </div>
-
-        <div class="card">
-            <h3>03. UI/UX Design</h3>
-            <p>Quan tâm đến nghệ thuật tổ chức bố cục, màu sắc, trải nghiệm người dùng và khả năng tạo nên những giao diện trực quan, dễ sử dụng.</p>
-        </div>
-
-        <div class="card">
-            <h3>04. Artificial Intelligence</h3>
-            <p>Tìm hiểu về trí tuệ nhân tạo, các công cụ hỗ trợ thông minh và tiềm năng ứng dụng AI trong học tập, sáng tạo và công việc.</p>
-        </div>
-
-        <div class="card">
-            <h3>05. Digital Creativity</h3>
-            <p>Khám phá khả năng kết hợp công nghệ với sáng tạo thông qua thiết kế hình ảnh, chỉnh sửa video và phát triển nội dung kỹ thuật số.</p>
-        </div>
-
-        <div class="card">
-            <h3>06. Emerging Technologies</h3>
-            <p>Cập nhật những xu hướng công nghệ mới, mở rộng góc nhìn và tìm hiểu những thay đổi của thế giới kỹ thuật số.</p>
-        </div>
+    <div class="section-content">
+        <ul>
+            <li>Công nghệ thông tin (Information Technology).</li>
+            <li>Thiết kế và phát triển website.</li>
+            <li>Lập trình và tư duy logic.</li>
+            <li>Công nghệ mới và các ứng dụng kỹ thuật số.</li>
+        </ul>
     </div>
 </section>
 
-<!-- 03. PERSONAL INTERESTS -->
-<section class="section" id="hobbies">
+<!-- 03 -->
+
+<section class="hobbies-section reveal" id="hobbies">
     <div class="section-heading">
-        <span>03 / PERSONAL INTERESTS</span>
+        <span>03 / MY HOBBIES</span>
         <h2>SỞ THÍCH CÁ NHÂN</h2>
     </div>
 
-    <p>Bên cạnh việc học hỏi và tìm hiểu công nghệ, tôi cũng dành thời gian cho những hoạt động giúp mở rộng tư duy, khơi nguồn cảm hứng và cân bằng cuộc sống.</p>
-
-    <div class="card-grid">
-        <div class="card">
-            <h3>Khám phá công nghệ</h3>
-            <p>Tìm hiểu các ứng dụng, nền tảng kỹ thuật số và những công cụ mới có khả năng hỗ trợ quá trình học tập, sáng tạo.</p>
-        </div>
-
-        <div class="card">
-            <h3>Thiết kế và sáng tạo</h3>
-            <p>Yêu thích việc xây dựng ý tưởng, lựa chọn phong cách thiết kế và tạo ra những sản phẩm mang dấu ấn cá nhân.</p>
-        </div>
-
-        <div class="card">
-            <h3>Âm nhạc</h3>
-            <p>Thưởng thức âm nhạc, khám phá những giai điệu mới và tìm kiếm nguồn cảm hứng trong những hoạt động nghệ thuật.</p>
-        </div>
-
-        <div class="card">
-            <h3>Trải nghiệm và học hỏi</h3>
-            <p>Chủ động tiếp cận những điều mới, quan sát thế giới xung quanh và tích lũy thêm kiến thức từ những trải nghiệm thực tế.</p>
-        </div>
+    <div class="section-content">
+        <ul>
+            <li>Tìm hiểu về công nghệ và máy tính.</li>
+            <li>Thiết kế giao diện và sáng tạo nội dung.</li>
+            <li>Nghe nhạc và khám phá những điều mới.</li>
+            <li>Trải nghiệm các ứng dụng và nền tảng kỹ thuật số.</li>
+        </ul>
     </div>
 </section>
 
-<!-- 04. STRENGTHS -->
-<section class="section" id="strengths">
+<!-- 04 -->
+
+<section class="strengths-section reveal" id="strengths">
     <div class="section-heading">
-        <span>04 / PERSONAL STRENGTHS</span>
+        <span>04 / MY STRENGTHS</span>
         <h2>ĐIỂM MẠNH</h2>
     </div>
 
-    <p>Tôi nhận thức rằng những thế mạnh cá nhân là nền tảng quan trọng giúp định hình cách học tập, làm việc và phát triển. Một số điểm mạnh mà tôi luôn hướng đến việc duy trì và phát huy gồm:</p>
-
-    <ul>
-        <li><strong>Tinh thần ham học hỏi:</strong> Luôn chủ động tìm kiếm kiến thức, cập nhật thông tin và sẵn sàng tiếp cận những lĩnh vực mới.</li>
-
-        <li><strong>Khả năng tự học:</strong> Có định hướng tự tìm hiểu tài liệu, nghiên cứu vấn đề và vận dụng kiến thức vào thực hành.</li>
-
-        <li><strong>Tư duy sáng tạo:</strong> Yêu thích việc phát triển ý tưởng, thử nghiệm những cách tiếp cận mới và tạo ra sản phẩm mang dấu ấn riêng.</li>
-
-        <li><strong>Tinh thần kiên trì:</strong> Cố gắng theo đuổi mục tiêu, từng bước giải quyết khó khăn và hoàn thiện công việc.</li>
-
-        <li><strong>Khả năng thích nghi:</strong> Sẵn sàng làm quen với công cụ, phương pháp và xu hướng công nghệ mới.</li>
-
-        <li><strong>Tinh thần cầu tiến:</strong> Luôn nhìn nhận kết quả một cách khách quan, tiếp thu góp ý và tìm kiếm cơ hội cải thiện bản thân.</li>
-    </ul>
+    <div class="section-content">
+        <ul>
+            <li>Có tinh thần ham học hỏi.</li>
+            <li>Yêu thích khám phá và tìm tòi.</li>
+            <li>Có khả năng sáng tạo ý tưởng.</li>
+            <li>Chủ động tiếp thu kiến thức mới.</li>
+            <li>Luôn mong muốn hoàn thiện bản thân.</li>
+        </ul>
+    </div>
 </section>
 
-<!-- 05. WEAKNESSES -->
-<section class="section" id="weaknesses">
+<!-- 05 -->
+
+<section class="weaknesses-section reveal" id="weaknesses">
     <div class="section-heading">
-        <span>05 / AREAS FOR IMPROVEMENT</span>
+        <span>05 / AREAS TO IMPROVE</span>
         <h2>ĐIỂM CẦN CẢI THIỆN</h2>
     </div>
 
-    <p>Tôi hiểu rằng quá trình phát triển không chỉ cần nhận diện thế mạnh mà còn đòi hỏi sự nhìn nhận nghiêm túc đối với những hạn chế của bản thân.</p>
-
-    <ul>
-        <li><strong>Kinh nghiệm thực tiễn:</strong> Cần có thêm cơ hội thực hành, tham gia dự án và vận dụng kiến thức vào những tình huống cụ thể.</li>
-
-        <li><strong>Chiều sâu chuyên môn:</strong> Một số kiến thức về lập trình và công nghệ vẫn cần được củng cố, hệ thống hóa và nghiên cứu chuyên sâu hơn.</li>
-
-        <li><strong>Kỹ năng giao tiếp:</strong> Cần tiếp tục rèn luyện khả năng trình bày ý tưởng, diễn đạt quan điểm và trao đổi thông tin một cách rõ ràng.</li>
-
-        <li><strong>Quản lý thời gian:</strong> Cần xây dựng kế hoạch hợp lý, xác định thứ tự ưu tiên và duy trì tiến độ thực hiện công việc.</li>
-
-        <li><strong>Tính cầu toàn:</strong> Cần cân bằng giữa chất lượng sản phẩm và thời gian hoàn thành, tránh dành quá nhiều thời gian cho những điều chỉnh nhỏ.</li>
-    </ul>
-</section>
-
-<!-- 06. DEVELOPMENT -->
-<section class="section" id="development">
-    <div class="section-heading">
-        <span>06 / IMPROVEMENT & DEVELOPMENT</span>
-        <h2>HƯỚNG KHẮC PHỤC VÀ PHÁT TRIỂN</h2>
-    </div>
-
-    <p>Đối với tôi, nhận diện hạn chế chỉ là bước khởi đầu. Điều quan trọng hơn là xây dựng phương pháp cải thiện cụ thể và duy trì quá trình thực hiện một cách nghiêm túc.</p>
-
-    <div class="card-grid">
-        <div class="card">
-            <h3>01. Củng cố kiến thức</h3>
-            <p>Xây dựng nền tảng học tập vững chắc, hệ thống hóa kiến thức và chủ động tìm hiểu những nội dung chuyên môn còn thiếu.</p>
-        </div>
-
-        <div class="card">
-            <h3>02. Tăng cường thực hành</h3>
-            <p>Vận dụng kiến thức vào các bài tập, sản phẩm cá nhân và dự án nhỏ nhằm nâng cao khả năng xử lý vấn đề.</p>
-        </div>
-
-        <div class="card">
-            <h3>03. Rèn luyện kỹ năng</h3>
-            <p>Phát triển kỹ năng giao tiếp, tư duy logic, trình bày ý tưởng và khả năng làm việc có kế hoạch.</p>
-        </div>
-
-        <div class="card">
-            <h3>04. Quản lý thời gian</h3>
-            <p>Thiết lập mục tiêu theo từng giai đoạn, phân chia nhiệm vụ hợp lý và theo dõi tiến độ thường xuyên.</p>
-        </div>
-
-        <div class="card">
-            <h3>05. Tiếp thu phản hồi</h3>
-            <p>Lắng nghe những nhận xét mang tính xây dựng, đánh giá kết quả và điều chỉnh phương pháp khi cần thiết.</p>
-        </div>
-
-        <div class="card">
-            <h3>06. Phát triển lâu dài</h3>
-            <p>Duy trì tinh thần học hỏi, chủ động cập nhật kiến thức và từng bước hoàn thiện năng lực cá nhân.</p>
-        </div>
+    <div class="section-content">
+        <ul>
+            <li>Tích lũy thêm kinh nghiệm thực tế.</li>
+            <li>Cải thiện kỹ năng quản lý thời gian.</li>
+            <li>Rèn luyện tính kiên trì và tập trung.</li>
+            <li>Nâng cao khả năng giao tiếp.</li>
+            <li>Trau dồi kiến thức chuyên môn.</li>
+        </ul>
     </div>
 </section>
 
-<!-- 07. FUTURE ORIENTATION -->
-<section class="section" id="future">
+<!-- 06 -->
+
+<section class="development-section reveal" id="development">
     <div class="section-heading">
-        <span>07 / FUTURE ORIENTATION</span>
+        <span>06 / PERSONAL DEVELOPMENT</span>
+        <h2>ĐỊNH HƯỚNG CẢI THIỆN VÀ PHÁT TRIỂN</h2>
+    </div>
+
+    <div class="section-content">
+        <p>
+            Tôi hướng đến việc phát triển bản thân thông qua quá trình
+            học tập, thực hành và trải nghiệm.
+        </p>
+
+        <ul>
+            <li>Mở rộng kiến thức về công nghệ thông tin.</li>
+            <li>Nâng cao kỹ năng lập trình và thiết kế website.</li>
+            <li>Rèn luyện tư duy logic và khả năng giải quyết vấn đề.</li>
+            <li>Xây dựng tính kỷ luật và tinh thần trách nhiệm.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 07 -->
+
+<section class="future-section reveal" id="future">
+    <div class="section-heading">
+        <span>07 / FUTURE DIRECTION</span>
         <h2>ĐỊNH HƯỚNG TƯƠNG LAI</h2>
     </div>
 
-    <p>Trong tương lai, tôi mong muốn tiếp tục theo đuổi lĩnh vực Công nghệ thông tin và từng bước xây dựng nền tảng kiến thức, kỹ năng cần thiết để phát triển trong môi trường công nghệ hiện đại.</p>
+    <div class="section-content">
+        <p>
+            Trong tương lai, tôi mong muốn theo đuổi lĩnh vực Công nghệ
+            thông tin, đặc biệt là phát triển website và lập trình.
+        </p>
 
-    <p>Định hướng mà tôi quan tâm là phát triển năng lực lập trình, đặc biệt trong lĩnh vực phát triển website và phần mềm. Tôi muốn hiểu sâu hơn về quy trình xây dựng sản phẩm, từ việc hình thành ý tưởng, thiết kế giao diện đến triển khai và hoàn thiện chức năng.</p>
-
-    <p>Bên cạnh chuyên môn kỹ thuật, tôi cũng chú trọng phát triển tư duy logic, khả năng giải quyết vấn đề, kỹ năng giao tiếp và tinh thần làm việc có trách nhiệm.</p>
-
-    <p>Về lâu dài, tôi hướng đến việc có thể tự tin xây dựng những sản phẩm công nghệ hữu ích, có tính ứng dụng và mang lại giá trị thiết thực.</p>
-
-    <div class="quote">
-        Xây dựng nền tảng vững chắc hôm nay để tạo nên những giá trị tốt đẹp hơn trong tương lai.
+        <p>
+            Tôi đặt mục tiêu xây dựng nền tảng kiến thức vững chắc,
+            tích lũy kinh nghiệm thực tế và từng bước tạo ra những
+            sản phẩm mang dấu ấn cá nhân.
+        </p>
     </div>
 </section>
 
-<!-- 08. LIFE PHILOSOPHY -->
-<section class="section" id="philosophy">
+<!-- 08 -->
+
+<section class="philosophy-section reveal" id="philosophy">
     <div class="section-heading">
         <span>08 / LIFE PHILOSOPHY</span>
-        <h2>QUAN ĐIỂM VÀ PHƯƠNG CHÂM SỐNG</h2>
+        <h2>QUAN ĐIỂM SỐNG</h2>
     </div>
 
-    <p>Tôi tin rằng sự phát triển của mỗi người được hình thành từ quá trình học hỏi, trải nghiệm và không ngừng hoàn thiện chính mình.</p>
+    <div class="section-content">
+        <blockquote>
+            "Không cần phải hoàn hảo ngay từ đầu. Điều quan trọng là
+            luôn giữ tinh thần học hỏi, kiên trì với mục tiêu và không
+            ngừng tiến bộ qua từng ngày."
+        </blockquote>
 
-    <p>Thành công không chỉ được đánh giá bằng kết quả cuối cùng mà còn thể hiện qua thái độ nghiêm túc, sự nỗ lực và những tiến bộ đạt được trong suốt hành trình.</p>
+        <h3>LEARN – IMPROVE – GROW</h3>
 
-    <p>Tôi luôn đề cao tinh thần chủ động, sự kiên trì và trách nhiệm đối với những mục tiêu đã lựa chọn. Khi gặp khó khăn, tôi xem đó là cơ hội để nhìn nhận lại phương pháp, tích lũy kinh nghiệm và trưởng thành hơn.</p>
-
-    <p>Tôi cũng tin rằng kiến thức chỉ thực sự có ý nghĩa khi được vận dụng để tạo ra giá trị. Vì vậy, tôi mong muốn kết hợp việc học tập với thực hành và sáng tạo.</p>
-
-    <div class="quote">
-        Không ngừng học hỏi – Chủ động sáng tạo – Kiên trì phát triển.
+        <p>
+            Tôi tin rằng mỗi trải nghiệm đều mang lại một bài học
+            và mỗi bước tiến nhỏ đều góp phần tạo nên sự trưởng thành.
+        </p>
     </div>
 </section>
 
-<!-- 09. CONTACT -->
-<section class="section" id="contact">
+<!-- 09 -->
+
+<section class="contact-section reveal" id="contact">
     <div class="section-heading">
         <span>09 / CONTACT INFORMATION</span>
         <h2>THÔNG TIN LIÊN HỆ</h2>
     </div>
 
-    <p>Đây là khu vực cung cấp những thông tin kết nối cá nhân. Tôi luôn trân trọng các cơ hội giao lưu, trao đổi kiến thức và chia sẻ những ý tưởng liên quan đến công nghệ, học tập và sáng tạo.</p>
+    <div class="section-content">
 
-    <div class="contact-list">
         <div class="contact-item">
-            <strong>FULL NAME</strong>
-            Nguyễn Lê Thành Lộc
+            <span>FULL NAME</span>
+            <p>Nguyễn Lê Thành Lộc</p>
         </div>
 
         <div class="contact-item">
-            <strong>EMAIL</strong>
-            <a href="mailto:your-email@example.com">[Địa chỉ email cá nhân]</a>
+            <span>PERSONAL EMAIL</span>
+            <p>your-email@example.com</p>
         </div>
 
         <div class="contact-item">
-            <strong>FACEBOOK</strong>
-            <a href="#" target="_blank" rel="noopener">[Đường dẫn Facebook]</a>
+            <span>FACEBOOK</span>
+            <a href="#">Facebook Profile</a>
         </div>
 
         <div class="contact-item">
-            <strong>INSTAGRAM</strong>
-            <a href="#" target="_blank" rel="noopener">[Đường dẫn Instagram]</a>
+            <span>INSTAGRAM</span>
+            <a href="#">Instagram Profile</a>
         </div>
 
         <div class="contact-item">
-            <strong>GITHUB</strong>
-            <a href="#" target="_blank" rel="noopener">[Đường dẫn GitHub]</a>
+            <span>GITHUB</span>
+            <a href="#">GitHub Profile</a>
         </div>
 
         <div class="contact-item">
-            <strong>WEBSITE</strong>
-            <a href="index.html">Website cá nhân</a>
+            <span>FIELD OF INTEREST</span>
+            <p>Information Technology</p>
         </div>
+
     </div>
-
-    <p style="margin-top:22px">Thông tin liên hệ sẽ được cập nhật khi cần thiết nhằm giúp việc kết nối và trao đổi trở nên thuận tiện hơn.</p>
 </section>
 
-<!-- 10. PERSONAL GOALS -->
-<section class="section" id="goals">
+<!-- 10 -->
+
+<section class="goals-section reveal" id="goals">
     <div class="section-heading">
         <span>10 / PERSONAL GOALS</span>
         <h2>MỤC TIÊU CÁ NHÂN</h2>
     </div>
 
-    <p>Tôi xác định mục tiêu cá nhân là cơ sở để định hướng quá trình học tập, rèn luyện và phát triển lâu dài. Các mục tiêu được phân chia theo từng giai đoạn nhằm giúp tôi chủ động theo dõi tiến độ và đánh giá kết quả.</p>
-
-    <div class="card-grid">
-        <div class="card goal-card">
-            <span class="goal-label">SHORT-TERM GOALS</span>
-            <h3>Mục tiêu ngắn hạn</h3>
-            <ul>
-                <li>Củng cố kiến thức nền tảng về Công nghệ thông tin.</li>
-                <li>Nâng cao khả năng sử dụng HTML, CSS và JavaScript.</li>
-                <li>Hoàn thiện website cá nhân với giao diện và nội dung chỉn chu.</li>
-                <li>Rèn luyện tư duy logic và kỹ năng giải quyết vấn đề.</li>
-                <li>Xây dựng thói quen học tập và quản lý thời gian hiệu quả.</li>
-            </ul>
-        </div>
-
-        <div class="card goal-card">
-            <span class="goal-label">MID-TERM GOALS</span>
-            <h3>Mục tiêu trung hạn</h3>
-            <ul>
-                <li>Phát triển năng lực lập trình và thiết kế giao diện.</li>
-                <li>Thực hiện nhiều dự án cá nhân có tính ứng dụng.</li>
-                <li>Tìm hiểu sâu hơn về phát triển phần mềm và công nghệ mới.</li>
-                <li>Nâng cao khả năng phân tích và xử lý vấn đề.</li>
-                <li>Xây dựng phương pháp làm việc khoa học và có hệ thống.</li>
-            </ul>
-        </div>
-
-        <div class="card goal-card">
-            <span class="goal-label">LONG-TERM GOALS</span>
-            <h3>Mục tiêu dài hạn</h3>
-            <ul>
-                <li>Xây dựng nền tảng chuyên môn vững chắc trong lĩnh vực Công nghệ thông tin.</li>
-                <li>Phát triển khả năng thiết kế và xây dựng sản phẩm công nghệ.</li>
-                <li>Tạo ra những dự án có giá trị và khả năng ứng dụng thực tế.</li>
-                <li>Thích nghi với sự thay đổi và phát triển của công nghệ.</li>
-                <li>Trở thành người có năng lực chuyên môn, tư duy sáng tạo và tinh thần trách nhiệm.</li>
-            </ul>
-        </div>
+    <div class="section-content">
+        <ul>
+            <li>Không ngừng học hỏi và mở rộng kiến thức.</li>
+            <li>Phát triển kỹ năng chuyên môn về công nghệ.</li>
+            <li>Tạo ra những sản phẩm cá nhân có giá trị.</li>
+            <li>Tích lũy kinh nghiệm qua từng dự án.</li>
+            <li>Hướng đến những mục tiêu dài hạn trong tương lai.</li>
+        </ul>
     </div>
-
-    <p style="margin-top:25px">Tôi hiểu rằng mục tiêu chỉ có ý nghĩa khi đi cùng hành động cụ thể. Vì vậy, tôi sẽ từng bước triển khai kế hoạch, thường xuyên đánh giá kết quả và điều chỉnh hướng đi để phù hợp với năng lực cũng như điều kiện thực tế.</p>
 </section>
 
-<!-- 11. MY JOURNEY -->
-<section class="section" id="journey">
+<!-- 11 -->
+
+<section class="journey-section reveal" id="journey">
     <div class="section-heading">
         <span>11 / MY JOURNEY</span>
         <h2>HÀNH TRÌNH PHÁT TRIỂN</h2>
     </div>
 
-    <p>Hành trình phát triển của tôi là quá trình khám phá sở thích, xây dựng nền tảng kiến thức và từng bước xác định định hướng trong lĩnh vực Công nghệ thông tin.</p>
+    <div class="section-content">
+        <p>
+            Hành trình phát triển của tôi bắt đầu từ sự tò mò và
+            niềm yêu thích đối với công nghệ.
+        </p>
 
-    <p>Mỗi giai đoạn đều mang đến những trải nghiệm riêng, giúp tôi hiểu rõ hơn về bản thân, nhận diện những điều cần cải thiện và xác định mục tiêu cho chặng đường tiếp theo.</p>
+        <p>
+            Qua mỗi giai đoạn, tôi luôn cố gắng học hỏi, thực hành,
+            tích lũy kinh nghiệm và cải thiện những kỹ năng còn hạn chế.
+        </p>
 
-    <div class="timeline">
-        <div class="timeline-item">
-            <h3>01. Khám phá và hình thành đam mê</h3>
-            <p>Sự tò mò đối với máy tính, Internet và thế giới kỹ thuật số là nền tảng hình thành niềm yêu thích công nghệ. Tôi bắt đầu quan sát, tìm hiểu và khám phá cách các thiết bị, ứng dụng và website hoạt động.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>02. Tiếp cận kiến thức nền tảng</h3>
-            <p>Tôi từng bước tìm hiểu những kiến thức cơ bản về Công nghệ thông tin, làm quen với lập trình, thiết kế giao diện và các công cụ hỗ trợ sáng tạo kỹ thuật số.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>03. Thực hành và trải nghiệm</h3>
-            <p>Thông qua việc xây dựng website, thử nghiệm mã nguồn và thực hiện những ý tưởng cá nhân, tôi có cơ hội vận dụng kiến thức vào thực tế và hiểu rõ hơn về quy trình phát triển sản phẩm.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>04. Đánh giá và hoàn thiện</h3>
-            <p>Tôi tiếp tục nhìn nhận những kết quả đã đạt được, xác định các kỹ năng cần cải thiện và điều chỉnh phương pháp học tập để nâng cao chất lượng sản phẩm.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>05. Phát triển và hướng đến tương lai</h3>
-            <p>Trong thời gian tới, tôi mong muốn mở rộng kiến thức chuyên môn, nâng cao khả năng thực hành và xây dựng những dự án có quy mô cũng như giá trị cao hơn.</p>
-        </div>
-    </div>
-
-    <p style="margin-top:25px">Tôi xem mỗi trải nghiệm là một phần quan trọng của quá trình trưởng thành. Dù hành trình vẫn đang tiếp tục, tôi luôn hướng đến việc học hỏi nghiêm túc, phát triển bền vững và từng bước biến những mục tiêu thành kết quả thực tế.</p>
-
-    <div class="quote">
-        My Journey – Learn from yesterday, create today, develop for tomorrow.
+        <p>
+            Tôi tin rằng hành trình phía trước sẽ mở ra nhiều cơ hội
+            để khám phá, trưởng thành và chinh phục những mục tiêu mới.
+        </p>
     </div>
 </section>
 
 </main>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+    <h3>NGUYỄN LÊ THÀNH LỘC</h3>
+
+    <p>LEARNING – CREATING – DEVELOPING.</p>
+
+    <p>
+        © <span id="year"></span> Personal Website.
+        All Rights Reserved.
+    </p>
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button class="back-top" id="backTop" aria-label="Quay lại đầu trang">
+    ↑
+</button>
+
+<script>
+
+/* =====================================
+   REVEAL ON SCROLL
+===================================== */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
+});
+
+backTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* =====================================
+   ACTIVE NAVIGATION
+===================================== */
+
+const sections = document.querySelectorAll("main section");
+const navLinks = document.querySelectorAll(".navbar a");
+
+const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+            });
+        }
+    });
+}, {
+    rootMargin: "-25% 0px -60% 0px"
+});
+
+sections.forEach(section => {
+    activeObserver.observe(section);
+});
+
+/* =====================================
+   FOOTER YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
 
         `
     },

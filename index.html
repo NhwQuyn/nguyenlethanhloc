@@ -1130,67 +1130,63 @@ footer {
 
 
 
-<!-- =========================================
-     BIRTHDAY NOTIFICATION - INDEPENDENT WIDGET
-========================================= -->
+
+<!-- ==========================================
+     BIRTHDAY NOTIFICATION - COMPLETE VERSION
+========================================== -->
 
 <style>
-/* ===== VỊ TRÍ BIỂU TƯỢNG ===== */
-
 .birthday-floating {
     position: fixed;
     right: 22px;
     bottom: 92px;
     z-index: 99999;
+    font-family: inherit;
 }
 
-/* ===== NÚT CHUÔNG ===== */
+/* NÚT CHUÔNG */
 
 .birthday-floating-btn {
-    position: relative;
-
     width: 54px;
     height: 54px;
+    padding: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid var(--accent);
+    position: relative;
+
+    background: var(--bg-secondary, #0b1d33);
+    color: var(--accent, #4db8ff);
+
+    border: 1px solid var(--accent, #4db8ff);
     border-radius: 50%;
 
-    background: var(--bg-secondary);
-    color: var(--accent);
-
-    font-size: 22px;
     cursor: pointer;
 
-    box-shadow:
-        0 0 12px rgba(77,184,255,.25),
-        0 0 24px rgba(77,184,255,.12);
+    box-shadow: 0 0 16px rgba(77,184,255,.3);
 
-    transition: all .3s ease;
+    transition: transform .3s ease,
+                box-shadow .3s ease;
 }
-
-/* HIỆU ỨNG HOVER */
 
 .birthday-floating-btn:hover {
-    transform: translateY(-4px) scale(1.08);
-
-    box-shadow:
-        0 0 15px var(--accent),
-        0 0 30px rgba(77,184,255,.35);
+    transform: translateY(-4px) scale(1.07);
+    box-shadow: 0 0 25px rgba(77,184,255,.55);
 }
 
-.birthday-floating-btn:active {
-    transform: scale(.92);
+.birthday-floating-btn svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
 }
 
 /* CHẤM THÔNG BÁO */
 
 .birthday-floating-dot {
     position: absolute;
-
     top: 5px;
     right: 5px;
 
@@ -1198,29 +1194,27 @@ footer {
     height: 11px;
 
     background: #35e98b;
-
-    border: 2px solid var(--bg-secondary);
+    border: 2px solid var(--bg-secondary, #0b1d33);
     border-radius: 50%;
 
     box-shadow: 0 0 9px #35e98b;
 }
 
-/* ===== KHUNG POPUP ===== */
+/* POPUP */
 
 .birthday-floating-panel {
     position: absolute;
-
     right: 0;
     bottom: 68px;
 
     width: min(320px, calc(100vw - 40px));
-
+    box-sizing: border-box;
     padding: 20px;
 
-    background: var(--bg-secondary);
-    color: var(--text);
+    background: var(--bg-secondary, #0b1d33);
+    color: var(--text, #fff);
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border, rgba(255,255,255,.1));
     border-radius: 17px;
 
     box-shadow: 0 12px 40px rgba(0,0,0,.3);
@@ -1229,94 +1223,96 @@ footer {
     visibility: hidden;
     pointer-events: none;
 
-    transform: translateY(12px) scale(.97);
+    transform: translateY(12px);
 
-    transition:
-        opacity .25s ease,
-        transform .25s ease,
-        visibility .25s ease;
+    transition: opacity .25s ease,
+                transform .25s ease,
+                visibility .25s ease;
 }
-
-/* POPUP HIỂN THỊ */
 
 .birthday-floating-panel.active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
 }
 
-/* ===== TIÊU ĐỀ ===== */
+/* TIÊU ĐỀ */
 
 .birthday-floating-panel h3 {
-    margin: 0 0 10px;
-
-    color: var(--accent);
+    margin: 0 0 9px;
+    color: var(--accent, #4db8ff);
     font-size: 17px;
-    font-weight: 700;
 }
 
 .birthday-floating-panel p {
     margin: 0 0 16px;
-
-    color: var(--text-secondary);
+    color: var(--text-secondary, #a8bad0);
     font-size: 13px;
     line-height: 1.6;
 }
 
-/* ===== BỘ ĐẾM NGƯỢC ===== */
+/* BỘ ĐẾM */
 
 .birthday-countdown {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
 }
 
 .birthday-time-box {
-    padding: 11px 3px;
+    min-width: 0;
+    padding: 11px 2px;
 
     text-align: center;
 
-    background: var(--bg);
-
-    border: 1px solid var(--border);
+    background: var(--bg, #061326);
+    border: 1px solid var(--border, rgba(255,255,255,.1));
     border-radius: 10px;
 }
 
 .birthday-time-box strong {
     display: block;
-
-    color: var(--accent);
+    color: var(--accent, #4db8ff);
     font-size: 21px;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .birthday-time-box span {
     display: block;
-
     margin-top: 5px;
-
-    color: var(--text-secondary);
+    color: var(--text-secondary, #a8bad0);
     font-size: 9px;
-    letter-spacing: .5px;
+    letter-spacing: .4px;
 }
-
-/* ===== LỜI NHẮN ===== */
 
 .birthday-message {
     margin-top: 15px;
-
-    color: var(--accent);
+    color: var(--accent, #4db8ff);
     font-size: 12px;
-    text-align: center;
     line-height: 1.5;
+    text-align: center;
 }
 
-/* ===== MOBILE ===== */
+/* NÚT ĐÓNG */
 
-@media (max-width: 600px) {
+.birthday-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
 
+    border: none;
+    background: transparent;
+    color: var(--text-secondary, #a8bad0);
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
     .birthday-floating {
         right: 15px;
         bottom: 82px;
@@ -1325,24 +1321,23 @@ footer {
     .birthday-floating-btn {
         width: 50px;
         height: 50px;
-        font-size: 20px;
     }
 
     .birthday-floating-panel {
         width: min(310px, calc(100vw - 30px));
     }
-
 }
 </style>
 
 
-<!-- =========================================
-     HTML - BIRTHDAY ICON
-========================================= -->
+<!-- ==========================================
+     HTML
+========================================== -->
 
 <div class="birthday-floating" id="birthdayFloating">
 
-    <!-- NÚT CHUÔNG -->
+    <!-- BIỂU TƯỢNG CHUÔNG -->
+
     <button
         type="button"
         class="birthday-floating-btn"
@@ -1352,63 +1347,78 @@ footer {
         aria-controls="birthdayPanel"
         title="Birthday Notification">
 
-        <i class="fas fa-bell"></i>
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+
+            <path d="M10 21h4"/>
+
+        </svg>
 
         <span class="birthday-floating-dot"></span>
 
     </button>
 
 
-    <!-- POPUP SINH NHẬT -->
+    <!-- BẢNG ĐẾM NGƯỢC -->
+
     <div
         class="birthday-floating-panel"
         id="birthdayPanel"
         role="dialog"
-        aria-label="Đếm ngược sinh nhật">
+        aria-label="Thông báo sinh nhật">
 
-        <h3>
-            <i class="fas fa-birthday-cake"></i>
-            Birthday Notification
-        </h3>
+        <button
+            type="button"
+            class="birthday-close"
+            id="birthdayClose"
+            aria-label="Đóng">
+            ×
+        </button>
+
+        <h3>Birthday Notification</h3>
 
         <p>
-            Cùng đếm ngược đến ngày sinh nhật
-            26 tháng 04.
+            Đếm ngược đến ngày sinh nhật 26 tháng 04.
         </p>
-
-
-        <!-- ĐẾM NGƯỢC -->
 
         <div class="birthday-countdown">
 
             <div class="birthday-time-box">
-                <strong id="bdDays">00</strong>
+                <strong id="bdDays">--</strong>
                 <span>NGÀY</span>
             </div>
 
             <div class="birthday-time-box">
-                <strong id="bdHours">00</strong>
+                <strong id="bdHours">--</strong>
                 <span>GIỜ</span>
             </div>
 
             <div class="birthday-time-box">
-                <strong id="bdMinutes">00</strong>
+                <strong id="bdMinutes">--</strong>
                 <span>PHÚT</span>
             </div>
 
             <div class="birthday-time-box">
-                <strong id="bdSeconds">00</strong>
+                <strong id="bdSeconds">--</strong>
                 <span>GIÂY</span>
             </div>
 
         </div>
 
-
         <div
             class="birthday-message"
-            id="birthdayMessage">
+            id="birthdayMessage"
+            aria-live="polite">
 
-            Hẹn gặp bạn vào ngày đặc biệt!
+            Đang cập nhật thời gian...
 
         </div>
 
@@ -1417,9 +1427,171 @@ footer {
 </div>
 
 
-<!-- =========================================
-     JAVASCRIPT - BIRTHDAY SYSTEM
-========================================= -->
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+(function () {
+
+    "use strict";
+
+    // NGĂN KHỞI TẠO TRÙNG
+    if (window.birthdayNotificationInitialized) return;
+    window.birthdayNotificationInitialized = true;
+
+    const getElement = id => document.getElementById(id);
+
+    const wrapper = getElement("birthdayFloating");
+    const bell = getElement("birthdayBell");
+    const panel = getElement("birthdayPanel");
+    const closeButton = getElement("birthdayClose");
+
+    const daysEl = getElement("bdDays");
+    const hoursEl = getElement("bdHours");
+    const minutesEl = getElement("bdMinutes");
+    const secondsEl = getElement("bdSeconds");
+    const messageEl = getElement("birthdayMessage");
+
+    // KIỂM TRA HTML
+    const elements = [
+        wrapper,
+        bell,
+        panel,
+        closeButton,
+        daysEl,
+        hoursEl,
+        minutesEl,
+        secondsEl,
+        messageEl
+    ];
+
+    if (elements.some(element => !element)) {
+        console.error("Birthday Notification: Thiếu phần tử HTML.");
+        return;
+    }
+
+    // MỞ / ĐÓNG POPUP
+    function togglePanel(force) {
+
+        const shouldOpen =
+            typeof force === "boolean"
+                ? force
+                : !panel.classList.contains("active");
+
+        panel.classList.toggle("active", shouldOpen);
+
+        bell.setAttribute(
+            "aria-expanded",
+            String(shouldOpen)
+        );
+    }
+
+    bell.addEventListener("click", function (event) {
+        event.stopPropagation();
+        togglePanel();
+    });
+
+    closeButton.addEventListener("click", function () {
+        togglePanel(false);
+    });
+
+    panel.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!wrapper.contains(event.target)) {
+            togglePanel(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            togglePanel(false);
+        }
+    });
+
+    // SINH NHẬT 26/04
+    function getNextBirthday(now) {
+
+        let birthday = new Date(
+            now.getFullYear(),
+            3,
+            26,
+            0, 0, 0, 0
+        );
+
+        if (now >= birthday) {
+            birthday = new Date(
+                now.getFullYear() + 1,
+                3,
+                26,
+                0, 0, 0, 0
+            );
+        }
+
+        return birthday;
+    }
+
+    // ĐỊNH DẠNG SỐ
+    function pad(number) {
+        return String(number).padStart(2, "0");
+    }
+
+    // CẬP NHẬT THỜI GIAN
+    function updateBirthday() {
+
+        const now = new Date();
+        const birthday = getNextBirthday(now);
+
+        let distance = Math.max(0, birthday.getTime() - now.getTime());
+
+        const days = Math.floor(distance / 86400000);
+        distance %= 86400000;
+
+        const hours = Math.floor(distance / 3600000);
+        distance %= 3600000;
+
+        const minutes = Math.floor(distance / 60000);
+        distance %= 60000;
+
+        const seconds = Math.floor(distance / 1000);
+
+        // HIỂN THỊ NGÀY GIỜ PHÚT GIÂY
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+
+        messageEl.textContent =
+            "Sinh nhật tiếp theo: 26/04/" +
+            birthday.getFullYear();
+    }
+
+    // CẬP NHẬT NGAY KHI TRUY CẬP
+    updateBirthday();
+
+    // ĐỒNG BỘ KHI QUAY LẠI TAB
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            updateBirthday();
+        }
+    });
+
+    // CẬP NHẬT MỖI GIÂY
+    const birthdayTimer = setInterval(updateBirthday, 1000);
+
+    // DỌN TIMER KHI TRANG ĐÓNG
+    window.addEventListener("pagehide", function () {
+        clearInterval(birthdayTimer);
+        window.birthdayNotificationInitialized = false;
+    });
+
+})();
+</script>
+
+<!-- END BIRTHDAY NOTIFICATION -->
 
 <script>
 (function () {

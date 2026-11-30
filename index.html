@@ -2980,240 +2980,845 @@ const detailPages = {
         subtitle: "WHERE I LIVE",
         icon: "📍",
         content: `
-     
 
-<section class="hue-highlights">
+<!-- ==========================================
+     HUẾ - VẺ ĐẸP CỦA VÙNG ĐẤT CỐ ĐÔ
+     RESPONSIVE TWO-COLUMN VERSION
+========================================== -->
 
-    <div class="hue-heading">
-        <span>DISCOVER THE ANCIENT CAPITAL</span>
-        <h2>HUẾ – VẺ ĐẸP CỦA VÙNG ĐẤT CỐ ĐÔ</h2>
-    </div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- GIỚI THIỆU MỞ ĐẦU -->
-    <div class="hue-intro">
-        <p>
-            Nhắc đến Huế, người ta thường nghĩ ngay đến một
-            vùng đất mang vẻ đẹp cổ kính, thơ mộng và đầy
-            chất trữ tình. Nằm giữa dải đất miền Trung,
-            Huế không chỉ nổi tiếng với bề dày lịch sử,
-            những di sản văn hóa lâu đời mà còn gây thương
-            nhớ bởi dòng sông Hương hiền hòa, núi Ngự Bình
-            trầm mặc và nhịp sống bình yên. Đây là nơi quá
-            khứ và hiện tại giao hòa, nơi lưu giữ những giá
-            trị truyền thống và mang trong mình nét đẹp
-            riêng không thể trộn lẫn.
-        </p>
-    </div>
-
-    <!-- ĐỊA DANH NỔI TIẾNG -->
-    <div class="hue-places">
-
-        <div class="hue-place">
-            <h3>Đại Nội Huế</h3>
-            <p>Dấu ấn lịch sử triều Nguyễn.</p>
-        </div>
-
-        <div class="hue-place">
-            <h3>Chùa Thiên Mụ</h3>
-            <p>Ngôi chùa cổ bên sông Hương.</p>
-        </div>
-
-        <div class="hue-place">
-            <h3>Cầu Trường Tiền</h3>
-            <p>Biểu tượng thơ mộng của Huế.</p>
-        </div>
-
-        <div class="hue-place">
-            <h3>Lăng Khải Định</h3>
-            <p>Kiến trúc lăng tẩm độc đáo.</p>
-        </div>
-
-    </div>
-
-    <!-- NÉT RIÊNG CỦA HUẾ -->
-    <div class="hue-character">
-        <h3>ĐIỀU LÀM NÊN NÉT RIÊNG CỦA HUẾ</h3>
-
-        <p>
-            Huế không quá ồn ào hay náo nhiệt. Vẻ đẹp của Huế
-            nằm trong những buổi chiều bên dòng sông Hương,
-            tiếng chuông chùa ngân vang, những con đường rợp
-            bóng cây và nét văn hóa cung đình được gìn giữ
-            qua nhiều thế hệ.
-        </p>
-    </div>
-
-    <!-- CÂU NÓI VỀ HUẾ -->
-    <div class="hue-quote">
-        <span>A BEAUTIFUL THOUGHT ABOUT HUE</span>
-
-        <h3>MỘT CÂU NÓI HAY VỀ HUẾ</h3>
-
-        <blockquote>
-            “Huế không chỉ là một vùng đất để đặt chân đến,
-            mà còn là nơi khiến người ta muốn chậm lại,
-            lắng nghe và cảm nhận vẻ đẹp bình yên của thời gian.”
-        </blockquote>
-
-        <div class="quote-line"></div>
-
-        <small>HUẾ – VẺ ĐẸP CỦA THỜI GIAN</small>
-    </div>
-
-    <!-- KẾT THÚC -->
-    <div class="hue-ending">
-        Huế – không chỉ là một điểm đến, mà còn là nơi
-        khiến lòng người lưu luyến ngay từ lần đầu gặp gỡ.
-    </div>
-
-</section>
+<section id="about-hue" class="hue-page">
 
 <style>
-.hue-highlights {
-    width: 100%;
-    padding: 17px 13px;
+#about-hue {
+    --gold: #c9a66b;
+    --gold-light: #ead2a2;
+    --bg: #0c0b09;
+    --card: #17140f;
+    --text: #e9e0d2;
+    --muted: #b5aa98;
+
+    background: var(--bg);
+    color: var(--text);
+    padding: 55px 20px;
+    line-height: 1.85;
+    font-family: inherit;
+}
+
+#about-hue * {
     box-sizing: border-box;
-    color: #fff;
-    background: rgba(255,255,255,.025);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 12px;
 }
 
-.hue-heading {
+#about-hue .hue-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HERO */
+
+#about-hue .hue-hero {
     text-align: center;
-    margin-bottom: 17px;
+    padding: 70px 25px;
+    margin-bottom: 35px;
+    border: 1px solid rgba(201,166,107,.28);
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at top, rgba(201,166,107,.17), transparent 65%),
+        linear-gradient(145deg, #211a10, #0c0b09 75%);
 }
 
-.hue-heading span {
-    color: #c9ad78;
-    font-size: 8px;
-    letter-spacing: 2px;
-}
-
-.hue-heading h2 {
-    color: #d9bd88;
-    font-size: 16px;
-    margin-top: 8px;
-    line-height: 1.6;
-}
-
-.hue-intro {
+#about-hue .hue-hero-symbol {
+    color: var(--gold);
+    font-size: 35px;
     margin-bottom: 15px;
 }
 
-.hue-intro p,
-.hue-character p {
-    color: #d5dbe5;
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: justify;
-    margin: 0;
-}
-
-.hue-places {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.hue-place {
-    padding: 12px 10px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 8px;
-    transition: .25s ease;
-}
-
-.hue-place:hover {
-    border-color: #c9ad78;
-    transform: translateY(-2px);
-}
-
-.hue-place h3 {
-    color: #d9bd88;
-    font-size: 13px;
-    margin: 0 0 5px;
-}
-
-.hue-place p {
-    color: #c5cedb;
+#about-hue .hue-hero-label {
+    color: var(--gold);
     font-size: 11px;
-    line-height: 1.5;
-    margin: 0;
+    letter-spacing: 4px;
 }
 
-.hue-character {
-    margin-top: 17px;
-    padding: 13px;
-    background: rgba(255,255,255,.035);
-    border-radius: 8px;
+#about-hue .hue-hero h1 {
+    color: var(--gold-light);
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.35;
+    margin: 18px 0;
 }
 
-.hue-character h3,
-.hue-quote h3 {
-    color: #d9bd88;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0 0 9px;
+#about-hue .hue-hero p {
+    max-width: 720px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.hue-quote {
-    margin-top: 15px;
-    padding: 16px 12px;
+/* INTRODUCTION */
+
+#about-hue .hue-intro {
+    padding: 28px;
+    margin-bottom: 35px;
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+}
+
+#about-hue .hue-intro h2 {
+    color: var(--gold-light);
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+#about-hue .hue-intro p {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: justify;
+    margin: 0 0 12px;
+}
+
+#about-hue .hue-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* TABLE OF CONTENTS */
+
+#about-hue .hue-toc {
+    padding: 28px;
+    margin-bottom: 42px;
+    border: 1px solid rgba(201,166,107,.2);
+    border-radius: 16px;
+    background: #12100d;
+}
+
+#about-hue .hue-toc h2 {
+    color: var(--gold-light);
     text-align: center;
-    background: rgba(201,173,120,.05);
-    border: 1px solid rgba(201,173,120,.18);
-    border-radius: 9px;
+    font-size: 20px;
+    margin: 0 0 22px;
 }
 
-.hue-quote span {
-    color: #c9ad78;
-    font-size: 8px;
-    letter-spacing: 2px;
+#about-hue .hue-toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
 }
 
-.hue-quote h3 {
-    margin-top: 8px;
+#about-hue .hue-toc a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+    background: rgba(201,166,107,.045);
+    border-radius: 8px;
+    transition: .3s ease;
 }
 
-.hue-quote blockquote {
-    color: #e0d5c1;
-    font-size: 12px;
-    line-height: 1.75;
+#about-hue .hue-toc a i {
+    color: var(--gold);
+    width: 17px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#about-hue .hue-toc a:hover {
+    color: var(--gold-light);
+    background: rgba(201,166,107,.13);
+    transform: translateX(4px);
+}
+
+/* TWO COLUMN CONTENT */
+
+#about-hue .hue-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* CONTENT CARD */
+
+#about-hue .hue-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    min-width: 0;
+    height: 100%;
+    padding: 26px;
+    margin: 0;
+    background: var(--card);
+    border: 1px solid rgba(201,166,107,.15);
+    border-radius: 16px;
+    scroll-margin-top: 30px;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+#about-hue .hue-section:hover {
+    transform: translateY(-5px);
+    border-color: rgba(201,166,107,.55);
+    box-shadow: 0 10px 30px rgba(201,166,107,.08);
+}
+
+/* ICON */
+
+#about-hue .hue-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #d8b878;
+    font-size: 23px;
+    background: linear-gradient(145deg, #282015, #15110c);
+    border: 1px solid rgba(201,166,107,.4);
+    border-radius: 14px;
+    box-shadow: inset 0 0 15px rgba(201,166,107,.06);
+    transition: .35s ease;
+}
+
+#about-hue .hue-section:hover .hue-icon {
+    color: #f3d69d;
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(201,166,107,.2);
+    transform: scale(1.08);
+}
+
+/* TEXT */
+
+#about-hue .hue-section h2 {
+    color: var(--gold-light);
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+#about-hue .hue-section p {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: justify;
+    margin: 0 0 12px;
+}
+
+#about-hue .hue-section p:last-child {
+    margin-bottom: 0;
+}
+
+#about-hue .hue-section strong {
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+/* QUOTE */
+
+#about-hue .hue-highlight {
+    padding: 30px 20px;
+    margin: 40px 0;
+    text-align: center;
+    border-top: 1px solid rgba(201,166,107,.3);
+    border-bottom: 1px solid rgba(201,166,107,.3);
+    color: var(--gold-light);
+    font-size: 17px;
     font-style: italic;
+}
+
+/* CONCLUSION */
+
+#about-hue .hue-conclusion {
+    padding: 45px 25px;
+    margin-top: 35px;
+    text-align: center;
+    border: 1px solid rgba(201,166,107,.3);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at center, rgba(201,166,107,.13), transparent 70%),
+        #14110c;
+}
+
+#about-hue .hue-conclusion .symbol {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+#about-hue .hue-conclusion h2 {
+    color: var(--gold-light);
+    font-size: clamp(23px, 4vw, 32px);
+    line-height: 1.4;
     margin: 12px 0;
 }
 
-.quote-line {
-    width: 30px;
-    height: 1px;
-    background: #c9ad78;
-    margin: 12px auto;
+#about-hue .hue-conclusion p {
+    max-width: 760px;
+    margin: 15px auto;
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.hue-quote small {
-    color: #c9ad78;
-    font-size: 8px;
-    letter-spacing: 1.5px;
+#about-hue .hue-signature {
+    display: inline-block;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(201,166,107,.3);
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 11px;
 }
 
-.hue-ending {
-    margin-top: 16px;
-    padding: 13px 10px;
-    color: #d9bd88;
-    font-size: 12px;
-    font-style: italic;
-    line-height: 1.8;
-    text-align: center;
-    border-top: 1px solid rgba(201,173,120,.25);
+/* SCROLL REVEAL */
+
+#about-hue .hue-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
 }
+
+#about-hue .hue-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    #about-hue .hue-content-grid {
+        gap: 14px;
+    }
+
+    #about-hue .hue-section {
+        padding: 20px;
+    }
+
+    #about-hue .hue-section h2 {
+        font-size: 18px;
+    }
+}
+
+/* MOBILE - TWO COLUMNS */
+
+@media (max-width: 600px) {
+
+    #about-hue {
+        padding: 25px 10px;
+    }
+
+    #about-hue .hue-hero {
+        padding: 38px 14px;
+    }
+
+    #about-hue .hue-hero h1 {
+        font-size: 25px;
+    }
+
+    #about-hue .hue-intro,
+    #about-hue .hue-toc {
+        padding: 16px;
+    }
+
+    #about-hue .hue-intro p {
+        font-size: 13px;
+    }
+
+    /* TABLE OF CONTENTS */
+    #about-hue .hue-toc-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 7px;
+    }
+
+    #about-hue .hue-toc a {
+        padding: 9px 7px;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    /* TWO COLUMNS ON MOBILE */
+    #about-hue .hue-content-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 9px;
+    }
+
+    /* COMPACT CARDS */
+    #about-hue .hue-content-grid .hue-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 10px;
+        min-width: 0;
+    }
+
+    /* ICON */
+    #about-hue .hue-content-grid .hue-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 9px;
+    }
+
+    /* TITLE */
+    #about-hue .hue-content-grid .hue-section h2 {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    /* PARAGRAPH */
+    #about-hue .hue-content-grid .hue-section p {
+        font-size: 11px;
+        line-height: 1.75;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    #about-hue .hue-highlight {
+        font-size: 14px;
+        padding: 22px 12px;
+    }
+
+    #about-hue .hue-conclusion {
+        padding: 28px 14px;
+    }
+
+    #about-hue .hue-conclusion h2 {
+        font-size: 22px;
+    }
+}
+
+/* VERY NARROW PHONES */
 
 @media (max-width: 350px) {
-    .hue-places {
-        grid-template-columns: 1fr;
+    #about-hue .hue-content-grid {
+        gap: 7px;
+    }
+
+    #about-hue .hue-content-grid .hue-section {
+        padding: 10px 8px;
+    }
+
+    #about-hue .hue-content-grid .hue-section h2 {
+        font-size: 12px;
+    }
+
+    #about-hue .hue-content-grid .hue-section p {
+        font-size: 10px;
+    }
+
+    #about-hue .hue-toc a {
+        font-size: 9px;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #about-hue .hue-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    #about-hue * {
+        scroll-behavior: auto !important;
+        animation: none !important;
     }
 }
 </style>
+
+<div class="hue-container">
+
+    <!-- HERO -->
+    <header class="hue-hero hue-reveal">
+        <div class="hue-hero-symbol">
+            <i class="fa-solid fa-landmark"></i>
+        </div>
+
+        <span class="hue-hero-label">
+            DISCOVER THE ANCIENT CAPITAL
+        </span>
+
+        <h1>HUẾ – VẺ ĐẸP CỦA VÙNG ĐẤT CỐ ĐÔ</h1>
+
+        <p>
+            Một vùng đất mang trong mình chiều sâu lịch sử,
+            nét đẹp văn hóa truyền thống và vẻ bình yên
+            rất riêng của miền Trung Việt Nam.
+        </p>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <div class="hue-intro hue-reveal">
+        <h2>Đôi nét về Huế</h2>
+
+        <p>
+            Nhắc đến miền Trung Việt Nam, người ta thường nhớ đến Huế –
+            vùng đất nằm bên dòng sông Hương thơ mộng, nơi lưu giữ
+            những dấu ấn lịch sử và nét văn hóa đặc sắc.
+            Không ồn ào hay náo nhiệt, Huế mang một vẻ đẹp trầm mặc,
+            dịu dàng nhưng đầy cuốn hút.
+        </p>
+
+        <p>
+            Từng là kinh đô của triều Nguyễn từ năm 1802 đến năm 1945,
+            Huế ngày nay vừa gìn giữ những giá trị truyền thống,
+            vừa từng bước phát triển và hòa mình vào nhịp sống hiện đại.
+        </p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="hue-toc hue-reveal">
+        <h2>KHÁM PHÁ NỘI DUNG</h2>
+
+        <div class="hue-toc-grid">
+            <a href="#hue-01"><i class="fa-solid fa-landmark"></i> 01. Lịch sử và di sản</a>
+            <a href="#hue-02"><i class="fa-solid fa-mountain-sun"></i> 02. Vị trí và thiên nhiên</a>
+            <a href="#hue-03"><i class="fa-solid fa-archway"></i> 03. Danh lam thắng cảnh</a>
+            <a href="#hue-04"><i class="fa-solid fa-music"></i> 04. Văn hóa và nghệ thuật</a>
+            <a href="#hue-05"><i class="fa-solid fa-users"></i> 05. Con người và phong tục</a>
+            <a href="#hue-06"><i class="fa-solid fa-utensils"></i> 06. Ẩm thực Huế</a>
+            <a href="#hue-07"><i class="fa-solid fa-masks-theater"></i> 07. Lễ hội và sự kiện</a>
+            <a href="#hue-08"><i class="fa-solid fa-palette"></i> 08. Làng nghề truyền thống</a>
+            <a href="#hue-09"><i class="fa-solid fa-book-open"></i> 09. Giáo dục và đời sống</a>
+            <a href="#hue-10"><i class="fa-solid fa-chart-line"></i> 10. Kinh tế và phát triển</a>
+            <a href="#hue-11"><i class="fa-solid fa-compass"></i> 11. Du lịch và trải nghiệm</a>
+            <a href="#hue-12"><i class="fa-solid fa-wand-magic-sparkles"></i> 12. Huế trong tương lai</a>
+        </div>
+    </nav>
+
+    <!-- TWO COLUMN CONTENT -->
+    <div class="hue-content-grid">
+
+        <!-- 01 -->
+        <article class="hue-section hue-reveal" id="hue-01">
+            <div class="hue-icon"><i class="fa-solid fa-landmark"></i></div>
+            <div>
+                <h2>01. Lịch sử và di sản</h2>
+                <p>
+                    Huế là vùng đất có bề dày lịch sử gắn liền với
+                    triều đại phong kiến cuối cùng của Việt Nam – triều Nguyễn.
+                    Trong hơn một thế kỷ, nơi đây từng là trung tâm chính trị,
+                    văn hóa và nghệ thuật của đất nước.
+                </p>
+                <p>
+                    Những công trình như <strong>Đại Nội, Hoàng thành,
+                    Tử Cấm Thành</strong> cùng hệ thống lăng tẩm của các vị vua
+                    Nguyễn đã tạo nên một quần thể kiến trúc độc đáo.
+                    Năm 1993, Quần thể di tích Cố đô Huế được UNESCO công nhận
+                    là Di sản Văn hóa Thế giới.
+                </p>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="hue-section hue-reveal" id="hue-02">
+            <div class="hue-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+            <div>
+                <h2>02. Vị trí địa lý và thiên nhiên</h2>
+                <p>
+                    Nằm ở miền Trung Việt Nam, Huế sở hữu cảnh quan thiên nhiên
+                    đa dạng, kết hợp giữa núi non, sông ngòi, biển cả và đầm phá.
+                    Dòng <strong>sông Hương</strong> hiền hòa chảy qua thành phố,
+                    tạo nên một nét đặc trưng khó nhầm lẫn.
+                </p>
+                <p>
+                    Bên cạnh núi Ngự Bình, Huế còn có biển Thuận An,
+                    vịnh Lăng Cô và hệ đầm phá Tam Giang rộng lớn.
+                    Mỗi nơi mang một vẻ đẹp riêng, góp phần tạo nên
+                    bức tranh thiên nhiên phong phú của vùng đất này.
+                </p>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="hue-section hue-reveal" id="hue-03">
+            <div class="hue-icon"><i class="fa-solid fa-archway"></i></div>
+            <div>
+                <h2>03. Danh lam thắng cảnh</h2>
+                <p>
+                    Huế có nhiều địa danh nổi tiếng gắn liền với lịch sử,
+                    kiến trúc và cảnh sắc thiên nhiên. Tiêu biểu là
+                    <strong>Đại Nội Huế, chùa Thiên Mụ, cầu Trường Tiền,
+                    lăng Khải Định và lăng Tự Đức</strong>.
+                </p>
+                <p>
+                    Mỗi công trình đều mang một vẻ đẹp riêng:
+                    từ sự uy nghiêm của kiến trúc cung đình,
+                    nét cổ kính của những ngôi chùa đến sự hài hòa
+                    giữa kiến trúc và thiên nhiên tại các khu lăng tẩm.
+                    Đồi Vọng Cảnh cũng là nơi lý tưởng để ngắm nhìn
+                    vẻ đẹp thơ mộng của sông Hương.
+                </p>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="hue-section hue-reveal" id="hue-04">
+            <div class="hue-icon"><i class="fa-solid fa-music"></i></div>
+            <div>
+                <h2>04. Văn hóa và nghệ thuật</h2>
+                <p>
+                    Văn hóa Huế là sự kết hợp giữa truyền thống cung đình
+                    và đời sống dân gian. Nổi bật trong đó là
+                    <strong>Nhã nhạc cung đình Huế</strong> –
+                    loại hình âm nhạc gắn liền với triều Nguyễn,
+                    được UNESCO ghi danh vào năm 2003.
+                </p>
+                <p>
+                    Bên cạnh đó, ca Huế trên sông Hương,
+                    nghệ thuật trình diễn truyền thống, áo dài,
+                    nón lá và những giá trị văn chương đã góp phần
+                    tạo nên bản sắc văn hóa riêng biệt.
+                </p>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="hue-section hue-reveal" id="hue-05">
+            <div class="hue-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+                <h2>05. Con người và phong tục</h2>
+                <p>
+                    Nhắc đến Huế, người ta không chỉ nhớ đến cảnh đẹp
+                    mà còn ấn tượng với con người nơi đây.
+                    Người Huế thường được nhắc đến với nét tính cách
+                    nhẹ nhàng, kín đáo, chân thành và sâu sắc.
+                </p>
+                <p>
+                    Từ cách giao tiếp, giọng nói đến những phong tục
+                    trong đời sống thường ngày đều thể hiện sự tinh tế
+                    và nét văn hóa được gìn giữ qua nhiều thế hệ.
+                    Chính những điều bình dị ấy đã tạo nên sức hấp dẫn
+                    rất riêng của con người xứ Huế.
+                </p>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="hue-section hue-reveal" id="hue-06">
+            <div class="hue-icon"><i class="fa-solid fa-utensils"></i></div>
+            <div>
+                <h2>06. Ẩm thực Huế</h2>
+                <p>
+                    Ẩm thực là một trong những nét đặc sắc không thể thiếu
+                    khi nhắc đến Huế. Nơi đây nổi tiếng với sự phong phú,
+                    tinh tế trong cách chế biến và trình bày món ăn.
+                </p>
+                <p>
+                    Những món ăn tiêu biểu có thể kể đến như
+                    <strong>bún bò Huế, cơm hến, bánh bèo, bánh nậm,
+                    bánh lọc và chè Huế</strong>.
+                    Mỗi món ăn đều mang hương vị riêng,
+                    phản ánh sự khéo léo và nét đặc trưng
+                    trong văn hóa ẩm thực địa phương.
+                </p>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="hue-section hue-reveal" id="hue-07">
+            <div class="hue-icon"><i class="fa-solid fa-masks-theater"></i></div>
+            <div>
+                <h2>07. Lễ hội và sự kiện</h2>
+                <p>
+                    Huế là nơi diễn ra nhiều hoạt động văn hóa,
+                    nghệ thuật và lễ hội truyền thống.
+                    Nổi bật là Festival Huế – sự kiện góp phần giới thiệu
+                    những giá trị di sản, nghệ thuật và bản sắc
+                    của vùng đất cố đô đến với bạn bè trong nước và quốc tế.
+                </p>
+                <p>
+                    Những chương trình biểu diễn nghệ thuật,
+                    hoạt động văn hóa dân gian và các sự kiện cộng đồng
+                    tạo nên không khí sinh động, đồng thời góp phần
+                    bảo tồn và phát huy những giá trị truyền thống.
+                </p>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="hue-section hue-reveal" id="hue-08">
+            <div class="hue-icon"><i class="fa-solid fa-palette"></i></div>
+            <div>
+                <h2>08. Làng nghề truyền thống</h2>
+                <p>
+                    Bên cạnh những di tích lịch sử, Huế còn lưu giữ
+                    nhiều làng nghề truyền thống có giá trị văn hóa.
+                    Tiêu biểu là <strong>làng hương Thủy Xuân</strong>,
+                    nơi những bó hương nhiều màu sắc tạo nên
+                    một khung cảnh đặc trưng.
+                </p>
+                <p>
+                    Ngoài nghề làm hương, Huế còn có nghề làm nón lá,
+                    thêu, may mặc và nhiều nghề thủ công khác.
+                    Những làng nghề này không chỉ tạo ra sản phẩm
+                    phục vụ đời sống mà còn góp phần gìn giữ
+                    bản sắc văn hóa địa phương.
+                </p>
+            </div>
+        </article>
+
+        <!-- 09 -->
+        <article class="hue-section hue-reveal" id="hue-09">
+            <div class="hue-icon"><i class="fa-solid fa-book-open"></i></div>
+            <div>
+                <h2>09. Giáo dục và đời sống</h2>
+                <p>
+                    Huế từ lâu đã được biết đến là vùng đất có truyền thống
+                    hiếu học và coi trọng tri thức. Hệ thống giáo dục,
+                    các cơ sở đào tạo và đặc biệt là Đại học Huế
+                    góp phần tạo nên môi trường học tập,
+                    nghiên cứu và phát triển nguồn nhân lực.
+                </p>
+                <p>
+                    Trong đời sống thường ngày, Huế vẫn giữ được
+                    nhịp sống tương đối nhẹ nhàng.
+                    Những khu chợ truyền thống, hàng quán nhỏ,
+                    con đường rợp bóng cây và dòng người bên sông Hương
+                    tạo nên nét gần gũi của thành phố.
+                </p>
+            </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="hue-section hue-reveal" id="hue-10">
+            <div class="hue-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+                <h2>10. Kinh tế và phát triển</h2>
+                <p>
+                    Huế đang từng bước phát triển trên nhiều lĩnh vực,
+                    trong đó có du lịch, dịch vụ, thương mại,
+                    giáo dục và công nghiệp.
+                    Di sản văn hóa và cảnh quan thiên nhiên
+                    là những lợi thế quan trọng để địa phương
+                    phát triển kinh tế.
+                </p>
+                <p>
+                    Quá trình phát triển cũng đặt ra yêu cầu
+                    cân bằng giữa hiện đại hóa đô thị và bảo tồn di sản.
+                    Đây là hướng đi cần thiết để Huế vừa phát triển,
+                    vừa giữ được bản sắc riêng của mình.
+                </p>
+            </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="hue-section hue-reveal" id="hue-11">
+            <div class="hue-icon"><i class="fa-solid fa-compass"></i></div>
+            <div>
+                <h2>11. Du lịch và trải nghiệm</h2>
+                <p>
+                    Du lịch Huế mang đến nhiều trải nghiệm đa dạng:
+                    tham quan Đại Nội, khám phá các lăng tẩm,
+                    ghé thăm chùa Thiên Mụ, dạo bước bên cầu Trường Tiền
+                    hay ngắm cảnh sông Hương.
+                </p>
+                <p>
+                    Du khách còn có thể thưởng thức ẩm thực địa phương,
+                    tìm hiểu các làng nghề truyền thống,
+                    nghe ca Huế trên sông Hương và khám phá
+                    những vùng biển, đầm phá nổi tiếng.
+                    Mỗi hành trình đều mang đến một góc nhìn
+                    khác nhau về vùng đất cố đô.
+                </p>
+            </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="hue-section hue-reveal" id="hue-12">
+            <div class="hue-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div>
+                <h2>12. Huế trong tương lai</h2>
+                <p>
+                    Trong tương lai, Huế hướng đến việc phát triển
+                    bền vững, gắn kết bảo tồn di sản với đổi mới
+                    và nâng cao chất lượng đời sống.
+                    Du lịch xanh, kinh tế sáng tạo và chuyển đổi số
+                    là những lĩnh vực có nhiều tiềm năng.
+                </p>
+                <p>
+                    Điều quan trọng là trong quá trình đổi mới,
+                    Huế vẫn giữ được những giá trị đã làm nên bản sắc:
+                    nét cổ kính, chiều sâu văn hóa,
+                    cảnh quan thiên nhiên và sự bình yên vốn có.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- QUOTE -->
+    <div class="hue-highlight hue-reveal">
+        “Có những vẻ đẹp không cần phô trương,
+        chỉ cần lặng lẽ hiện diện cũng đủ khiến người ta nhớ mãi.”
+    </div>
+
+    <!-- CONCLUSION -->
+    <footer class="hue-conclusion hue-reveal">
+        <div class="symbol">
+            <i class="fa-solid fa-feather-pointed"></i>
+        </div>
+
+        <h2>Huế – nơi lưu giữ những cảm xúc bình yên</h2>
+
+        <p>
+            Có những vùng đất người ta đến để khám phá,
+            nhưng cũng có những vùng đất khiến người ta muốn
+            dừng chân để cảm nhận. Huế là một nơi như thế –
+            bình yên, sâu lắng và luôn mang theo những dấu ấn
+            khó phai trong lòng mỗi người.
+        </p>
+
+        <p>
+            Từ lịch sử, văn hóa, con người đến cảnh sắc thiên nhiên,
+            tất cả đã tạo nên một Huế rất riêng:
+            vừa gần gũi, vừa sâu sắc, vừa mang vẻ đẹp vượt qua thời gian.
+        </p>
+
+        <div class="hue-signature">
+            HUẾ – VẺ ĐẸP CỦA THỜI GIAN
+        </div>
+    </footer>
+
+</div>
+
+<script>
+(function () {
+    const root = document.getElementById("about-hue");
+
+    if (!root) return;
+
+    const items = root.querySelectorAll(".hue-reveal");
+
+    if (!("IntersectionObserver" in window)) {
+        items.forEach(item => item.classList.add("visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08
+    });
+
+    items.forEach(item => observer.observe(item));
+})();
+</script>
+
+</section>
+
         `
     },
 

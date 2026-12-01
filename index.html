@@ -6161,684 +6161,144 @@ closeButton.addEventListener("click", () => {
 }
 
 
-/* =========================================
-   MY SKILL - JAVASCRIPT
-   CONTENT & INTERACTION
-========================================= */
+// ========================================
+// 04 / MY SKILL
+// ========================================
 
-const skillData = {
+const skillDetails = {
 
-    /* WEB DEVELOPMENT */
     web: {
         title: "WEB DEVELOPMENT",
-        sections: [
-            {
-                icon: "fa-book-open",
-                title: "KHÁI NIỆM TỔNG QUÁT",
-                text: "Web Development là lĩnh vực xây dựng và phát triển website, bao gồm việc tạo cấu trúc nội dung, thiết kế giao diện, xây dựng chức năng và xử lý dữ liệu. Đây là lĩnh vực kết hợp giữa tư duy lập trình, khả năng thiết kế và giải quyết vấn đề."
-            },
-            {
-                icon: "fa-layer-group",
-                title: "CÁC KỸ NĂNG THÀNH PHẦN",
-                components: [
-                    {
-                        icon: "fa-brands fa-html5",
-                        name: "HTML",
-                        description: "Ngôn ngữ đánh dấu dùng để xây dựng cấu trúc và nội dung website, bao gồm tiêu đề, đoạn văn, hình ảnh, liên kết và biểu mẫu.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-brands fa-css3-alt",
-                        name: "CSS",
-                        description: "Công cụ định dạng giao diện, màu sắc, kiểu chữ, bố cục, hiệu ứng và khả năng hiển thị trên nhiều thiết bị.",
-                        level: "Nâng cao"
-                    },
-                    {
-                        icon: "fa-brands fa-js",
-                        name: "JavaScript",
-                        description: "Ngôn ngữ lập trình giúp tạo chức năng tương tác, xử lý sự kiện và cập nhật nội dung động.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-brands fa-php",
-                        name: "PHP",
-                        description: "Ngôn ngữ lập trình phía máy chủ, thường dùng để xử lý dữ liệu và phát triển website động.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-mobile-screen",
-                        name: "Responsive Design",
-                        description: "Xây dựng giao diện thích ứng với điện thoại, máy tính bảng và máy tính.",
-                        level: "Nâng cao"
-                    },
-                    {
-                        icon: "fa-solid fa-gauge-high",
-                        name: "Website Optimization",
-                        description: "Tìm hiểu cách cải thiện tốc độ tải trang, cấu trúc và hiệu suất website.",
-                        level: "Cơ bản"
-                    }
-                ]
-            },
-            {
-                icon: "fa-diagram-project",
-                title: "CÁC LĨNH VỰC PHÁT TRIỂN",
-                topics: [
-                    ["Frontend Development", "Xây dựng phần giao diện mà người dùng trực tiếp nhìn thấy và tương tác."],
-                    ["Backend Development", "Xử lý dữ liệu, logic và các chức năng phía máy chủ."],
-                    ["Full-stack Development", "Kết hợp phát triển cả Frontend và Backend."],
-                    ["Responsive Website", "Tối ưu khả năng hiển thị trên nhiều thiết bị."]
-                ]
-            },
-            {
-                icon: "fa-code",
-                title: "CÁC CÔNG NGHỆ CỐT LÕI",
-                topics: [
-                    ["HTML", "Tạo cấu trúc và nội dung trang web."],
-                    ["CSS", "Định dạng giao diện và bố cục."],
-                    ["JavaScript", "Tạo tương tác và xử lý chức năng."],
-                    ["PHP", "Xử lý dữ liệu phía máy chủ."]
-                ]
-            },
-            {
-                icon: "fa-gears",
-                title: "QUY TRÌNH PHÁT TRIỂN WEBSITE",
-                steps: [
-                    ["Phân tích", "Xác định mục tiêu và nội dung cần xây dựng."],
-                    ["Lên cấu trúc", "Tổ chức các trang và thành phần website."],
-                    ["Thiết kế", "Xây dựng giao diện và bố cục hiển thị."],
-                    ["Lập trình", "Viết mã nguồn và xây dựng chức năng."],
-                    ["Kiểm tra", "Phát hiện lỗi và điều chỉnh giao diện."],
-                    ["Triển khai", "Đưa website lên môi trường trực tuyến."]
-                ]
-            },
-            {
-                icon: "fa-globe",
-                title: "ỨNG DỤNG THỰC TẾ",
-                topics: [
-                    ["Personal Website", "Website giới thiệu thông tin cá nhân."],
-                    ["Portfolio", "Trưng bày dự án và năng lực cá nhân."],
-                    ["Blog", "Chia sẻ kiến thức và nội dung."],
-                    ["Business Website", "Website giới thiệu doanh nghiệp và dịch vụ."]
-                ]
-            }
-        ]
+        overview: `
+            Web Development là lĩnh vực tập trung vào việc
+            xây dựng và phát triển website. Quá trình này bao
+            gồm thiết kế giao diện, xây dựng cấu trúc nội dung,
+            lập trình chức năng và tối ưu khả năng hiển thị
+            trên nhiều thiết bị.
+        `
     },
 
-    /* PROGRAMMING */
     programming: {
         title: "PROGRAMMING",
-        sections: [
-            {
-                icon: "fa-book-open",
-                title: "KHÁI NIỆM TỔNG QUÁT",
-                text: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và giải quyết các vấn đề bằng máy tính. Lĩnh vực này đòi hỏi tư duy logic, khả năng phân tích và sự kiên trì trong quá trình học hỏi."
-            },
-            {
-                icon: "fa-layer-group",
-                title: "CÁC KỸ NĂNG THÀNH PHẦN",
-                components: [
-                    {
-                        icon: "fa-solid fa-brain",
-                        name: "Programming Logic",
-                        description: "Tư duy phân tích vấn đề, xác định nguyên nhân và xây dựng hướng giải quyết bằng các bước logic.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-database",
-                        name: "Variables & Data Types",
-                        description: "Tìm hiểu biến, hằng số và các kiểu dữ liệu được sử dụng trong chương trình.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-code-branch",
-                        name: "Conditions & Loops",
-                        description: "Sử dụng câu lệnh điều kiện và vòng lặp để điều khiển luồng thực thi.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-cubes",
-                        name: "Functions",
-                        description: "Tổ chức mã nguồn thành các hàm riêng biệt để tái sử dụng và quản lý chương trình.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-diagram-project",
-                        name: "Algorithms",
-                        description: "Xây dựng trình tự các bước nhằm giải quyết một vấn đề cụ thể.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-bug",
-                        name: "Debugging",
-                        description: "Phát hiện, phân tích nguyên nhân và sửa lỗi trong chương trình.",
-                        level: "Trung cấp"
-                    }
-                ]
-            },
-            {
-                icon: "fa-terminal",
-                title: "NGÔN NGỮ LẬP TRÌNH",
-                topics: [
-                    ["Python", "Ngôn ngữ đa mục đích, có cú pháp dễ đọc và được ứng dụng trong nhiều lĩnh vực."],
-                    ["JavaScript", "Ngôn ngữ lập trình hỗ trợ xây dựng chức năng tương tác cho website."],
-                    ["PHP", "Ngôn ngữ phía máy chủ thường được sử dụng trong phát triển website động."],
-                    ["Programming Logic", "Nền tảng tư duy để phân tích và giải quyết bài toán."]
-                ]
-            },
-            {
-                icon: "fa-gears",
-                title: "QUY TRÌNH LẬP TRÌNH",
-                steps: [
-                    ["Xác định vấn đề", "Hiểu yêu cầu và mục tiêu cần giải quyết."],
-                    ["Phân tích", "Chia vấn đề thành các phần nhỏ hơn."],
-                    ["Xây dựng thuật toán", "Xác định các bước xử lý logic."],
-                    ["Viết chương trình", "Chuyển thuật toán thành mã nguồn."],
-                    ["Kiểm thử", "Kiểm tra kết quả và tìm lỗi."],
-                    ["Cải tiến", "Điều chỉnh và tối ưu chương trình."]
-                ]
-            },
-            {
-                icon: "fa-laptop-code",
-                title: "ỨNG DỤNG THỰC TẾ",
-                topics: [
-                    ["Software Development", "Xây dựng phần mềm và ứng dụng."],
-                    ["Web Programming", "Phát triển các chức năng website."],
-                    ["Data Processing", "Xử lý và phân tích dữ liệu."],
-                    ["Automation", "Tự động hóa một số công việc."]
-                ]
-            }
-        ]
+        overview: `
+            Programming là quá trình sử dụng ngôn ngữ lập trình
+            để xây dựng các chương trình, xử lý dữ liệu và tạo
+            ra những chức năng phục vụ nhu cầu thực tế.
+        `
     },
 
-    /* UI/UX DESIGN */
-    design: {
-        title: "UI/UX DESIGN",
-        sections: [
-            {
-                icon: "fa-book-open",
-                title: "KHÁI NIỆM TỔNG QUÁT",
-                text: "UI/UX Design là lĩnh vực thiết kế giao diện và trải nghiệm người dùng. UI tập trung vào cách sản phẩm được trình bày trực quan, trong khi UX chú trọng đến sự thuận tiện, logic và cảm nhận của người dùng trong quá trình sử dụng."
-            },
-            {
-                icon: "fa-layer-group",
-                title: "CÁC KỸ NĂNG THÀNH PHẦN",
-                components: [
-                    {
-                        icon: "fa-solid fa-display",
-                        name: "UI Design",
-                        description: "Thiết kế giao diện trực quan, các thành phần hiển thị và cách người dùng tương tác với sản phẩm.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-user-check",
-                        name: "UX Design",
-                        description: "Tìm hiểu nhu cầu người dùng và cải thiện trải nghiệm khi sử dụng sản phẩm.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-palette",
-                        name: "Color Theory",
-                        description: "Tìm hiểu nguyên tắc phối màu, độ tương phản và sự hài hòa trong thiết kế.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-font",
-                        name: "Typography",
-                        description: "Lựa chọn và sắp xếp kiểu chữ nhằm tăng tính thẩm mỹ và khả năng đọc.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-table-cells-large",
-                        name: "Layout Design",
-                        description: "Tổ chức bố cục, khoảng cách và cấu trúc nội dung trên giao diện.",
-                        level: "Nâng cao"
-                    },
-                    {
-                        icon: "fa-solid fa-object-group",
-                        name: "Wireframe & Prototype",
-                        description: "Phác thảo cấu trúc và xây dựng nguyên mẫu để hình dung cách sản phẩm hoạt động.",
-                        level: "Cơ bản"
-                    }
-                ]
-            },
-            {
-                icon: "fa-swatchbook",
-                title: "CÁC YẾU TỐ THIẾT KẾ",
-                topics: [
-                    ["Color", "Màu sắc và sự phối hợp giữa các gam màu."],
-                    ["Typography", "Kiểu chữ, kích thước và khả năng đọc."],
-                    ["Spacing", "Khoảng cách và sự cân đối giữa các thành phần."],
-                    ["Visual Hierarchy", "Thứ tự ưu tiên và điểm nhấn thị giác."]
-                ]
-            },
-            {
-                icon: "fa-mobile-screen",
-                title: "THIẾT KẾ TRÊN NHIỀU THIẾT BỊ",
-                topics: [
-                    ["Desktop Design", "Thiết kế giao diện dành cho máy tính."],
-                    ["Tablet Design", "Điều chỉnh bố cục phù hợp máy tính bảng."],
-                    ["Mobile Design", "Tối ưu trải nghiệm trên điện thoại."],
-                    ["Responsive Design", "Đảm bảo giao diện thích ứng với kích thước màn hình."]
-                ]
-            },
-            {
-                icon: "fa-gears",
-                title: "QUY TRÌNH THIẾT KẾ",
-                steps: [
-                    ["Nghiên cứu", "Tìm hiểu mục tiêu và nhu cầu người dùng."],
-                    ["Phác thảo", "Xây dựng ý tưởng và cấu trúc giao diện."],
-                    ["Thiết kế UI", "Lựa chọn màu sắc, kiểu chữ và bố cục."],
-                    ["Tạo Prototype", "Mô phỏng cách người dùng tương tác."],
-                    ["Đánh giá", "Kiểm tra tính trực quan và thuận tiện."],
-                    ["Hoàn thiện", "Điều chỉnh và cải thiện thiết kế."]
-                ]
-            }
-        ]
+    uiux: {
+        title: "UI / UX DESIGN",
+        overview: `
+            UI / UX Design tập trung vào thiết kế giao diện
+            và trải nghiệm người dùng. Mục tiêu là tạo ra
+            sản phẩm kỹ thuật số có bố cục trực quan,
+            dễ sử dụng và mang lại trải nghiệm tốt.
+        `
     },
 
-    /* TOOLS & TECHNOLOGY */
-    tools: {
-        title: "TOOLS & TECHNOLOGY",
-        sections: [
-            {
-                icon: "fa-book-open",
-                title: "KHÁI NIỆM TỔNG QUÁT",
-                text: "Tools & Technology bao gồm các công cụ, nền tảng và công nghệ hỗ trợ quá trình học tập, lập trình, thiết kế và triển khai sản phẩm số. Việc sử dụng thành thạo các công cụ phù hợp giúp tổ chức công việc hiệu quả và nâng cao khả năng phát triển dự án."
-            },
-            {
-                icon: "fa-layer-group",
-                title: "CÁC KỸ NĂNG THÀNH PHẦN",
-                components: [
-                    {
-                        icon: "fa-brands fa-git-alt",
-                        name: "Git",
-                        description: "Công cụ quản lý phiên bản, theo dõi lịch sử thay đổi và hỗ trợ quản lý mã nguồn.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-brands fa-github",
-                        name: "GitHub",
-                        description: "Nền tảng lưu trữ, quản lý và chia sẻ dự án lập trình thông qua Git.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-code",
-                        name: "VS Code",
-                        description: "Trình soạn thảo mã nguồn hỗ trợ viết code, quản lý dự án và mở rộng chức năng.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-screwdriver-wrench",
-                        name: "Browser DevTools",
-                        description: "Công cụ kiểm tra giao diện, theo dõi lỗi và phân tích hoạt động website.",
-                        level: "Cơ bản"
-                    },
-                    {
-                        icon: "fa-solid fa-robot",
-                        name: "AI Tools",
-                        description: "Ứng dụng công cụ trí tuệ nhân tạo để hỗ trợ tìm hiểu kiến thức, lên ý tưởng và xử lý công việc.",
-                        level: "Trung cấp"
-                    },
-                    {
-                        icon: "fa-solid fa-server",
-                        name: "Hosting & Domain",
-                        description: "Tìm hiểu về lưu trữ website, tên miền và cách đưa sản phẩm lên Internet.",
-                        level: "Cơ bản"
-                    }
-                ]
-            },
-            {
-                icon: "fa-toolbox",
-                title: "CÁC CÔNG CỤ HỖ TRỢ",
-                topics: [
-                    ["Code Editor", "Môi trường viết và chỉnh sửa mã nguồn."],
-                    ["Browser", "Kiểm tra và trải nghiệm website."],
-                    ["DevTools", "Phân tích giao diện và phát hiện lỗi."],
-                    ["AI Assistant", "Hỗ trợ tìm hiểu và phát triển ý tưởng."]
-                ]
-            },
-            {
-                icon: "fa-microchip",
-                title: "CÁC CÔNG NGHỆ LIÊN QUAN",
-                topics: [
-                    ["Database", "Hệ thống lưu trữ và quản lý dữ liệu."],
-                    ["Hosting", "Dịch vụ lưu trữ website trực tuyến."],
-                    ["Domain", "Tên miền giúp truy cập website."],
-                    ["API", "Cơ chế kết nối và trao đổi dữ liệu giữa các hệ thống."]
-                ]
-            },
-            {
-                icon: "fa-gears",
-                title: "QUY TRÌNH SỬ DỤNG CÔNG CỤ",
-                steps: [
-                    ["Lựa chọn", "Xác định công cụ phù hợp với mục tiêu."],
-                    ["Thiết lập", "Cài đặt và cấu hình môi trường làm việc."],
-                    ["Thực hành", "Sử dụng công cụ trong dự án thực tế."],
-                    ["Quản lý", "Sắp xếp và theo dõi các tài nguyên."],
-                    ["Cải thiện", "Tìm hiểu thêm tính năng và phương pháp mới."]
-                ]
-            }
-        ]
+    technology: {
+        title: "TECHNOLOGY",
+        overview: `
+            Technology là lĩnh vực tìm hiểu và ứng dụng
+            các công nghệ kỹ thuật số hiện đại, bao gồm
+            trí tuệ nhân tạo (AI), các công cụ công nghệ
+            và những xu hướng phát triển mới.
+        `
     }
+
 };
 
 
-/* =========================================
-   SKILL STATISTICS
-========================================= */
+// ========================================
+// OPEN SKILL DETAIL
+// ========================================
 
-const skillStats = [
-    {
-        title: "WEB DEVELOPMENT",
-        icon: "fa-code",
-        items: [
-            ["HTML", 35],
-            ["CSS", 75],
-            ["JavaScript", 50],
-            ["PHP", 50]
-        ]
-    },
-    {
-        title: "PROGRAMMING",
-        icon: "fa-terminal",
-        items: [
-            ["Python", 30],
-            ["JavaScript", 50],
-            ["PHP", 50]
-        ]
-    },
-    {
-        title: "TOOLS & TECHNOLOGY",
-        icon: "fa-microchip",
-        items: [
-            ["Git", 50]
-        ]
-    }
-];
+function openDetailPage(skillId) {
 
+    const skill = skillDetails[skillId];
 
-/* =========================================
-   RENDER COMPONENT SKILLS
-========================================= */
+    if (!skill) return;
 
-function renderComponentSkills(components) {
-    return `
-        <div class="component-skill-list">
-            ${components.map(item => `
-                <div class="component-skill">
-                    <div class="component-skill-top">
-                        <i class="${item.icon}"></i>
-                        <strong>${item.name}</strong>
-                    </div>
+    // Tìm hoặc tạo trang chi tiết
+    let detailPage = document.getElementById("skill-detail-page");
 
-                    <p>${item.description}</p>
+    if (!detailPage) {
 
-                    <span class="component-level">
-                        <i class="fa-solid fa-arrow-up-right-dots"></i>
-                        ${item.level}
-                    </span>
-                </div>
-            `).join("")}
-        </div>
-    `;
-}
+        detailPage = document.createElement("div");
 
+        detailPage.id = "skill-detail-page";
+        detailPage.className = "detail-page";
 
-/* =========================================
-   RENDER TOPICS
-========================================= */
-
-function renderTopics(topics) {
-    return `
-        <div class="topic-list">
-            ${topics.map(item => `
-                <div class="topic">
-                    <h4>${item[0]}</h4>
-                    <p>${item[1]}</p>
-                </div>
-            `).join("")}
-        </div>
-    `;
-}
-
-
-/* =========================================
-   RENDER STEPS
-========================================= */
-
-function renderSteps(steps) {
-    return `
-        <div class="step-list">
-            ${steps.map((item, index) => `
-                <div class="step">
-                    <div class="step-number">
-                        ${String(index + 1).padStart(2, "0")}
-                    </div>
-
-                    <div>
-                        <h4>${item[0]}</h4>
-                        <p>${item[1]}</p>
-                    </div>
-                </div>
-            `).join("")}
-        </div>
-    `;
-}
-
-
-/* =========================================
-   RENDER STATISTICS
-========================================= */
-
-function renderStatistics() {
-    return `
-        <div class="content-section">
-            <h3 class="section-title">
-                <i class="fa-solid fa-chart-line"></i>
-                TỔNG QUAN KỸ NĂNG
-            </h3>
-
-            <p class="section-text">
-                Thống kê thể hiện mức độ tự đánh giá hiện tại đối với
-                một số kỹ năng đã được xác định. Các tỷ lệ có thể được
-                cập nhật khi kiến thức và kinh nghiệm được cải thiện.
-            </p>
-        </div>
-
-        <div class="statistics-grid">
-            ${skillStats.map(group => `
-                <div class="stat-group">
-                    <h3>
-                        <i class="fa-solid ${group.icon}"></i>
-                        ${group.title}
-                    </h3>
-
-                    ${group.items.map(item => `
-                        <div class="stat-item">
-                            <div class="stat-info">
-                                <span>${item[0]}</span>
-                                <strong>${item[1]}%</strong>
-                            </div>
-
-                            <div class="progress-bar">
-                                <div class="progress-fill"
-                                     data-width="${item[1]}%">
-                                </div>
-                            </div>
-                        </div>
-                    `).join("")}
-                </div>
-            `).join("")}
-        </div>
-
-        <div class="content-section" style="margin-top:20px">
-            <h3 class="section-title">
-                <i class="fa-solid fa-award"></i>
-                CÁC CẤP ĐỘ KỸ NĂNG
-            </h3>
-
-            <div class="level-overview">
-                <div class="level-card">
-                    <i class="fa-solid fa-seedling"></i>
-                    <strong>BASIC</strong>
-                    <span>Cơ bản</span>
-                </div>
-
-                <div class="level-card">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <strong>INTERMEDIATE</strong>
-                    <span>Trung cấp</span>
-                </div>
-
-                <div class="level-card">
-                    <i class="fa-solid fa-star"></i>
-                    <strong>ADVANCED</strong>
-                    <span>Nâng cao</span>
-                </div>
-            </div>
-        </div>
-
-        <p class="statistics-note">
-            <i class="fa-solid fa-circle-info"></i>
-            Các tỷ lệ phần trăm là mức tự đánh giá tham khảo,
-            không phải kết quả kiểm tra hay chứng nhận chuyên môn.
-        </p>
-    `;
-}
-
-
-/* =========================================
-   OPEN SKILL DETAIL
-========================================= */
-
-function openSkill(type) {
-
-    const home = document.getElementById("skillHome");
-    const detail = document.getElementById("skillDetail");
-    const title = document.getElementById("detailTitle");
-    const content = document.getElementById("detailContent");
-    const wrapper = document.getElementById("mySkill");
-
-    if (!home || !detail || !title || !content || !wrapper) {
-        console.error("Không tìm thấy thành phần MY SKILL.");
-        return;
+        document.body.appendChild(detailPage);
     }
 
-    const data = skillData[type];
+    // Nội dung trang chi tiết
+    detailPage.innerHTML = `
 
-    if (type !== "statistics" && !data) {
-        console.error("Không tìm thấy danh mục:", type);
-        return;
-    }
+        <div class="detail-container">
 
-    home.style.display = "none";
-    detail.style.display = "block";
+            <button
+                class="detail-close"
+                type="button"
+                onclick="closeSkillDetail()">
 
-    /* Chuyển sang giao diện vàng nâu */
-    wrapper.classList.add("detail-mode");
+                ❎ ĐÓNG TAB
 
-    if (type === "statistics") {
+            </button>
 
-        title.textContent = "SKILL STATISTICS";
-        content.innerHTML = renderStatistics();
+            <div class="detail-content">
 
-        requestAnimationFrame(() => {
-            content.querySelectorAll(".progress-fill").forEach(bar => {
-                bar.style.width = bar.dataset.width;
-            });
-        });
+                <div class="detail-heading">
+                    04 / MY SKILL
+                </div>
 
-    } else {
+                <h2 class="detail-title">
+                    ${skill.title}
+                </h2>
 
-        title.textContent = data.title;
+                <div class="detail-line"></div>
 
-        content.innerHTML = data.sections.map(section => `
-            <div class="content-section">
+                <div class="detail-section">
 
-                <h3 class="section-title">
-                    <i class="fa-solid ${section.icon}"></i>
-                    ${section.title}
-                </h3>
+                    <h3>OVERVIEW</h3>
 
-                ${
-                    section.text
-                    ? `<p class="section-text">${section.text}</p>`
-                    : ""
-                }
+                    <p>
+                        ${skill.overview}
+                    </p>
 
-                ${
-                    section.components
-                    ? renderComponentSkills(section.components)
-                    : ""
-                }
-
-                ${
-                    section.topics
-                    ? renderTopics(section.topics)
-                    : ""
-                }
-
-                ${
-                    section.steps
-                    ? renderSteps(section.steps)
-                    : ""
-                }
+                </div>
 
             </div>
-        `).join("");
 
-    }
+        </div>
 
-    detail.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    `;
+
+    // Hiển thị trang
+    detailPage.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
 }
 
 
-/* =========================================
-   BACK TO MY SKILL
-========================================= */
+// ========================================
+// CLOSE SKILL DETAIL
+// ========================================
 
-function closeSkill() {
+function closeSkillDetail() {
 
-    const wrapper = document.getElementById("mySkill");
-    const home = document.getElementById("skillHome");
-    const detail = document.getElementById("skillDetail");
+    const detailPage =
+        document.getElementById("skill-detail-page");
 
-    if (!wrapper || !home || !detail) {
-        return;
+    if (detailPage) {
+        detailPage.style.display = "none";
     }
 
-    detail.style.display = "none";
-    home.style.display = "block";
+    document.body.style.overflow = "";
 
-    /* Khôi phục giao diện xanh đen */
-    wrapper.classList.remove("detail-mode");
-
-    home.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
 }
 
-
-/* =========================================
-   INITIALIZATION
-========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const skillSection = document.getElementById("mySkill");
-
-    if (!skillSection) {
-        console.warn("MY SKILL chưa được tìm thấy trên trang.");
-        return;
-    }
-
-    console.log("MY SKILL đã được khởi tạo thành công.");
-
-});
 
 
 

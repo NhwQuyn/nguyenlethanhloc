@@ -6030,118 +6030,6 @@ closeButton.addEventListener("click", () => {
 <\/script>
 
 
-// ==========================================
-// 04 / MY SKILL - WORKING DETAIL SYSTEM
-// ==========================================
-
-const skillDetails = {
-    web: {
-        title: "WEB DEVELOPMENT",
-        overview: "Web Development là lĩnh vực tập trung vào việc xây dựng và phát triển website. Quá trình này bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
-    },
-
-    programming: {
-        title: "PROGRAMMING",
-        overview: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ nhu cầu thực tế."
-    },
-
-    uiux: {
-        title: "UI / UX DESIGN",
-        overview: "UI / UX Design tập trung vào thiết kế giao diện và trải nghiệm người dùng, hướng đến những sản phẩm kỹ thuật số có bố cục trực quan, dễ sử dụng và thân thiện."
-    },
-
-    technology: {
-        title: "TECHNOLOGY",
-        overview: "Technology là lĩnh vực tìm hiểu và ứng dụng công nghệ hiện đại, bao gồm trí tuệ nhân tạo (AI), công cụ kỹ thuật số và những xu hướng phát triển công nghệ mới."
-    }
-};
-
-
-// ==========================================
-// OPEN DETAIL
-// ==========================================
-
-function openSkillDetail(skillId) {
-
-    const skill = skillDetails[skillId];
-
-    if (!skill) {
-        console.error("Không tìm thấy kỹ năng:", skillId);
-        return;
-    }
-
-    let page = document.getElementById("skill-detail-page");
-
-    if (!page) {
-        page = document.createElement("div");
-        page.id = "skill-detail-page";
-        document.body.appendChild(page);
-    }
-
-    page.replaceChildren();
-
-    const container = document.createElement("div");
-    container.className = "detail-container";
-
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "detail-close";
-    close.textContent = "❎ ĐÓNG TAB";
-    close.addEventListener("click", closeSkillDetail);
-
-    const heading = document.createElement("div");
-    heading.className = "detail-heading";
-    heading.textContent = "04 / MY SKILL";
-
-    const title = document.createElement("h2");
-    title.className = "detail-title";
-    title.textContent = skill.title;
-
-    const line = document.createElement("div");
-    line.className = "detail-line";
-
-    const section = document.createElement("div");
-    section.className = "detail-section";
-
-    const sectionTitle = document.createElement("h3");
-    sectionTitle.textContent = "OVERVIEW";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = skill.overview;
-
-    section.append(sectionTitle, paragraph);
-
-    container.append(
-        close,
-        heading,
-        title,
-        line,
-        section
-    );
-
-    page.appendChild(container);
-
-    page.style.display = "flex";
-    document.body.style.overflow = "hidden";
-}
-
-
-// ==========================================
-// CLOSE DETAIL
-// ==========================================
-
-function closeSkillDetail() {
-
-    const page = document.getElementById("skill-detail-page");
-
-    if (!page) return;
-
-    page.style.display = "none";
-    document.body.style.overflow = "";
-}
-
-
-
 </body>
 </html>
 `;
@@ -6150,6 +6038,106 @@ function closeSkillDetail() {
     newTab.document.write(pageHTML);
     newTab.document.close();
 }
+
+
+(() => {
+    "use strict";
+
+    // DỮ LIỆU CHI TIẾT KỸ NĂNG
+    const skillData = {
+        web: {
+            title: "WEB DEVELOPMENT",
+            overview: "Web Development là lĩnh vực tập trung vào việc xây dựng và phát triển website. Quá trình này bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
+        },
+
+        programming: {
+            title: "PROGRAMMING",
+            overview: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ nhu cầu thực tế."
+        },
+
+        uiux: {
+            title: "UI / UX DESIGN",
+            overview: "UI / UX Design tập trung vào thiết kế giao diện và trải nghiệm người dùng, hướng đến những sản phẩm kỹ thuật số có bố cục trực quan, dễ sử dụng và thân thiện."
+        },
+
+        technology: {
+            title: "TECHNOLOGY",
+            overview: "Technology là lĩnh vực tìm hiểu và ứng dụng công nghệ hiện đại, bao gồm trí tuệ nhân tạo (AI), công cụ kỹ thuật số và những xu hướng công nghệ mới."
+        }
+    };
+
+    // MỞ TAB CHI TIẾT
+    function openSkillDetail(id) {
+        const skill = skillData[id];
+
+        if (!skill) {
+            console.error("Không tìm thấy dữ liệu kỹ năng:", id);
+            return;
+        }
+
+        let page = document.getElementById("skill-detail-page");
+
+        if (!page) {
+            page = document.createElement("div");
+            page.id = "skill-detail-page";
+            document.body.appendChild(page);
+        }
+
+        page.innerHTML = "";
+
+        const container = document.createElement("div");
+        container.className = "detail-container";
+
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.className = "detail-close";
+        closeButton.textContent = "❎ ĐÓNG TAB";
+        closeButton.addEventListener("click", closeSkillDetail);
+
+        const heading = document.createElement("div");
+        heading.className = "detail-heading";
+        heading.textContent = "04 / MY SKILL";
+
+        const title = document.createElement("h2");
+        title.className = "detail-title";
+        title.textContent = skill.title;
+
+        const line = document.createElement("div");
+        line.className = "detail-line";
+
+        const section = document.createElement("div");
+        section.className = "detail-section";
+
+        const sectionTitle = document.createElement("h3");
+        sectionTitle.textContent = "OVERVIEW";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = skill.overview;
+
+        section.append(sectionTitle, paragraph);
+        container.append(closeButton, heading, title, line, section);
+        page.appendChild(container);
+
+        page.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+
+    // ĐÓNG TAB CHI TIẾT
+    function closeSkillDetail() {
+        const page = document.getElementById("skill-detail-page");
+
+        if (!page) return;
+
+        page.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    // KẾT NỐI VỚI HTML ONCLICK
+    window.openSkillDetail = openSkillDetail;
+    window.closeSkillDetail = closeSkillDetail;
+
+})();
+
 
 
 /* =================================

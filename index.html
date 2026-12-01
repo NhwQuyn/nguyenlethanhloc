@@ -2188,45 +2188,34 @@ WELCOME TO MY WORLD!
         <span>04 /</span> MY SKILL
     </h2>
 
-    <div class="info-list">
+ <div class="info-list">
 
-        <button class="info-item" type="button"
-            onclick="openDetailPage('web')">
+    <button class="info-item" type="button" data-skill="web">
+        <div class="info-label">WEB DEVELOPMENT</div>
+        <div class="info-value">Website Design &amp; Development</div>
+        <span class="info-open">VIEW DETAILS ↗</span>
+    </button>
 
-            <div class="info-label">WEB DEVELOPMENT</div>
-            <div class="info-value">Website Design & Development</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
+    <button class="info-item" type="button" data-skill="programming">
+        <div class="info-label">PROGRAMMING</div>
+        <div class="info-value">Programming Fundamentals</div>
+        <span class="info-open">VIEW DETAILS ↗</span>
+    </button>
 
-        </button>
+    <button class="info-item" type="button" data-skill="uiux">
+        <div class="info-label">UI / UX DESIGN</div>
+        <div class="info-value">User Interface &amp; Experience</div>
+        <span class="info-open">VIEW DETAILS ↗</span>
+    </button>
 
-        <button class="info-item" type="button"
-            onclick="openDetailPage('programming')">
+    <button class="info-item" type="button" data-skill="technology">
+        <div class="info-label">TECHNOLOGY</div>
+        <div class="info-value">Digital Technology &amp; AI</div>
+        <span class="info-open">VIEW DETAILS ↗</span>
+    </button>
 
-            <div class="info-label">PROGRAMMING</div>
-            <div class="info-value">Programming Fundamentals</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
+</div>
 
-        </button>
-
-        <button class="info-item" type="button"
-            onclick="openDetailPage('uiux')">
-
-            <div class="info-label">UI / UX DESIGN</div>
-            <div class="info-value">User Interface & Experience</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-
-        </button>
-
-        <button class="info-item" type="button"
-            onclick="openDetailPage('technology')">
-
-            <div class="info-label">TECHNOLOGY</div>
-            <div class="info-value">Digital Technology & AI</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-
-        </button>
-
-    </div>
 
 </section>
 
@@ -6040,102 +6029,74 @@ closeButton.addEventListener("click", () => {
 }
 
 
-(() => {
-    "use strict";
 
-    // DỮ LIỆU CHI TIẾT KỸ NĂNG
-    const skillData = {
+(() => {
+    const data = {
         web: {
             title: "WEB DEVELOPMENT",
-            overview: "Web Development là lĩnh vực tập trung vào việc xây dựng và phát triển website. Quá trình này bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
+            overview: "Web Development là lĩnh vực xây dựng và phát triển website, bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung và lập trình chức năng."
         },
-
         programming: {
             title: "PROGRAMMING",
-            overview: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ nhu cầu thực tế."
+            overview: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình và phát triển các chức năng."
         },
-
         uiux: {
             title: "UI / UX DESIGN",
-            overview: "UI / UX Design tập trung vào thiết kế giao diện và trải nghiệm người dùng, hướng đến những sản phẩm kỹ thuật số có bố cục trực quan, dễ sử dụng và thân thiện."
+            overview: "UI / UX Design tập trung vào giao diện và trải nghiệm người dùng, hướng đến sản phẩm trực quan và dễ sử dụng."
         },
-
         technology: {
             title: "TECHNOLOGY",
-            overview: "Technology là lĩnh vực tìm hiểu và ứng dụng công nghệ hiện đại, bao gồm trí tuệ nhân tạo (AI), công cụ kỹ thuật số và những xu hướng công nghệ mới."
+            overview: "Technology là lĩnh vực tìm hiểu và ứng dụng công nghệ hiện đại, trí tuệ nhân tạo và công cụ kỹ thuật số."
         }
     };
 
-    // MỞ TAB CHI TIẾT
-    function openSkillDetail(id) {
-        const skill = skillData[id];
+    function closeTab() {
+        const page = document.getElementById("skill-detail-page");
+        if (page) page.remove();
+        document.body.style.overflow = "";
+    }
 
-        if (!skill) {
-            console.error("Không tìm thấy dữ liệu kỹ năng:", id);
-            return;
-        }
+    function openTab(id) {
+        const item = data[id];
+        if (!item) return;
 
-        let page = document.getElementById("skill-detail-page");
+        closeTab();
 
-        if (!page) {
-            page = document.createElement("div");
-            page.id = "skill-detail-page";
-            document.body.appendChild(page);
-        }
+        const page = document.createElement("div");
+        page.id = "skill-detail-page";
 
-        page.innerHTML = "";
+        page.innerHTML = `
+            <div class="detail-container">
+                <button type="button" class="detail-close">
+                    ❎ ĐÓNG TAB
+                </button>
+                <div class="detail-heading">04 / MY SKILL</div>
+                <h2 class="detail-title">${item.title}</h2>
+                <div class="detail-line"></div>
+                <div class="detail-section">
+                    <h3>OVERVIEW</h3>
+                    <p>${item.overview}</p>
+                </div>
+            </div>
+        `;
 
-        const container = document.createElement("div");
-        container.className = "detail-container";
+        document.body.appendChild(page);
 
-        const closeButton = document.createElement("button");
-        closeButton.type = "button";
-        closeButton.className = "detail-close";
-        closeButton.textContent = "❎ ĐÓNG TAB";
-        closeButton.addEventListener("click", closeSkillDetail);
-
-        const heading = document.createElement("div");
-        heading.className = "detail-heading";
-        heading.textContent = "04 / MY SKILL";
-
-        const title = document.createElement("h2");
-        title.className = "detail-title";
-        title.textContent = skill.title;
-
-        const line = document.createElement("div");
-        line.className = "detail-line";
-
-        const section = document.createElement("div");
-        section.className = "detail-section";
-
-        const sectionTitle = document.createElement("h3");
-        sectionTitle.textContent = "OVERVIEW";
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = skill.overview;
-
-        section.append(sectionTitle, paragraph);
-        container.append(closeButton, heading, title, line, section);
-        page.appendChild(container);
+        page.querySelector(".detail-close")
+            .addEventListener("click", closeTab);
 
         page.style.display = "flex";
         document.body.style.overflow = "hidden";
     }
 
-    // ĐÓNG TAB CHI TIẾT
-    function closeSkillDetail() {
-        const page = document.getElementById("skill-detail-page");
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("#skill button[data-skill]");
 
-        if (!page) return;
+        if (!button) return;
 
-        page.style.display = "none";
-        document.body.style.overflow = "";
-    }
-
-    // KẾT NỐI VỚI HTML ONCLICK
-    window.openSkillDetail = openSkillDetail;
-    window.closeSkillDetail = closeSkillDetail;
-
+        event.preventDefault();
+        openTab(button.dataset.skill);
+    });
 })();
 
 

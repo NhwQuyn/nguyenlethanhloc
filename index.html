@@ -1330,6 +1330,262 @@ footer {
 </style>
 
 
+/* =========================================
+   03 / MY SKILL
+   NAVY - CYAN - GOLD BROWN
+========================================= */
+
+.my-skill {
+    --skill-bg: #101923;
+    --skill-card: #172532;
+    --skill-cyan: #63c9ed;
+    --skill-text: #e8f1f7;
+    --skill-muted: #9aabb8;
+    --skill-gold: #d5b36b;
+
+    position: relative;
+    width: 100%;
+    padding: 28px 20px;
+    margin: 25px auto;
+    color: var(--skill-text);
+    background: linear-gradient(145deg, #101923, #142432);
+    border: 1px solid rgba(99, 201, 237, .18);
+    border-radius: 22px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.my-skill * {
+    box-sizing: border-box;
+}
+
+.my-skill .skill-heading {
+    margin-bottom: 24px;
+}
+
+.my-skill .subheading {
+    color: var(--skill-cyan);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.my-skill .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.my-skill .skill-card,
+.my-skill .statistics-card {
+    position: relative;
+    min-height: 125px;
+    padding: 18px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(145deg, #1b2c3b, #14212d);
+    border: 1px solid rgba(99, 201, 237, .2);
+    border-radius: 17px;
+    transition: .3s ease;
+}
+
+.my-skill .skill-card:hover,
+.my-skill .statistics-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--skill-cyan);
+    box-shadow: 0 8px 25px rgba(53, 174, 220, .12);
+}
+
+.my-skill .skill-card h3,
+.my-skill .statistics-card h3 {
+    margin: 0;
+    color: #eaf7ff;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: .6px;
+}
+
+.my-skill .skill-card p,
+.my-skill .statistics-card p {
+    margin: 8px 0 0;
+    color: var(--skill-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.my-skill .skill-card-arrow,
+.my-skill .view-details {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    margin-top: 12px;
+    padding: 7px 11px;
+    color: var(--skill-cyan);
+    background: rgba(99, 201, 237, .09);
+    border: 1px solid rgba(99, 201, 237, .3);
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.my-skill .skill-card-arrow:hover,
+.my-skill .view-details:hover {
+    color: #101923;
+    background: var(--skill-cyan);
+}
+
+.my-skill .statistics-card {
+    grid-column: 1 / -1;
+    min-height: 110px;
+}
+
+/* DETAIL VIEW */
+
+.my-skill #skillDetail {
+    display: none;
+}
+
+.my-skill.detail-mode {
+    background: linear-gradient(145deg, #211b14, #392c1c);
+    border-color: rgba(213, 179, 107, .35);
+}
+
+.my-skill.detail-mode .subheading {
+    color: var(--skill-gold);
+}
+
+.my-skill .detail-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.my-skill .back-button {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    color: #e4c98f;
+    background: rgba(213, 179, 107, .1);
+    border: 1px solid rgba(213, 179, 107, .35);
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.my-skill .detail-header h2 {
+    margin: 0;
+    color: #e4c98f;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.my-skill .detail-content {
+    color: #f0e5d1;
+    line-height: 1.75;
+}
+
+.my-skill .content-section {
+    margin: 17px 0;
+    padding: 17px;
+    background: rgba(255, 226, 174, .055);
+    border: 1px solid rgba(213, 179, 107, .2);
+    border-radius: 15px;
+}
+
+.my-skill .content-section h3 {
+    margin: 0 0 12px;
+    color: #e4c98f;
+    font-size: 14px;
+}
+
+.my-skill .content-section p {
+    margin: 7px 0;
+    color: #e4d7c1;
+    font-size: 13px;
+}
+
+.my-skill .component-skill,
+.my-skill .topic,
+.my-skill .step {
+    margin: 9px 0;
+    padding: 12px;
+    color: #eee0c8;
+    background: rgba(213, 179, 107, .07);
+    border-left: 3px solid #c9a45f;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.my-skill .component-skill strong,
+.my-skill .topic strong,
+.my-skill .step strong {
+    color: #e4c98f;
+}
+
+.my-skill .stat-group {
+    margin: 15px 0;
+}
+
+.my-skill .stat-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: #f0e5d1;
+    font-size: 13px;
+}
+
+.my-skill .stat-track {
+    height: 8px;
+    overflow: hidden;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+}
+
+.my-skill .progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #a98243, #e4c98f);
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.my-skill .skill-note {
+    margin-top: 18px;
+    color: #bba98d;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .my-skill {
+        padding: 22px 14px;
+    }
+
+    .my-skill .skill-grid {
+        gap: 10px;
+    }
+
+    .my-skill .skill-card {
+        min-height: 120px;
+        padding: 14px 11px;
+    }
+
+    .my-skill .skill-card h3 {
+        font-size: 11px;
+    }
+
+    .my-skill .detail-header h2 {
+        font-size: 14px;
+    }
+}
+
+
+
 <!-- ==========================================
      HTML
 ========================================== -->
@@ -2138,57 +2394,117 @@ WELCOME TO MY WORLD!
 
     </section>
 
-    <section class="section-card" id="skills">
+    
+<section class="my-skill" id="mySkill">
 
-        <h2 class="section-title">
-            <span>04 /</span> MY SKILLS
-        </h2>
+    <!-- MAIN PAGE -->
+    <div id="skillHome">
 
-        <div class="skill">
+        <div class="skill-heading">
+            <span class="subheading">03 / MY SKILL</span>
+        </div>
 
-            <div class="skill-heading">
-                <span>HTML</span>
-                <span>60%</span>
+        <div class="skill-grid">
+
+            <!-- 01 WEB DEVELOPMENT -->
+            <div class="skill-card">
+                <div>
+                    <h3>WEB DEVELOPMENT</h3>
+                    <p>Website structure, development and coding.</p>
+                </div>
+
+                <button type="button"
+                        class="skill-card-arrow"
+                        onclick="openSkill('web')">
+                    ↗
+                </button>
             </div>
 
-            <div class="skill-bar">
-                <div class="skill-progress" style="--progress:60%"></div>
+            <!-- 02 PROGRAMMING -->
+            <div class="skill-card">
+                <div>
+                    <h3>PROGRAMMING</h3>
+                    <p>Programming languages and logical thinking.</p>
+                </div>
+
+                <button type="button"
+                        class="skill-card-arrow"
+                        onclick="openSkill('programming')">
+                    ↗
+                </button>
+            </div>
+
+            <!-- 03 UI/UX DESIGN -->
+            <div class="skill-card">
+                <div>
+                    <h3>UI/UX DESIGN</h3>
+                    <p>Interface design and user experience.</p>
+                </div>
+
+                <button type="button"
+                        class="skill-card-arrow"
+                        onclick="openSkill('design')">
+                    ↗
+                </button>
+            </div>
+
+            <!-- 04 TOOLS & TECHNOLOGY -->
+            <div class="skill-card">
+                <div>
+                    <h3>TOOLS & TECHNOLOGY</h3>
+                    <p>Development tools and digital technology.</p>
+                </div>
+
+                <button type="button"
+                        class="skill-card-arrow"
+                        onclick="openSkill('tools')">
+                    ↗
+                </button>
+            </div>
+
+            <!-- 05 SKILL STATISTICS -->
+            <div class="statistics-card">
+
+                <div>
+                    <h3>SKILL STATISTICS</h3>
+                    <p>Explore the overall skill assessment.</p>
+                </div>
+
+                <button type="button"
+                        class="view-details"
+                        onclick="openSkill('statistics')">
+                    VIEW DETAILS ↗
+                </button>
+
             </div>
 
         </div>
+    </div>
 
-        <div class="skill">
+    <!-- DETAIL PAGE -->
+    <div id="skillDetail" style="display:none;">
 
-            <div class="skill-heading">
-                <span>CSS</span>
-                <span>50%</span>
-            </div>
+        <div class="detail-header">
 
-            <div class="skill-bar">
-                <div class="skill-progress" style="--progress:50%"></div>
-            </div>
+            <!-- BACK BUTTON -->
+            <button type="button"
+                    class="back-button"
+                    onclick="closeSkill()">
+                ← BACK
+            </button>
 
-        </div>
-
-        <div class="skill">
-
-            <div class="skill-heading">
-                <span>Information Technology</span>
-                <span>55%</span>
-            </div>
-
-            <div class="skill-bar">
-                <div class="skill-progress" style="--progress:55%"></div>
-            </div>
+            <h2 id="detailTitle">SKILL DETAILS</h2>
 
         </div>
 
-        <p class="skill-note">
-            Các tỷ lệ trên chỉ là mức tự đánh giá minh họa,
-            không phải kết quả kiểm tra chuyên môn.
-        </p>
+        <!-- DETAIL CONTENT -->
+        <div class="detail-content" id="detailContent">
+        </div>
 
-    </section>
+    </div>
+
+</section>
+
 
     <section class="section-card" id="goals">
 
@@ -5997,6 +6313,265 @@ closeButton.addEventListener("click", () => {
     newTab.document.write(pageHTML);
     newTab.document.close();
 }
+
+/* =========================================
+   MY SKILL - JAVASCRIPT
+========================================= */
+
+const skillData = {
+    web: {
+        title: "WEB DEVELOPMENT",
+        intro: "Phát triển website là lĩnh vực tập trung vào việc xây dựng, thiết kế và hoàn thiện các trang web.",
+        components: [
+            ["HTML", "Cấu trúc nội dung website."],
+            ["CSS", "Thiết kế giao diện, màu sắc và bố cục."],
+            ["JavaScript", "Tạo tương tác và xử lý chức năng."],
+            ["PHP", "Tìm hiểu xử lý dữ liệu phía máy chủ."]
+        ],
+        topics: [
+            "Cấu trúc trang HTML",
+            "Thiết kế giao diện bằng CSS",
+            "Responsive Web Design",
+            "Tương tác website với JavaScript",
+            "Kiến thức cơ bản về PHP"
+        ],
+        steps: [
+            "Nắm vững cấu trúc HTML.",
+            "Rèn luyện khả năng thiết kế với CSS.",
+            "Tìm hiểu JavaScript và các thao tác tương tác.",
+            "Thực hành xây dựng website hoàn chỉnh."
+        ]
+    },
+
+    programming: {
+        title: "PROGRAMMING",
+        intro: "Lập trình là quá trình xây dựng tư duy logic và sử dụng ngôn ngữ lập trình để giải quyết vấn đề.",
+        components: [
+            ["Python", "Làm quen với cú pháp và tư duy lập trình."],
+            ["JavaScript", "Xây dựng các chức năng tương tác."],
+            ["PHP", "Tìm hiểu lập trình phía máy chủ."]
+        ],
+        topics: [
+            "Biến và kiểu dữ liệu",
+            "Câu lệnh điều kiện",
+            "Vòng lặp",
+            "Hàm và cách tổ chức chương trình",
+            "Tư duy giải quyết vấn đề"
+        ],
+        steps: [
+            "Làm quen với cú pháp ngôn ngữ.",
+            "Thực hành các bài tập cơ bản.",
+            "Rèn luyện tư duy logic.",
+            "Từng bước xây dựng chương trình nhỏ."
+        ]
+    },
+
+    design: {
+        title: "UI/UX DESIGN",
+        intro: "UI/UX Design hướng đến việc xây dựng giao diện trực quan, dễ sử dụng và mang lại trải nghiệm tốt.",
+        components: [
+            ["UI Design", "Thiết kế giao diện và bố cục."],
+            ["UX Design", "Tìm hiểu trải nghiệm người dùng."],
+            ["Color & Typography", "Phối hợp màu sắc và kiểu chữ."],
+            ["Layout Design", "Sắp xếp các thành phần giao diện."]
+        ],
+        topics: [
+            "Nguyên tắc thiết kế giao diện",
+            "Bố cục và khoảng cách",
+            "Màu sắc và kiểu chữ",
+            "Thiết kế responsive",
+            "Trải nghiệm người dùng"
+        ],
+        steps: [
+            "Quan sát và phân tích giao diện.",
+            "Tìm hiểu nguyên tắc thiết kế.",
+            "Thực hành xây dựng bố cục.",
+            "Cải thiện trải nghiệm sử dụng."
+        ]
+    },
+
+    tools: {
+        title: "TOOLS & TECHNOLOGY",
+        intro: "Tìm hiểu các công cụ và công nghệ hỗ trợ quá trình phát triển, quản lý và hoàn thiện sản phẩm số.",
+        components: [
+            ["Git", "Quản lý phiên bản mã nguồn."],
+            ["GitHub", "Lưu trữ và quản lý dự án."],
+            ["Visual Studio Code", "Trình soạn thảo mã nguồn."],
+            ["Browser DevTools", "Kiểm tra và gỡ lỗi website."]
+        ],
+        topics: [
+            "Quản lý mã nguồn",
+            "Làm việc với Git và GitHub",
+            "Sử dụng công cụ lập trình",
+            "Kiểm tra và sửa lỗi",
+            "Quản lý dự án cá nhân"
+        ],
+        steps: [
+            "Làm quen với các công cụ phát triển.",
+            "Thực hành quản lý mã nguồn.",
+            "Tìm hiểu quy trình lưu trữ dự án.",
+            "Ứng dụng công cụ vào dự án thực tế."
+        ]
+    }
+};
+
+/* SKILL STATISTICS */
+
+const skillStats = [
+    { name: "HTML", value: 35 },
+    { name: "CSS", value: 75 },
+    { name: "JavaScript", value: 50 },
+    { name: "PHP", value: 50 },
+    { name: "Python", value: 30 },
+    { name: "Git", value: 50 }
+];
+
+/* RENDER DETAIL */
+
+function renderComponentSkills(items) {
+    return items.map(item => `
+        <div class="component-skill">
+            <strong>${item[0]}</strong>
+            <p>${item[1]}</p>
+        </div>
+    `).join("");
+}
+
+function renderTopics(items) {
+    return items.map((item, index) => `
+        <div class="topic">
+            <strong>${String(index + 1).padStart(2, "0")}.</strong>
+            ${item}
+        </div>
+    `).join("");
+}
+
+function renderSteps(items) {
+    return items.map((item, index) => `
+        <div class="step">
+            <strong>STEP ${index + 1}</strong>
+            <p>${item}</p>
+        </div>
+    `).join("");
+}
+
+function renderStatistics() {
+    return `
+        <div class="content-section">
+            <h3>SKILL STATISTICS</h3>
+            <p>Tổng quan mức độ tự đánh giá các kỹ năng hiện tại.</p>
+
+            ${skillStats.map(item => `
+                <div class="stat-group">
+                    <div class="stat-label">
+                        <span>${item.name}</span>
+                        <strong>${item.value}%</strong>
+                    </div>
+
+                    <div class="stat-track">
+                        <div class="progress-fill"
+                             data-value="${item.value}%"></div>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+
+        <p class="skill-note">
+            Các tỷ lệ trên chỉ là mức tự đánh giá minh họa,
+            không phải kết quả kiểm tra chuyên môn.
+        </p>
+    `;
+}
+
+/* SHOW DETAIL CONTENT */
+
+function renderSkillDetail(key) {
+    const title = document.getElementById("detailTitle");
+    const content = document.getElementById("detailContent");
+
+    if (!title || !content) return;
+
+    if (key === "statistics") {
+        title.textContent = "SKILL STATISTICS";
+        content.innerHTML = renderStatistics();
+    } else {
+        const data = skillData[key];
+
+        if (!data) return;
+
+        title.textContent = data.title;
+
+        content.innerHTML = `
+            <div class="content-section">
+                <h3>OVERVIEW</h3>
+                <p>${data.intro}</p>
+            </div>
+
+            <div class="content-section">
+                <h3>CORE SKILLS</h3>
+                ${renderComponentSkills(data.components)}
+            </div>
+
+            <div class="content-section">
+                <h3>KNOWLEDGE & TOPICS</h3>
+                ${renderTopics(data.topics)}
+            </div>
+
+            <div class="content-section">
+                <h3>LEARNING DIRECTION</h3>
+                ${renderSteps(data.steps)}
+            </div>
+        `;
+    }
+
+    content.querySelectorAll(".progress-fill").forEach(bar => {
+        requestAnimationFrame(() => {
+            bar.style.width = bar.dataset.value;
+        });
+    });
+}
+
+/* OPEN DETAIL */
+
+function openSkill(key) {
+    const section = document.getElementById("mySkill");
+    const home = document.getElementById("skillHome");
+    const detail = document.getElementById("skillDetail");
+
+    if (!section || !home || !detail) return;
+
+    renderSkillDetail(key);
+
+    home.style.display = "none";
+    detail.style.display = "block";
+
+    section.classList.add("detail-mode");
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+/* BACK TO MAIN */
+
+function closeSkill() {
+    const section = document.getElementById("mySkill");
+    const home = document.getElementById("skillHome");
+    const detail = document.getElementById("skillDetail");
+
+    if (!section || !home || !detail) return;
+
+    detail.style.display = "none";
+    home.style.display = "block";
+
+    section.classList.remove("detail-mode");
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
 
 
 /* =================================

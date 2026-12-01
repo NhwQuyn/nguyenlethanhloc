@@ -1329,19 +1329,22 @@ footer {
 }
 
 
-/* ========================================
-   04 / MY SKILL
-======================================== */
+
+/* ==========================================
+   04 / MY SKILL - COMPACT DESIGN
+========================================== */
 
 #skill {
     position: relative;
     width: 100%;
-    padding: 28px 25px;
     margin: 0 auto;
-    background: rgba(8, 17, 30, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 16px;
-    overflow: hidden;
+    padding: 27px 22px;
+
+    background: rgba(8, 25, 45, 0.88);
+    border: 1px solid rgba(96, 192, 255, 0.22);
+    border-radius: 27px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
 }
 
 /* SECTION TITLE */
@@ -1349,107 +1352,105 @@ footer {
 #skill .section-title {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+
     margin: 0 0 25px;
-    color: #f2f4f8;
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
+
+    color: #74D0FF;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    line-height: 1.4;
+
+    text-shadow: 0 0 10px rgba(96, 192, 255, 0.3);
 }
+
+/* 04 / - XANH NHẠT */
 
 #skill .section-title span {
-    color: #d6ad55;
+    color: #A8C2DC;
     font-size: 17px;
     font-weight: 700;
+
+    text-shadow: 0 0 6px rgba(168, 194, 220, 0.18);
 }
 
-/* SKILL LIST */
+/* SKILL GRID */
 
 #skill .info-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+    gap: 11px;
 }
 
-/* SKILL ITEM */
+/* SKILL CARDS */
 
 #skill .info-item {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 100%;
-    min-height: 125px;
-    padding: 19px 17px;
-    text-align: left;
-    background: rgba(15, 29, 46, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    cursor: pointer;
-    transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
 
-/* HOVER EFFECT */
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 12px;
+
+    background: rgba(5, 23, 44, 0.72);
+    border: 1px solid rgba(65, 132, 185, 0.28);
+    border-radius: 17px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
 
 #skill .info-item:hover {
-    background: rgba(24, 39, 57, 0.98);
-    border-color: rgba(214, 173, 85, 0.75);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
+    background: rgba(10, 39, 68, 0.92);
+    border-color: #24AFFF;
 
-/* CLICK EFFECT */
+    box-shadow: 0 0 18px rgba(36, 175, 255, 0.13);
+
+    transform: translateY(-3px);
+}
 
 #skill .info-item:active {
     transform: scale(0.98);
 }
 
-/* SKILL LABEL */
+/* CARD CONTENT */
 
 #skill .info-label {
-    margin-bottom: 10px;
-    color: #d6ad55;
+    color: #8BD5FF;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    line-height: 1.5;
 }
-
-/* SKILL DESCRIPTION */
 
 #skill .info-value {
-    color: #e8edf4;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.6;
-}
+    margin-top: 8px;
 
-/* VIEW DETAILS */
+    color: #E0E9F2;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
 
 #skill .info-open {
     display: inline-block;
     margin-top: auto;
-    padding-top: 17px;
-    color: #8995a5;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
+    padding-top: 10px;
+
+    color: #8BD5FF;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
     transition: color 0.3s ease;
 }
 
 #skill .info-item:hover .info-open {
-    color: #d6ad55;
-}
-
-/* FOCUS ACCESSIBILITY */
-
-#skill .info-item:focus-visible {
-    outline: 2px solid #d6ad55;
-    outline-offset: 4px;
+    color: #FFFFFF;
 }
 
 /* MOBILE RESPONSIVE */
@@ -1457,28 +1458,33 @@ footer {
 @media (max-width: 600px) {
 
     #skill {
-        padding: 23px 16px;
-        border-radius: 13px;
+        padding: 25px 19px;
+        border-radius: 25px;
     }
 
     #skill .section-title {
-        font-size: 16px;
-        margin-bottom: 20px;
+        font-size: 17px;
+        margin-bottom: 25px;
+        letter-spacing: 2.5px;
+    }
+
+    #skill .section-title span {
+        font-size: 17px;
     }
 
     #skill .info-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
     }
 
     #skill .info-item {
-        min-height: 115px;
-        padding: 15px 12px;
+        min-height: 100px;
+        padding: 14px 12px;
+        border-radius: 17px;
     }
 
     #skill .info-label {
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size: 10px;
     }
 
     #skill .info-value {
@@ -1487,7 +1493,6 @@ footer {
 
     #skill .info-open {
         font-size: 8px;
-        padding-top: 13px;
     }
 }
 
@@ -6161,139 +6166,159 @@ closeButton.addEventListener("click", () => {
 }
 
 
-// ========================================
-// 04 / MY SKILL
-// ========================================
+
+// ==========================================
+// 04 / MY SKILL - DETAIL DATA
+// ==========================================
 
 const skillDetails = {
 
     web: {
         title: "WEB DEVELOPMENT",
-        overview: `
-            Web Development là lĩnh vực tập trung vào việc
-            xây dựng và phát triển website. Quá trình này bao
-            gồm thiết kế giao diện, xây dựng cấu trúc nội dung,
-            lập trình chức năng và tối ưu khả năng hiển thị
-            trên nhiều thiết bị.
-        `
+
+        overview: "Web Development là lĩnh vực tập trung vào việc xây dựng và phát triển website. Quá trình này bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
     },
 
     programming: {
         title: "PROGRAMMING",
-        overview: `
-            Programming là quá trình sử dụng ngôn ngữ lập trình
-            để xây dựng các chương trình, xử lý dữ liệu và tạo
-            ra những chức năng phục vụ nhu cầu thực tế.
-        `
+
+        overview: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ nhu cầu thực tế."
     },
 
     uiux: {
         title: "UI / UX DESIGN",
-        overview: `
-            UI / UX Design tập trung vào thiết kế giao diện
-            và trải nghiệm người dùng. Mục tiêu là tạo ra
-            sản phẩm kỹ thuật số có bố cục trực quan,
-            dễ sử dụng và mang lại trải nghiệm tốt.
-        `
+
+        overview: "UI / UX Design tập trung vào thiết kế giao diện và trải nghiệm người dùng, hướng đến những sản phẩm kỹ thuật số có bố cục trực quan, dễ sử dụng và thân thiện."
     },
 
     technology: {
         title: "TECHNOLOGY",
-        overview: `
-            Technology là lĩnh vực tìm hiểu và ứng dụng
-            các công nghệ kỹ thuật số hiện đại, bao gồm
-            trí tuệ nhân tạo (AI), các công cụ công nghệ
-            và những xu hướng phát triển mới.
-        `
+
+        overview: "Technology là lĩnh vực tìm hiểu và ứng dụng công nghệ hiện đại, bao gồm trí tuệ nhân tạo (AI), công cụ kỹ thuật số và những xu hướng phát triển công nghệ mới."
     }
 
 };
 
 
-// ========================================
-// OPEN SKILL DETAIL
-// ========================================
+// ==========================================
+// OPEN SKILL DETAIL TAB
+// ==========================================
 
-function openDetailPage(skillId) {
+function openSkillDetail(skillId) {
 
     const skill = skillDetails[skillId];
 
     if (!skill) return;
 
-    // Tìm hoặc tạo trang chi tiết
-    let detailPage = document.getElementById("skill-detail-page");
+    let detailPage = document.getElementById(
+        "skill-detail-page"
+    );
 
     if (!detailPage) {
 
         detailPage = document.createElement("div");
-
         detailPage.id = "skill-detail-page";
-        detailPage.className = "detail-page";
 
         document.body.appendChild(detailPage);
     }
 
-    // Nội dung trang chi tiết
-    detailPage.innerHTML = `
+    detailPage.replaceChildren();
 
-        <div class="detail-container">
+    const container = document.createElement("div");
+    container.className = "detail-container";
 
-            <button
-                class="detail-close"
-                type="button"
-                onclick="closeSkillDetail()">
+    // CLOSE BUTTON
 
-                ❎ ĐÓNG TAB
+    const closeButton = document.createElement("button");
 
-            </button>
+    closeButton.className = "detail-close";
+    closeButton.type = "button";
+    closeButton.textContent = "❎ ĐÓNG TAB";
 
-            <div class="detail-content">
+    closeButton.addEventListener(
+        "click",
+        closeSkillDetail
+    );
 
-                <div class="detail-heading">
-                    04 / MY SKILL
-                </div>
 
-                <h2 class="detail-title">
-                    ${skill.title}
-                </h2>
+    // DETAIL CONTENT
 
-                <div class="detail-line"></div>
+    const content = document.createElement("div");
+    content.className = "detail-content";
 
-                <div class="detail-section">
+    const heading = document.createElement("div");
 
-                    <h3>OVERVIEW</h3>
+    heading.className = "detail-heading";
+    heading.textContent = "04 / MY SKILL";
 
-                    <p>
-                        ${skill.overview}
-                    </p>
+    const title = document.createElement("h2");
 
-                </div>
+    title.className = "detail-title";
+    title.textContent = skill.title;
 
-            </div>
+    const line = document.createElement("div");
 
-        </div>
+    line.className = "detail-line";
 
-    `;
+    const section = document.createElement("div");
 
-    // Hiển thị trang
+    section.className = "detail-section";
+
+    const sectionTitle = document.createElement("h3");
+
+    sectionTitle.textContent = "OVERVIEW";
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = skill.overview;
+
+
+    // ASSEMBLE CONTENT
+
+    section.append(
+        sectionTitle,
+        paragraph
+    );
+
+    content.append(
+        heading,
+        title,
+        line,
+        section
+    );
+
+    container.append(
+        closeButton,
+        content
+    );
+
+    detailPage.appendChild(container);
+
+
+    // SHOW DETAIL PAGE
+
     detailPage.style.display = "flex";
 
     document.body.style.overflow = "hidden";
+
+    closeButton.focus();
+
 }
 
 
-// ========================================
-// CLOSE SKILL DETAIL
-// ========================================
+// ==========================================
+// CLOSE SKILL DETAIL TAB
+// ==========================================
 
 function closeSkillDetail() {
 
-    const detailPage =
-        document.getElementById("skill-detail-page");
+    const detailPage = document.getElementById(
+        "skill-detail-page"
+    );
 
-    if (detailPage) {
-        detailPage.style.display = "none";
-    }
+    if (!detailPage) return;
+
+    detailPage.style.display = "none";
 
     document.body.style.overflow = "";
 

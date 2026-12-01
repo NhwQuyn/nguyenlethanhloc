@@ -1330,170 +1330,43 @@ footer {
 
 
 
-/* ==========================================
-   04 / MY SKILL - COMPACT DESIGN
-========================================== */
+/* DETAIL OVERLAY */
+#skill-detail-page {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
 
-#skill {
-    position: relative;
-    width: 100%;
-    margin: 0 auto;
-    padding: 27px 22px;
-
-    background: rgba(8, 25, 45, 0.88);
-    border: 1px solid rgba(96, 192, 255, 0.22);
-    border-radius: 27px;
-
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
-}
-
-/* SECTION TITLE */
-
-#skill .section-title {
-    display: flex;
+    display: none;
     align-items: center;
-    gap: 9px;
+    justify-content: center;
 
-    margin: 0 0 25px;
+    padding: 20px;
+    background: rgba(5, 15, 29, 0.96);
 
-    color: #74D0FF;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
-    line-height: 1.4;
-
-    text-shadow: 0 0 10px rgba(96, 192, 255, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 }
 
-/* 04 / - XANH NHẠT */
-
-#skill .section-title span {
-    color: #A8C2DC;
-    font-size: 17px;
-    font-weight: 700;
-
-    text-shadow: 0 0 6px rgba(168, 194, 220, 0.18);
-}
-
-/* SKILL GRID */
-
-#skill .info-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-}
-
-/* SKILL CARDS */
-
-#skill .info-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
+/* DETAIL CONTAINER */
+#skill-detail-page .detail-container {
     width: 100%;
-    min-height: 100px;
-    padding: 14px 12px;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow-y: auto;
 
-    background: rgba(5, 23, 44, 0.72);
-    border: 1px solid rgba(65, 132, 185, 0.28);
-    border-radius: 17px;
+    padding: 30px;
+    background: #0A1A2F;
 
-    text-align: left;
+    border: 1px solid rgba(96, 192, 255, 0.3);
+    border-radius: 24px;
+}
+
+/* VIEW DETAILS */
+#skill .info-item {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
     cursor: pointer;
-
-    transition: all 0.3s ease;
-}
-
-#skill .info-item:hover {
-    background: rgba(10, 39, 68, 0.92);
-    border-color: #24AFFF;
-
-    box-shadow: 0 0 18px rgba(36, 175, 255, 0.13);
-
-    transform: translateY(-3px);
-}
-
-#skill .info-item:active {
-    transform: scale(0.98);
-}
-
-/* CARD CONTENT */
-
-#skill .info-label {
-    color: #8BD5FF;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    line-height: 1.5;
-}
-
-#skill .info-value {
-    margin-top: 8px;
-
-    color: #E0E9F2;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-#skill .info-open {
-    display: inline-block;
-    margin-top: auto;
-    padding-top: 10px;
-
-    color: #8BD5FF;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 1px;
-
-    transition: color 0.3s ease;
-}
-
-#skill .info-item:hover .info-open {
-    color: #FFFFFF;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    #skill {
-        padding: 25px 19px;
-        border-radius: 25px;
-    }
-
-    #skill .section-title {
-        font-size: 17px;
-        margin-bottom: 25px;
-        letter-spacing: 2.5px;
-    }
-
-    #skill .section-title span {
-        font-size: 17px;
-    }
-
-    #skill .info-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
-    }
-
-    #skill .info-item {
-        min-height: 100px;
-        padding: 14px 12px;
-        border-radius: 17px;
-    }
-
-    #skill .info-label {
-        font-size: 10px;
-    }
-
-    #skill .info-value {
-        font-size: 11px;
-    }
-
-    #skill .info-open {
-        font-size: 8px;
-    }
 }
 
 

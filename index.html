@@ -2658,111 +2658,53 @@ WELCOME TO MY WORLD!
 
     
 
-<section class="section-card my-skill" id="mySkill">
+<section class="section-card" id="skill">
 
-    <!-- HEADING -->
-    <div class="section-heading">
-        <span class="section-number">04 /</span>
-        <h2>MY SKILL</h2>
-    </div>
+    <h2 class="section-title">
+        <span>04 /</span> MY SKILL
+    </h2>
 
-    <!-- SKILL HOME -->
-    <div id="skillHome">
+    <div class="info-list">
 
-        <div class="skill-list">
+        <button class="info-item" type="button"
+            onclick="openDetailPage('web')">
 
-            <!-- WEB DEVELOPMENT -->
-            <div class="skill-item" onclick="openSkill('web')">
-                <div class="skill-item-icon">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h3>WEB DEVELOPMENT</h3>
-                <p>Phát triển và xây dựng website</p>
-                <span class="skill-view">
-                    VIEW DETAILS <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-            </div>
+            <div class="info-label">WEB DEVELOPMENT</div>
+            <div class="info-value">Website Design & Development</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
-            <!-- PROGRAMMING -->
-            <div class="skill-item" onclick="openSkill('programming')">
-                <div class="skill-item-icon">
-                    <i class="fa-solid fa-terminal"></i>
-                </div>
-                <h3>PROGRAMMING</h3>
-                <p>Tư duy logic và lập trình</p>
-                <span class="skill-view">
-                    VIEW DETAILS <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-            </div>
+        </button>
 
-            <!-- UI/UX DESIGN -->
-            <div class="skill-item" onclick="openSkill('design')">
-                <div class="skill-item-icon">
-                    <i class="fa-solid fa-pen-ruler"></i>
-                </div>
-                <h3>UI/UX DESIGN</h3>
-                <p>Thiết kế giao diện và trải nghiệm</p>
-                <span class="skill-view">
-                    VIEW DETAILS <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-            </div>
+        <button class="info-item" type="button"
+            onclick="openDetailPage('programming')">
 
-            <!-- TOOLS & TECHNOLOGY -->
-            <div class="skill-item" onclick="openSkill('tools')">
-                <div class="skill-item-icon">
-                    <i class="fa-solid fa-microchip"></i>
-                </div>
-                <h3>TOOLS & TECHNOLOGY</h3>
-                <p>Công cụ và công nghệ hỗ trợ</p>
-                <span class="skill-view">
-                    VIEW DETAILS <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-            </div>
+            <div class="info-label">PROGRAMMING</div>
+            <div class="info-value">Programming Fundamentals</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
-        </div>
+        </button>
 
-        <!-- SKILL STATISTICS -->
-        <div class="skill-statistics-item"
-             onclick="openSkill('statistics')">
+        <button class="info-item" type="button"
+            onclick="openDetailPage('uiux')">
 
-            <div class="statistics-icon">
-                <i class="fa-solid fa-chart-column"></i>
-            </div>
+            <div class="info-label">UI / UX DESIGN</div>
+            <div class="info-value">User Interface & Experience</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
-            <div class="statistics-info">
-                <h3>SKILL STATISTICS</h3>
-                <p>Thống kê mức độ kỹ năng hiện tại</p>
-                <span>VIEW DETAILS ↗</span>
-            </div>
+        </button>
 
-            <i class="fa-solid fa-arrow-up-right-from-square statistics-arrow"></i>
-        </div>
+        <button class="info-item" type="button"
+            onclick="openDetailPage('technology')">
 
-    </div>
+            <div class="info-label">TECHNOLOGY</div>
+            <div class="info-value">Digital Technology & AI</div>
+            <span class="info-open">VIEW DETAILS ↗</span>
 
-    <!-- SKILL DETAIL -->
-    <div class="skill-detail" id="skillDetail">
-
-        <div class="detail-header">
-
-            <button class="back-button" onclick="closeSkill()">
-                <i class="fa-solid fa-arrow-left"></i>
-                BACK TO MY SKILL
-            </button>
-
-            <div class="detail-heading">
-                <span>EXPLORE MY KNOWLEDGE</span>
-                <h2 id="detailTitle"></h2>
-            </div>
-
-        </div>
-
-        <div class="detail-content" id="detailContent"></div>
+        </button>
 
     </div>
 
 </section>
-
 
     <section class="section-card" id="goals">
 

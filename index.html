@@ -1332,6 +1332,7 @@ footer {
 
 
 
+
 /* =========================================
    04 / MY SKILL
    ABOUT ME MATCH - DARK BLUE CYAN
@@ -1342,13 +1343,11 @@ footer {
     position: relative;
 }
 
-/* =========================================
-   SECTION TITLE
-   MATCH 01 / ABOUT ME
-========================================= */
+/* SECTION TITLE */
 
 #skill .section-title {
     color: #9FCDEC !important;
+    font-size: 13px;
     letter-spacing: 1.5px;
 }
 
@@ -1422,29 +1421,25 @@ footer {
     outline-offset: 4px;
 }
 
-/* =========================================
-   SKILL NAME
-========================================= */
+/* SKILL NAME */
 
 #skill .info-label {
     color: #74D0FF !important;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: .7px;
     margin-bottom: 8px;
 }
 
-/* =========================================
-   SKILL DESCRIPTION
-========================================= */
+/* SKILL DESCRIPTION */
 
 #skill .info-value {
     color: #FFFFFF !important;
+    font-size: 12px;
     line-height: 1.7;
 }
 
-/* =========================================
-   VIEW DETAILS
-========================================= */
+/* VIEW DETAILS */
 
 #skill .info-open {
     display: inline-block;
@@ -1453,14 +1448,14 @@ footer {
     color: #74D0FF !important;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: .7px;
 
     transition: all .3s ease;
 }
 
 #skill .info-item:hover .info-open {
     color: #74D0FF !important;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
 }
 
 /* =========================================
@@ -1496,9 +1491,7 @@ footer {
     display: flex;
 }
 
-/* =========================================
-   DETAIL CONTAINER - COMPACT
-========================================= */
+/* DETAIL CONTAINER */
 
 #skill-detail-page .detail-container {
     position: relative;
@@ -1543,15 +1536,13 @@ footer {
     }
 }
 
-/* =========================================
-   DETAIL HEADING
-========================================= */
+/* DETAIL HEADING */
 
 #skill-detail-page .detail-heading {
     color: #74D0FF;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 /* DETAIL TITLE */
@@ -1561,10 +1552,10 @@ footer {
     margin-bottom: 16px;
 
     color: #74D0FF;
-    font-size: 23px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1px;
-    line-height: 1.4;
+    letter-spacing: .8px;
+    line-height: 1.5;
 }
 
 /* DETAIL LINE */
@@ -1590,21 +1581,21 @@ footer {
 #skill-detail-content {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 #skill-detail-content .detail-section h3 {
     color: #74D0FF;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: .8px;
+    letter-spacing: .6px;
     margin-bottom: 10px;
 }
 
 #skill-detail-content .detail-section p {
     color: #FFFFFF;
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 13px;
+    line-height: 1.8;
     margin-bottom: 10px;
 }
 
@@ -1621,11 +1612,11 @@ footer {
 
 #skill-detail-content .detail-list li {
     position: relative;
-    padding-left: 22px;
+    padding-left: 20px;
 
     color: #FFFFFF;
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 #skill-detail-content .detail-list li::before {
@@ -1635,16 +1626,14 @@ footer {
     color: #74D0FF;
 }
 
-/* =========================================
-   CLOSE BUTTON
-========================================= */
+/* CLOSE BUTTON */
 
 #skill-detail-page .detail-close {
     display: block;
     width: 100%;
 
-    margin-top: 26px;
-    padding: 13px;
+    margin-top: 24px;
+    padding: 12px;
 
     color: #74D0FF;
     background: rgba(96,192,255,.07);
@@ -1654,7 +1643,7 @@ footer {
 
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: .8px;
 
     cursor: pointer;
     transition: all .3s ease;
@@ -1668,9 +1657,7 @@ footer {
     box-shadow: 0 0 18px rgba(96,192,255,.3);
 }
 
-/* =========================================
-   SCROLLBAR
-========================================= */
+/* SCROLLBAR */
 
 #skill-detail-page .detail-container::-webkit-scrollbar {
     width: 5px;
@@ -1688,8 +1675,11 @@ footer {
 
 @media (max-width: 600px) {
 
+    #skill .section-title {
+        font-size: 13px;
+    }
+
     #skill .info-list {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
@@ -1710,7 +1700,7 @@ footer {
     }
 
     #skill .info-open {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     #skill .info-item:hover {
@@ -1731,18 +1721,17 @@ footer {
     }
 
     #skill-detail-page .detail-title {
-        font-size: 21px;
+        font-size: 13px;
     }
 
+    #skill-detail-content .detail-section h3,
     #skill-detail-content .detail-section p,
     #skill-detail-content .detail-list li {
-        font-size: 13px;
+        font-size: 12px;
     }
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     #skill *,

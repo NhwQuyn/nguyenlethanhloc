@@ -7272,68 +7272,95 @@ updateMusicButton();
 
 
 
+
 /* =========================================
    FLOATING CONTACT SYSTEM
-   LEAVE A MESSAGE ONLY
+   LEAVE A MESSAGE + OPEN / CLOSE
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
+    "use strict";
 
-    const panel = document.getElementById("floating-contact");
-    const toggle = document.getElementById("contact-toggle");
+    function initFloatingContact() {
 
-    const form = document.getElementById("message-form");
-    const status = document.getElementById("message-status");
+        const panel = document.getElementById("floating-contact");
+        const toggle = document.getElementById("contact-toggle");
 
-    /* =====================================
-       OPEN / CLOSE CONTACT
-    ===================================== */
+        const form = document.getElementById("message-form");
+        const status = document.getElementById("message-status");
 
-    if (panel && toggle) {
+        const nameInput = document.getElementById("visitor-name");
+        const messageInput = document.getElementById("visitor-message");
 
-        toggle.addEventListener("click", function () {
+        /* =====================================
+           CHECK ELEMENTS
+        ===================================== */
 
-            const isHidden = panel.classList.toggle("hidden");
+        if (!panel || !toggle) {
+            console.error("Floating Contact: Missing HTML elements.");
+            return;
+        }
 
-            toggle.textContent = isHidden ? "✉" : "×";
+        /* =====================================
+           OPEN / CLOSE
+        ===================================== */
 
-            toggle.setAttribute(
-                "aria-label",
-                isHidden
-                    ? "Open contact panel"
-                    : "Close contact panel"
-            );
+        if (toggle.dataset.initialized !== "true") {
 
-        });
+            toggle.dataset.initialized = "true";
 
-    }
+            function updateContact() {
 
-    /* =====================================
-       LEAVE A MESSAGE - TELEGRAM
-    ===================================== */
+                const isOpen = !panel.classList.contains("hidden");
 
-    if (form && status) {
+                toggle.textContent = isOpen ? "×" : "✉";
 
-        form.addEventListener("submit", function (e) {
+                toggle.setAttribute(
+                    "aria-label",
+                    isOpen ? "Đóng bảng liên hệ" : "Mở bảng liên hệ"
+                );
 
-            e.preventDefault();
+                toggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+            }
 
-            const nameElement =
-                document.getElementById("visitor-name");
+            updateContact();
 
-            const messageElement =
-                document.getElementById("visitor-message");
+            toggle.addEventListener("click", function (event) {
 
-            if (!nameElement || !messageElement) return;
+                event.preventDefault();
 
-            const name = nameElement.value.trim();
-            const message = messageElement.value.trim();
+                panel.classList.toggle("hidden");
+
+                updateContact();
+
+            });
+        }
+
+        /* =====================================
+           LEAVE A MESSAGE
+        ===================================== */
+
+        if (!form || !status || !nameInput || !messageInput) {
+            console.error("Leave a Message: Missing form elements.");
+            return;
+        }
+
+        if (form.dataset.initialized === "true") return;
+
+        form.dataset.initialized = "true";
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
 
             if (!name || !message) {
-
-                status.textContent =
-                    "Vui lòng nhập đầy đủ thông tin.";
-
+                status.textContent = "Vui lòng nhập đầy đủ thông tin.";
                 return;
             }
 
@@ -7342,6 +7369,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Name: " + name + "\n\n" +
                 "Message: " + message + "\n\n" +
                 "From: Nguyen Le Thanh Loc Personal Website";
+
+            /* COPY MESSAGE */
 
             if (navigator.clipboard && window.isSecureContext) {
 
@@ -7354,7 +7383,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         window.open(
                             "https://t.me/reisenauerjenna",
-                            "_blank"
+                            "_blank",
+                            "noopener"
                         );
 
                     })
@@ -7362,18 +7392,19 @@ document.addEventListener("DOMContentLoaded", function () {
                     .catch(function () {
 
                         status.textContent =
-                            "Không thể sao chép tự động. Vui lòng thử lại.";
+                            "Không thể sao chép. Vui lòng thử lại.";
 
                     });
 
             } else {
 
                 status.textContent =
-                    "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
+                    "Trình duyệt không hỗ trợ sao chép. Hãy mở Telegram và gửi thủ công.";
 
                 window.open(
                     "https://t.me/reisenauerjenna",
-                    "_blank"
+                    "_blank",
+                    "noopener"
                 );
 
             }
@@ -7382,7 +7413,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-});
+    /* =====================================
+       DOM READY
+    ===================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initFloatingContact,
+            { once: true }
+        );
+
+    } else {
+
+        initFloatingContact();
+
+    }
+
+})();
+
 
 
 

@@ -7270,199 +7270,127 @@ updateMusicButton();
 
 
 
+
 /* =========================================
-   FLOATING CONTACT SYSTEM
-   NGUYEN LE THANH LOC
+   FLOATING CONTACT
+   CLOCK + LEAVE A MESSAGE
 ========================================= */
 
 (function () {
 
-    function initFloatingContact() {
+    "use strict";
 
-        const panel = document.getElementById("floating-contact");
-        const toggle = document.getElementById("contact-toggle");
+    /* =================================
+       01. DATE & TIME
+    ================================= */
 
-        const timeElement = document.getElementById("current-time");
-        const dateElement = document.getElementById("current-date");
+    const clockTime = document.querySelector(
+        ".floating-contact .clock-time"
+    );
 
-        const form = document.getElementById("message-form");
-        const status = document.getElementById("message-status");
+    const clockDate = document.querySelector(
+        ".floating-contact .clock-date"
+    );
 
+    let clockTimer = null;
 
-        /* =====================================
-           CURRENT DATE & TIME
-           VIETNAM TIMEZONE UTC+7
-        ===================================== */
+    function updateClock() {
 
-        function updateDateTime() {
+        if (!clockTime || !clockDate) return;
 
-            const now = new Date();
+        const now = new Date();
 
-            if (timeElement) {
-                timeElement.textContent =
-                    new Intl.DateTimeFormat("vi-VN", {
-                        timeZone: "Asia/Ho_Chi_Minh",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        second: "2-digit",
-                        hour12: false
-                    }).format(now);
-            }
+        clockTime.textContent =
+            new Intl.DateTimeFormat("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23"
+            }).format(now);
 
-            if (dateElement) {
-                dateElement.textContent =
-                    new Intl.DateTimeFormat("vi-VN", {
-                        timeZone: "Asia/Ho_Chi_Minh",
-                        weekday: "long",
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric"
-                    }).format(now);
-            }
+        clockDate.textContent =
+            new Intl.DateTimeFormat("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+                weekday: "long",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }).format(now).toLocaleUpperCase("vi-VN");
+    }
 
-        }
+    if (clockTime && clockDate) {
 
-        if (window.floatingContactTimer) {
-            clearInterval(window.floatingContactTimer);
-        }
+        updateClock();
 
-        updateDateTime();
-
-        window.floatingContactTimer =
-            setInterval(updateDateTime, 1000);
-
-
-        /* UPDATE WHEN RETURNING */
-
-        document.addEventListener("visibilitychange", function () {
-            if (!document.hidden) {
-                updateDateTime();
-            }
-        });
-
-
-        /* =====================================
-           OPEN / CLOSE CONTACT
-        ===================================== */
-
-        if (panel && toggle) {
-
-            toggle.addEventListener("click", function () {
-
-                const isHidden =
-                    panel.classList.toggle("hidden");
-
-                toggle.textContent = isHidden ? "✉" : "×";
-
-                toggle.setAttribute(
-                    "aria-label",
-                    isHidden
-                        ? "Open contact panel"
-                        : "Close contact panel"
-                );
-
-            });
-
-        }
-
-
-        /* =====================================
-           TELEGRAM MESSAGE
-        ===================================== */
-
-        if (form && status) {
-
-            form.addEventListener("submit", function (e) {
-
-                e.preventDefault();
-
-                const nameElement =
-                    document.getElementById("visitor-name");
-
-                const messageElement =
-                    document.getElementById("visitor-message");
-
-                if (!nameElement || !messageElement) return;
-
-                const name = nameElement.value.trim();
-                const message = messageElement.value.trim();
-
-                if (!name || !message) {
-
-                    status.textContent =
-                        "Vui lòng nhập đầy đủ thông tin.";
-
-                    return;
-                }
-
-                const text =
-                    "NEW WEBSITE MESSAGE\n\n" +
-                    "Name: " + name + "\n\n" +
-                    "Message: " + message + "\n\n" +
-                    "From: Nguyen Le Thanh Loc Personal Website";
-
-                if (navigator.clipboard && window.isSecureContext) {
-
-                    navigator.clipboard.writeText(text)
-
-                        .then(function () {
-
-                            status.textContent =
-                                "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
-
-                            window.open(
-                                "https://t.me/reisenauerjenna",
-                                "_blank"
-                            );
-
-                        })
-
-                        .catch(function () {
-
-                            status.textContent =
-                                "Không thể sao chép tự động. Vui lòng thử lại.";
-
-                        });
-
-                } else {
-
-                    status.textContent =
-                        "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
-
-                    window.open(
-                        "https://t.me/reisenauerjenna",
-                        "_blank"
-                    );
-
-                }
-
-            });
-
+        if (!clockTimer) {
+            clockTimer = setInterval(updateClock, 1000);
         }
 
     }
 
 
-    /* =====================================
-       INITIALIZE
-    ===================================== */
+    /* =================================
+       02. LEAVE A MESSAGE
+    ================================= */
 
-    if (document.readyState === "loading") {
+    const messageForm = document.querySelector(
+        ".floating-contact .message-form"
+    );
 
-        document.addEventListener(
-            "DOMContentLoaded",
-            initFloatingContact,
-            { once: true }
-        );
+    const messageStatus = document.querySelector(
+        ".floating-contact .message-status"
+    );
 
-    } else {
+    if (messageForm) {
 
-        initFloatingContact();
+        messageForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const nameInput = messageForm.querySelector(
+                'input[type="text"]'
+            );
+
+            const messageInput = messageForm.querySelector(
+                "textarea"
+            );
+
+            if (!nameInput || !messageInput) return;
+
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (!name || !message) {
+
+                if (messageStatus) {
+                    messageStatus.textContent =
+                        "Please complete all fields.";
+                }
+
+                return;
+            }
+
+            if (messageStatus) {
+                messageStatus.textContent =
+                    "Opening Telegram...";
+            }
+
+            // Mở Telegram cá nhân
+            const telegramURL =
+                "https://t.me/reisenauerjenna";
+
+            window.open(
+                telegramURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        });
 
     }
 
 })();
-
 
 
 </script>

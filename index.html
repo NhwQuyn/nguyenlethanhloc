@@ -2698,32 +2698,15 @@ footer {
 
 
 
+
 <!-- =========================================
-     FLOATING CONTACT SYSTEM
+     FLOATING CONTACT - LEAVE A MESSAGE
 ========================================= -->
 
 <div class="floating-contact" id="floating-contact">
 
     <div class="floating-contact-header">
         <span>✉ MY CONTACT</span>
-    </div>
-
-    <!-- CURRENT DATE & TIME -->
-
-    <div class="datetime-card">
-
-        <div class="contact-heading">
-            ◷ CURRENT DATE & TIME
-        </div>
-
-        <div class="clock-time" id="current-time">
-            --:--:--
-        </div>
-
-        <div class="clock-date" id="current-date">
-            Đang cập nhật...
-        </div>
-
     </div>
 
     <!-- LEAVE A MESSAGE -->
@@ -2767,7 +2750,7 @@ footer {
 
 </div>
 
-<!-- CONTACT TOGGLE BUTTON -->
+<!-- COLLAPSE BUTTON -->
 
 <button
     class="contact-toggle"
@@ -2776,7 +2759,6 @@ footer {
     aria-label="Close contact panel">
     ×
 </button>
-
 
 <!-- =================================
      NHẠC MỞ ĐẦU
@@ -7271,126 +7253,119 @@ updateMusicButton();
 
 
 
+
 /* =========================================
-   FLOATING CONTACT
-   CLOCK + LEAVE A MESSAGE
+   FLOATING CONTACT SYSTEM
+   LEAVE A MESSAGE ONLY
 ========================================= */
 
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    "use strict";
+    const panel = document.getElementById("floating-contact");
+    const toggle = document.getElementById("contact-toggle");
 
-    /* =================================
-       01. DATE & TIME
-    ================================= */
+    const form = document.getElementById("message-form");
+    const status = document.getElementById("message-status");
 
-    const clockTime = document.querySelector(
-        ".floating-contact .clock-time"
-    );
+    /* =====================================
+       OPEN / CLOSE CONTACT
+    ===================================== */
 
-    const clockDate = document.querySelector(
-        ".floating-contact .clock-date"
-    );
+    if (panel && toggle) {
 
-    let clockTimer = null;
+        toggle.addEventListener("click", function () {
 
-    function updateClock() {
+            const isHidden = panel.classList.toggle("hidden");
 
-        if (!clockTime || !clockDate) return;
+            toggle.textContent = isHidden ? "✉" : "×";
 
-        const now = new Date();
-
-        clockTime.textContent =
-            new Intl.DateTimeFormat("vi-VN", {
-                timeZone: "Asia/Ho_Chi_Minh",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hourCycle: "h23"
-            }).format(now);
-
-        clockDate.textContent =
-            new Intl.DateTimeFormat("vi-VN", {
-                timeZone: "Asia/Ho_Chi_Minh",
-                weekday: "long",
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric"
-            }).format(now).toLocaleUpperCase("vi-VN");
-    }
-
-    if (clockTime && clockDate) {
-
-        updateClock();
-
-        if (!clockTimer) {
-            clockTimer = setInterval(updateClock, 1000);
-        }
-
-    }
-
-
-    /* =================================
-       02. LEAVE A MESSAGE
-    ================================= */
-
-    const messageForm = document.querySelector(
-        ".floating-contact .message-form"
-    );
-
-    const messageStatus = document.querySelector(
-        ".floating-contact .message-status"
-    );
-
-    if (messageForm) {
-
-        messageForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const nameInput = messageForm.querySelector(
-                'input[type="text"]'
-            );
-
-            const messageInput = messageForm.querySelector(
-                "textarea"
-            );
-
-            if (!nameInput || !messageInput) return;
-
-            const name = nameInput.value.trim();
-            const message = messageInput.value.trim();
-
-            if (!name || !message) {
-
-                if (messageStatus) {
-                    messageStatus.textContent =
-                        "Please complete all fields.";
-                }
-
-                return;
-            }
-
-            if (messageStatus) {
-                messageStatus.textContent =
-                    "Opening Telegram...";
-            }
-
-            // Mở Telegram cá nhân
-            const telegramURL =
-                "https://t.me/reisenauerjenna";
-
-            window.open(
-                telegramURL,
-                "_blank",
-                "noopener,noreferrer"
+            toggle.setAttribute(
+                "aria-label",
+                isHidden
+                    ? "Open contact panel"
+                    : "Close contact panel"
             );
 
         });
 
     }
 
-})();
+    /* =====================================
+       LEAVE A MESSAGE - TELEGRAM
+    ===================================== */
+
+    if (form && status) {
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const nameElement =
+                document.getElementById("visitor-name");
+
+            const messageElement =
+                document.getElementById("visitor-message");
+
+            if (!nameElement || !messageElement) return;
+
+            const name = nameElement.value.trim();
+            const message = messageElement.value.trim();
+
+            if (!name || !message) {
+
+                status.textContent =
+                    "Vui lòng nhập đầy đủ thông tin.";
+
+                return;
+            }
+
+            const text =
+                "NEW WEBSITE MESSAGE\n\n" +
+                "Name: " + name + "\n\n" +
+                "Message: " + message + "\n\n" +
+                "From: Nguyen Le Thanh Loc Personal Website";
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                navigator.clipboard.writeText(text)
+
+                    .then(function () {
+
+                        status.textContent =
+                            "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
+
+                        window.open(
+                            "https://t.me/reisenauerjenna",
+                            "_blank"
+                        );
+
+                    })
+
+                    .catch(function () {
+
+                        status.textContent =
+                            "Không thể sao chép tự động. Vui lòng thử lại.";
+
+                    });
+
+            } else {
+
+                status.textContent =
+                    "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
+
+                window.open(
+                    "https://t.me/reisenauerjenna",
+                    "_blank"
+                );
+
+            }
+
+        });
+
+    }
+
+});
+
 
 
 </script>

@@ -12,161 +12,170 @@
 
 <style>
 
-/* =================================
-   FLOATING CONTACT - BOTTOM RIGHT
-================================= */
+
+/* =========================================
+   FLOATING CONTACT
+   DARK BLUE - CYAN
+   OPEN / CLOSE ANIMATION
+========================================= */
 
 .floating-contact {
     position: fixed;
     right: 18px;
-    bottom: 18px;
+    bottom: 85px;
 
     width: 270px;
     max-width: calc(100vw - 30px);
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: rgba(5, 17, 33, 0.97);
+    border: 1px solid rgba(116, 208, 255, 0.35);
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45),
+                0 0 20px rgba(0, 140, 255, 0.12);
 
     z-index: 99999;
-    padding: 15px;
-
-    border: 1px solid rgba(70,170,255,.35);
-    border-radius: 17px;
-
-    background: rgba(3,17,36,.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    box-shadow:
-        0 0 15px rgba(0,130,255,.15),
-        0 0 30px rgba(0,130,255,.12);
 
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    transform-origin: bottom right;
+    pointer-events: auto;
 
     transition:
-        opacity .25s ease,
-        transform .25s ease,
-        visibility .25s ease;
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
 }
+
+/* =========================================
+   CLOSE PANEL
+========================================= */
 
 .floating-contact.hidden {
     opacity: 0;
     visibility: hidden;
+    transform: translateY(15px) scale(0.95);
     pointer-events: none;
-    transform: translateY(15px);
 }
 
 /* HEADER */
+
 .floating-contact-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    color: #74D0FF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid rgba(116, 208, 255, 0.2);
+}
+
+/* MESSAGE CARD */
+
+.message-card {
+    padding: 13px;
+    background: rgba(12, 35, 60, 0.75);
+    border: 1px solid rgba(116, 208, 255, 0.18);
+    border-radius: 10px;
+}
+
+/* HEADING */
+
+.contact-heading {
+    color: #9FCDEC;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
     margin-bottom: 12px;
 }
 
-.floating-contact-header span {
-    color: #8bd8ff;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+/* FORM */
+
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-/* CLOCK */
-.floating-contact .datetime-card,
-.floating-contact .message-card {
-    padding: 12px;
-    border: 1px solid rgba(80,170,255,.2);
-    border-radius: 12px;
-    background: rgba(8,35,68,.55);
-}
+/* INPUT */
 
-.floating-contact .message-card {
-    margin-top: 10px;
-}
-
-.floating-contact .contact-heading {
-    color: #8bd8ff;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
-}
-
-.floating-contact .clock-time {
-    font-size: 27px;
-    font-weight: bold;
-    color: #b9eaff;
-    letter-spacing: 2px;
-    text-shadow: 0 0 12px rgba(0,145,255,.4);
-}
-
-.floating-contact .clock-date {
-    margin-top: 5px;
-    color: #9cb8d4;
-    font-size: 10px;
-}
-
-/* MESSAGE FORM */
-.floating-contact .message-form {
-    display: grid;
-    gap: 9px;
-}
-
-.floating-contact .message-form input,
-.floating-contact .message-form textarea {
-    box-sizing: border-box;
+.message-form input,
+.message-form textarea {
     width: 100%;
-    padding: 10px;
+    box-sizing: border-box;
+    padding: 11px 12px;
 
-    border: 1px solid rgba(100,190,255,.2);
-    border-radius: 8px;
+    color: #FFFFFF;
+    background: #07182B;
 
+    border: 1px solid rgba(116, 208, 255, 0.25);
+    border-radius: 7px;
     outline: none;
-    background: rgba(0,10,25,.7);
-    color: white;
 
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
 
-    transition: .25s ease;
+    transition: border-color 0.3s ease;
 }
 
-.floating-contact .message-form input:focus,
-.floating-contact .message-form textarea:focus {
-    border-color: #35aaff;
-    box-shadow: 0 0 12px rgba(0,145,255,.2);
+.message-form input:focus,
+.message-form textarea:focus {
+    border-color: #74D0FF;
 }
 
-.floating-contact .message-form textarea {
-    min-height: 65px;
+.message-form input::placeholder,
+.message-form textarea::placeholder {
+    color: #7893AC;
+}
+
+.message-form textarea {
+    min-height: 95px;
     resize: vertical;
 }
 
-.floating-contact .message-form button {
-    padding: 10px;
-    border: none;
-    border-radius: 20px;
+/* SEND BUTTON */
 
-    background: linear-gradient(90deg,#07549a,#087bdb);
-    color: white;
+.message-form button {
+    padding: 11px;
+
+    color: #07182B;
+    background: #74D0FF;
+
+    border: none;
+    border-radius: 7px;
 
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 1px;
+
     cursor: pointer;
 
-    transition: .25s ease;
+    transition: 0.3s ease;
 }
 
-.floating-contact .message-form button:hover {
+.message-form button:hover {
+    background: #A4E3FF;
     transform: translateY(-2px);
-    box-shadow: 0 0 18px rgba(0,145,255,.4);
 }
 
-.floating-contact .message-status {
-    color: #8bd8ff;
-    font-size: 10px;
+/* STATUS */
+
+.message-status {
+    color: #9FCDEC;
+    font-size: 11px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-/* LETTER TOGGLE BUTTON */
+/* =========================================
+   TOGGLE BUTTON
+========================================= */
+
 .contact-toggle {
     position: fixed;
     right: 18px;
@@ -175,39 +184,48 @@
     width: 48px;
     height: 48px;
 
-    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border: 1px solid rgba(80,180,255,.5);
+    color: #07182B;
+    background: #74D0FF;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
 
-    background: linear-gradient(145deg,#087bdb,#063c78);
-    color: white;
+    font-size: 25px;
+    font-weight: 600;
 
-    font-size: 20px;
     cursor: pointer;
+    z-index: 100000;
 
-    box-shadow: 0 0 20px rgba(0,145,255,.35);
-    transition: .25s ease;
+    box-shadow: 0 0 18px rgba(0, 160, 255, 0.3);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
 }
 
 .contact-toggle:hover {
+    background: #A4E3FF;
     transform: scale(1.08);
-    box-shadow: 0 0 25px #087bdb;
 }
 
 /* MOBILE */
-@media (max-width:600px) {
+
+@media (max-width: 480px) {
     .floating-contact {
-        right: 12px;
-        bottom: 72px;
-        width: min(270px,calc(100vw - 24px));
+        right: 15px;
+        bottom: 78px;
     }
 
     .contact-toggle {
-        right: 14px;
-        bottom: 14px;
+        right: 15px;
+        bottom: 15px;
     }
 }
+
 
 
 * {

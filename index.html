@@ -1933,6 +1933,254 @@ footer {
 }
 
 
+/* =========================================
+   06 / THANK YOU FOR VISITING
+   DARK BLUE - CYAN THEME
+========================================= */
+
+.ending {
+    position: relative;
+    width: 100%;
+    padding: 45px 20px 35px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.ending h2 {
+    color: #9FCDEC;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.ending-description {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   GET IN TOUCH
+========================================= */
+
+.ending-contact {
+    margin: 35px auto 25px;
+}
+
+.ending-contact h3 {
+    color: #9FCDEC;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.ending-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.ending-links a {
+    width: 47px;
+    height: 47px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #74D0FF;
+    font-size: 22px;
+
+    background: rgba(15, 45, 80, 0.65);
+    border: 1px solid rgba(96, 192, 255, 0.35);
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ICON HOVER */
+
+.ending-links a:hover {
+    color: #FFFFFF;
+    background: #16436A;
+    border-color: #74D0FF;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 12px rgba(96, 192, 255, 0.25),
+        0 0 22px rgba(96, 192, 255, 0.15);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.ending-divider {
+    width: 75%;
+    max-width: 550px;
+    height: 1px;
+
+    margin: 28px auto 18px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #486F91,
+        transparent
+    );
+}
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.ending-copyright {
+    color: #FFFFFF;
+    font-size: 12px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SIGNATURE
+========================================= */
+
+.ending-signature {
+    color: #74D0FF;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    margin-top: 22px;
+}
+
+/* =========================================
+   BACK TO TOP - ARROW ICON
+========================================= */
+
+.ending .back-home {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 38px auto 0;
+
+    color: #74D0FF;
+    font-size: 17px;
+
+    background: rgba(15, 45, 80, 0.65);
+    border: 1px solid rgba(96, 192, 255, 0.4);
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* ARROW HOVER */
+
+.ending .back-home:hover {
+    color: #FFFFFF;
+    background: #16436A;
+    border-color: #74D0FF;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 12px rgba(96, 192, 255, 0.25),
+        0 0 22px rgba(96, 192, 255, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .ending {
+        padding: 35px 16px 28px;
+    }
+
+    .ending h2 {
+        font-size: 21px;
+        letter-spacing: 1.5px;
+    }
+
+    .ending-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .ending-contact {
+        margin-top: 30px;
+    }
+
+    .ending-contact h3 {
+        font-size: 17px;
+    }
+
+    .ending-links {
+        gap: 14px;
+    }
+
+    .ending-links a {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .ending-divider {
+        width: 85%;
+    }
+
+    .ending-copyright {
+        font-size: 11px;
+    }
+
+    .ending-signature {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .ending .back-home {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        margin-top: 35px;
+    }
+
+}
+
+
 </style>
 
 <!-- ==========================================
@@ -2907,25 +3155,129 @@ WELCOME TO MY WORLD!
 </section>
 
 
-    <section class="ending">
+   <section class="ending">
 
-        <h2>THANK YOU FOR VISITING</h2>
+    <h2>THANK YOU FOR VISITING</h2>
 
-        <p>
-            Cảm ơn bạn đã dành thời gian ghé thăm website cá nhân
-            của tôi. Hy vọng bạn đã hiểu thêm một chút về tôi
-            thông qua những thông tin được chia sẻ tại đây.
-        </p>
+    <p class="ending-description">
 
-        <div class="ending-signature">
-            WELCOME • EXPLORE • ENJOY
+        Cảm ơn bạn đã dành thời gian ghé thăm website cá nhân
+
+        của tôi. Hy vọng bạn đã hiểu thêm một chút về tôi
+
+        thông qua những thông tin được chia sẻ tại đây.
+
+    </p>
+
+    <!-- GET IN TOUCH -->
+
+    <div class="ending-contact">
+
+        <h3>GET IN TOUCH</h3>
+
+        <div class="ending-links">
+
+            <!-- FACEBOOK -->
+
+            <a href="https://facebook.com/user.nguyenlethanhloc"
+
+               target="_blank"
+
+               rel="noopener noreferrer"
+
+               aria-label="Facebook"
+
+               title="Facebook">
+
+                <i class="fab fa-facebook-f"></i>
+
+            </a>
+
+            <!-- GITHUB -->
+
+            <a href="https://github.com/NhwQuyn"
+
+               target="_blank"
+
+               rel="noopener noreferrer"
+
+               aria-label="GitHub"
+
+               title="GitHub">
+
+                <i class="fab fa-github"></i>
+
+            </a>
+
+            <!-- TELEGRAM -->
+
+            <a href="https://t.me/reisenauerjenna"
+
+               target="_blank"
+
+               rel="noopener noreferrer"
+
+               aria-label="Telegram"
+
+               title="Telegram">
+
+                <i class="fab fa-telegram-plane"></i>
+
+            </a>
+
+            <!-- GMAIL -->
+
+            <a href="mailto:iw.nguyenlethanhloc@gmail.com"
+
+               aria-label="Gmail"
+
+               title="Gmail">
+
+                <i class="fas fa-envelope"></i>
+
+            </a>
+
         </div>
 
-        <a href="#top" class="back-home" id="back-home">
-            ↑ QUAY LẠI ĐẦU TRANG
-        </a>
+    </div>
 
-    </section>
+    <!-- DIVIDER -->
+
+    <div class="ending-divider"></div>
+
+    <!-- COPYRIGHT -->
+
+    <p class="ending-copyright">
+
+        Bản quyền thuộc Nguyen Le Thanh Loc.
+
+    </p>
+
+    <!-- SIGNATURE -->
+
+    <div class="ending-signature">
+
+        WELCOME • EXPLORE • ENJOY
+
+    </div>
+
+    <!-- BACK TO TOP -->
+
+    <a href="#top"
+
+       class="back-home"
+
+       id="back-home"
+
+       aria-label="Quay lại đầu trang"
+
+       title="Quay lại đầu trang">
+
+        <i class="fas fa-arrow-up"></i>
+
+    </a>
+
+</section>
 
     <footer>
         © 2026 Nguyen Le Thanh Loc

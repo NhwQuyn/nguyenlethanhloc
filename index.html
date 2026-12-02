@@ -7260,11 +7260,12 @@ closeButton.addEventListener("click", () => {
 updateMusicButton();
 
 
-/* =================================
-   FLOATING CONTACT SYSTEM
-================================= */
 
-document.addEventListener("DOMContentLoaded", function() {
+/* =========================================
+   FLOATING CONTACT SYSTEM
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
 
     const panel = document.getElementById("floating-contact");
     const toggle = document.getElementById("contact-toggle");
@@ -7275,16 +7276,20 @@ document.addEventListener("DOMContentLoaded", function() {
     const form = document.getElementById("message-form");
     const status = document.getElementById("message-status");
 
-    if (!panel || !toggle) return;
 
-    /* CURRENT DATE & TIME */
+    /* =====================================
+       CURRENT DATE & TIME
+       VIETNAM TIMEZONE UTC+7
+    ===================================== */
 
     function updateDateTime() {
+
         const now = new Date();
 
         if (timeElement) {
             timeElement.textContent =
                 new Intl.DateTimeFormat("vi-VN", {
+                    timeZone: "Asia/Ho_Chi_Minh",
                     hour: "2-digit",
                     minute: "2-digit",
                     second: "2-digit",
@@ -7295,36 +7300,52 @@ document.addEventListener("DOMContentLoaded", function() {
         if (dateElement) {
             dateElement.textContent =
                 new Intl.DateTimeFormat("vi-VN", {
+                    timeZone: "Asia/Ho_Chi_Minh",
                     weekday: "long",
                     day: "2-digit",
                     month: "2-digit",
                     year: "numeric"
                 }).format(now);
         }
+
     }
 
     updateDateTime();
+
     setInterval(updateDateTime, 1000);
 
-    /* OPEN / CLOSE */
 
-    toggle.addEventListener("click", function() {
+    /* =====================================
+       OPEN / CLOSE CONTACT
+    ===================================== */
 
-        const isHidden = panel.classList.toggle("hidden");
+    if (panel && toggle) {
 
-        toggle.textContent = isHidden ? "✉" : "×";
+        toggle.addEventListener("click", function () {
 
-        toggle.setAttribute(
-            "aria-label",
-            isHidden ? "Open contact panel" : "Close contact panel"
-        );
+            const isHidden = panel.classList.toggle("hidden");
 
-    });
+            toggle.textContent = isHidden ? "✉" : "×";
 
-    /* TELEGRAM MESSAGE */
+            toggle.setAttribute(
+                "aria-label",
+                isHidden
+                    ? "Open contact panel"
+                    : "Close contact panel"
+            );
 
-    if (form) {
-        form.addEventListener("submit", function(e) {
+        });
+
+    }
+
+
+    /* =====================================
+       TELEGRAM MESSAGE
+    ===================================== */
+
+    if (form && status) {
+
+        form.addEventListener("submit", function (e) {
 
             e.preventDefault();
 
@@ -7337,8 +7358,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 .value.trim();
 
             if (!name || !message) {
+
                 status.textContent =
                     "Vui lòng nhập đầy đủ thông tin.";
+
                 return;
             }
 
@@ -7351,7 +7374,7 @@ document.addEventListener("DOMContentLoaded", function() {
             if (navigator.clipboard && window.isSecureContext) {
 
                 navigator.clipboard.writeText(text)
-                    .then(function() {
+                    .then(function () {
 
                         status.textContent =
                             "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
@@ -7362,7 +7385,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         );
 
                     })
-                    .catch(function() {
+                    .catch(function () {
 
                         status.textContent =
                             "Không thể sao chép tự động. Vui lòng thử lại.";
@@ -7382,9 +7405,11 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
         });
+
     }
 
 });
+
 
 
 </script>

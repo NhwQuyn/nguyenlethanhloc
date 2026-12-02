@@ -1330,7 +1330,111 @@ footer {
 
 
 
-/* DETAIL OVERLAY */
+
+/* =========================================
+   04 / MY SKILL
+   DARK BLUE - CYAN THEME
+========================================= */
+
+#skill {
+    background: transparent;
+    position: relative;
+}
+
+#skill .section-title {
+    color: #E0E9F2;
+    letter-spacing: 1.5px;
+}
+
+#skill .section-title span {
+    color: #60C0FF;
+    text-shadow: 0 0 12px rgba(96,192,255,.35);
+}
+
+/* SKILL CARDS */
+
+#skill .info-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+
+    padding: 20px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(20,55,91,.78),
+        rgba(8,27,49,.9)
+    );
+
+    border: 1px solid rgba(96,192,255,.22);
+    border-radius: 16px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+
+    transition: all .35s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#skill .info-item:hover {
+    transform: translateY(-5px);
+
+    background: linear-gradient(
+        135deg,
+        rgba(25,70,112,.9),
+        rgba(10,34,60,.95)
+    );
+
+    border-color: #60C0FF;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.28),
+        0 0 18px rgba(96,192,255,.13);
+}
+
+#skill .info-item:focus-visible {
+    outline: 2px solid #74D0FF;
+    outline-offset: 4px;
+}
+
+#skill .info-label {
+    color: #74D0FF;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+#skill .info-value {
+    color: #D5E5F5;
+    line-height: 1.7;
+}
+
+#skill .info-open {
+    display: inline-block;
+    margin-top: 14px;
+
+    color: #A8C2DC;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: all .3s ease;
+}
+
+#skill .info-item:hover .info-open {
+    color: #74D0FF;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   DETAIL OVERLAY
+========================================= */
+
 #skill-detail-page {
     position: fixed;
     inset: 0;
@@ -1341,32 +1445,239 @@ footer {
     justify-content: center;
 
     padding: 20px;
-    background: rgba(5, 15, 29, 0.96);
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(28,75,115,.22),
+            transparent 65%
+        ),
+        rgba(3,12,24,.97);
 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
+
+    overflow-y: auto;
 }
 
-/* DETAIL CONTAINER */
+#skill-detail-page.active {
+    display: flex;
+}
+
+/* =========================================
+   DETAIL CONTAINER
+========================================= */
+
 #skill-detail-page .detail-container {
+    position: relative;
+
     width: 100%;
     max-width: 850px;
     max-height: 85vh;
+
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 
-    padding: 30px;
-    background: #0A1A2F;
+    padding: 32px;
 
-    border: 1px solid rgba(96, 192, 255, 0.3);
+    background: linear-gradient(
+        145deg,
+        #102944,
+        #08182B
+    );
+
+    border: 1px solid rgba(96,192,255,.3);
     border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45),
+        0 0 25px rgba(96,192,255,.08);
+
+    animation: skillDetailEnter .35s ease both;
 }
 
-/* VIEW DETAILS */
-#skill .info-item {
+@keyframes skillDetailEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* DETAIL HEADING */
+
+#skill-detail-page .detail-heading {
+    color: #74D0FF;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#skill-detail-page .detail-title {
+    margin-top: 22px;
+    margin-bottom: 18px;
+
+    color: #F0F7FF;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.35;
+}
+
+#skill-detail-page .detail-line {
+    width: 100%;
+    height: 2px;
+    margin-bottom: 28px;
+
+    background: linear-gradient(
+        90deg,
+        #60C0FF,
+        rgba(96,192,255,.05)
+    );
+
+    border-radius: 10px;
+}
+
+/* DETAIL CONTENT */
+
+#skill-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#skill-detail-content .detail-section h3 {
+    color: #74D0FF;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    margin-bottom: 12px;
+}
+
+#skill-detail-content .detail-section p {
+    color: #B8CDE2;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+#skill-detail-content .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#skill-detail-content .detail-list li {
     position: relative;
-    z-index: 1;
-    pointer-events: auto;
+    padding-left: 22px;
+
+    color: #C5D8EA;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#skill-detail-content .detail-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #60C0FF;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+#skill-detail-page .detail-close {
+    display: block;
+    width: 100%;
+
+    margin-top: 32px;
+    padding: 15px;
+
+    color: #74D0FF;
+    background: rgba(96,192,255,.07);
+
+    border: 1px solid rgba(96,192,255,.35);
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
     cursor: pointer;
+    transition: all .3s ease;
+}
+
+#skill-detail-page .detail-close:hover {
+    color: #07182B;
+    background: #74D0FF;
+    border-color: #74D0FF;
+
+    box-shadow: 0 0 18px rgba(96,192,255,.3);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+#skill-detail-page .detail-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+#skill-detail-page .detail-container::-webkit-scrollbar-thumb {
+    background: rgba(96,192,255,.5);
+    border-radius: 10px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    #skill .info-item {
+        padding: 17px;
+    }
+
+    #skill .info-item:hover {
+        transform: translateY(-2px);
+    }
+
+    #skill-detail-page {
+        padding: 12px;
+    }
+
+    #skill-detail-page .detail-container {
+        max-height: 90vh;
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    #skill-detail-page .detail-title {
+        font-size: 22px;
+    }
+
+    #skill-detail-content .detail-section p,
+    #skill-detail-content .detail-list li {
+        font-size: 13px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #skill *,
+    #skill-detail-page * {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 
@@ -6062,325 +6373,228 @@ closeButton.addEventListener("click", () => {
 
 
 
-(() => {
-    "use strict";
 
-    const data = {
+/* =========================================
+   MY SKILL - DETAIL PAGE SYSTEM
+========================================= */
+
+(() => {
+
+    const skillSection = document.getElementById("skill");
+    const detailPage = document.getElementById("skill-detail-page");
+    const detailTitle = document.getElementById("skill-detail-title");
+    const detailContent = document.getElementById("skill-detail-content");
+    const closeButton = document.getElementById("skill-detail-close");
+
+    if (!skillSection || !detailPage || !detailTitle ||
+        !detailContent || !closeButton) {
+        console.error("MY SKILL: Missing required HTML elements.");
+        return;
+    }
+
+    const skillData = {
+
         web: {
             title: "WEB DEVELOPMENT",
-
-            overview: `
-                Web Development (Phát triển Web) là lĩnh vực
-                thuộc công nghệ thông tin, tập trung vào việc
-                xây dựng, thiết kế và phát triển website
-                hoặc ứng dụng web hoạt động trên Internet.
-
-                Quá trình này bao gồm thiết kế giao diện,
-                xây dựng cấu trúc nội dung, lập trình chức năng,
-                xử lý dữ liệu và tối ưu trải nghiệm người dùng
-                trên nhiều thiết bị.
-            `,
-
             sections: [
                 {
-                    title: "01 / INTRODUCTION",
-                    heading: "Giới thiệu về Web Development",
-                    content: `
-                        Web Development là quá trình biến
-                        những ý tưởng thành các sản phẩm
-                        kỹ thuật số có thể hoạt động trên
-                        trình duyệt.
-
-                        Một website hoàn chỉnh không chỉ
-                        cần giao diện đẹp mà còn phải có
-                        cấu trúc hợp lý, chức năng ổn định
-                        và trải nghiệm người dùng tốt.
-                    `
+                    heading: "01 / OVERVIEW",
+                    text: "Web Development là lĩnh vực xây dựng và phát triển website, bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
                 },
                 {
-                    title: "02 / FRONTEND DEVELOPMENT",
-                    heading: "Phát triển giao diện",
-                    content: `
-                        Frontend Development tập trung vào
-                        phần giao diện mà người dùng trực
-                        tiếp nhìn thấy và tương tác.
-
-                        HTML xây dựng cấu trúc nội dung.
-                        CSS thiết kế giao diện, màu sắc,
-                        bố cục và hiệu ứng.
-                        JavaScript tạo chức năng tương tác
-                        và xử lý sự kiện.
-
-                        Công nghệ nền tảng:
-                        HTML, CSS, JavaScript.
-                    `
+                    heading: "02 / CORE KNOWLEDGE",
+                    items: [
+                        "HTML – Xây dựng cấu trúc và nội dung website.",
+                        "CSS – Thiết kế giao diện, màu sắc và bố cục.",
+                        "JavaScript – Xây dựng các chức năng tương tác.",
+                        "Responsive Design – Tối ưu website trên nhiều kích thước màn hình."
+                    ]
                 },
                 {
-                    title: "03 / BACKEND DEVELOPMENT",
-                    heading: "Phát triển hệ thống",
-                    content: `
-                        Backend Development là phần xử lý
-                        phía máy chủ của website.
-
-                        Backend đảm nhiệm việc tiếp nhận
-                        yêu cầu, xử lý dữ liệu, quản lý
-                        tài khoản, kết nối cơ sở dữ liệu
-                        và cung cấp thông tin cho giao diện.
-
-                        Công nghệ thường sử dụng:
-                        PHP, Python, Node.js và Database.
-                    `
+                    heading: "03 / DEVELOPMENT",
+                    text: "Tìm hiểu quy trình xây dựng website từ ý tưởng đến giao diện hoàn chỉnh. Tập trung vào khả năng tổ chức nội dung, thiết kế trải nghiệm và phát triển chức năng."
                 },
                 {
-                    title: "04 / WEB TECHNOLOGIES",
-                    heading: "Công nghệ phát triển Web",
-                    content: `
-                        HTML:
-                        Xây dựng cấu trúc và nội dung website.
-
-                        CSS:
-                        Thiết kế giao diện, bố cục, màu sắc,
-                        hiệu ứng và khả năng hiển thị responsive.
-
-                        JavaScript:
-                        Tạo chức năng tương tác, xử lý sự kiện
-                        và cập nhật nội dung động.
-
-                        Git:
-                        Quản lý phiên bản và theo dõi
-                        quá trình phát triển mã nguồn.
-                    `
-                },
-                {
-                    title: "05 / DEVELOPMENT PROCESS",
-                    heading: "Quy trình phát triển",
-                    content: `
-                        01. Planning:
-                        Lên ý tưởng và xác định mục tiêu website.
-
-                        02. Design:
-                        Thiết kế giao diện và bố cục.
-
-                        03. Development:
-                        Xây dựng cấu trúc và lập trình chức năng.
-
-                        04. Testing:
-                        Kiểm tra lỗi và tối ưu hoạt động.
-
-                        05. Deployment:
-                        Triển khai website lên Internet.
-                    `
-                },
-                {
-                    title: "06 / APPLICATIONS",
-                    heading: "Ứng dụng thực tế",
-                    content: `
-                        Web Development được ứng dụng
-                        trong nhiều lĩnh vực khác nhau:
-
-                        - Website hồ sơ cá nhân.
-                        - Website doanh nghiệp.
-                        - Cửa hàng trực tuyến.
-                        - Blog và trang tin tức.
-                        - Ứng dụng web.
-                        - Hệ thống quản lý dữ liệu.
-                        - Nền tảng học tập trực tuyến.
-                    `
-                },
-                {
-                    title: "07 / DEVELOPMENT GOALS",
-                    heading: "Mục tiêu phát triển",
-                    content: `
-                        Không ngừng củng cố kiến thức nền
-                        tảng, nâng cao kỹ năng lập trình và
-                        từng bước làm chủ các công nghệ
-                        phát triển website.
-
-                        Hướng đến việc xây dựng những
-                        sản phẩm web có giao diện hiện đại,
-                        chức năng hoàn thiện, hoạt động ổn
-                        định và mang dấu ấn sáng tạo cá nhân.
-                    `
+                    heading: "04 / PERSONAL DIRECTION",
+                    text: "Tiếp tục trau dồi kiến thức HTML, CSS và JavaScript, hướng đến khả năng tự xây dựng và hoàn thiện những dự án website cá nhân."
                 }
-            ],
-
-            quote: "Turning ideas into interactive digital experiences.",
-
-            quoteVi: "Biến những ý tưởng thành trải nghiệm kỹ thuật số sống động."
+            ]
         },
 
         programming: {
             title: "PROGRAMMING",
-
-            overview: `
-                Programming (Lập trình) là quá trình sử dụng
-                ngôn ngữ lập trình để xây dựng chương trình,
-                xử lý dữ liệu và phát triển các chức năng
-                phục vụ nhu cầu thực tế.
-
-                Lập trình giúp chuyển đổi ý tưởng và thuật toán
-                thành những chỉ dẫn mà máy tính có thể thực hiện.
-            `
+            sections: [
+                {
+                    heading: "01 / OVERVIEW",
+                    text: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ những mục đích khác nhau."
+                },
+                {
+                    heading: "02 / CORE KNOWLEDGE",
+                    items: [
+                        "Programming Logic – Tư duy logic và giải quyết vấn đề.",
+                        "Algorithms – Tìm hiểu thuật toán cơ bản.",
+                        "Variables & Functions – Biến và hàm.",
+                        "Problem Solving – Phân tích và xử lý vấn đề."
+                    ]
+                },
+                {
+                    heading: "03 / LEARNING",
+                    text: "Từng bước tìm hiểu cách chương trình vận hành, cách tổ chức mã nguồn và cách sử dụng ngôn ngữ lập trình để giải quyết những bài toán thực tế."
+                },
+                {
+                    heading: "04 / PERSONAL DIRECTION",
+                    text: "Phát triển tư duy lập trình, nâng cao khả năng phân tích và tiếp tục khám phá những ngôn ngữ lập trình mới."
+                }
+            ]
         },
 
         uiux: {
             title: "UI / UX DESIGN",
-
-            overview: `
-                UI / UX Design tập trung vào giao diện
-                và trải nghiệm người dùng.
-
-                UI (User Interface) là phần giao diện
-                trực quan của sản phẩm, bao gồm màu sắc,
-                bố cục, biểu tượng và các thành phần hiển thị.
-
-                UX (User Experience) tập trung vào cách
-                người dùng tương tác, cảm nhận và sử dụng
-                sản phẩm một cách thuận tiện, hiệu quả.
-            `
+            sections: [
+                {
+                    heading: "01 / OVERVIEW",
+                    text: "UI/UX Design là lĩnh vực tập trung vào việc thiết kế giao diện trực quan và xây dựng trải nghiệm sử dụng thuận tiện, dễ hiểu và nhất quán cho người dùng."
+                },
+                {
+                    heading: "02 / CORE KNOWLEDGE",
+                    items: [
+                        "UI Design – Thiết kế giao diện người dùng.",
+                        "UX Design – Nghiên cứu trải nghiệm người dùng.",
+                        "Layout – Bố cục và sắp xếp nội dung.",
+                        "Color & Typography – Màu sắc và kiểu chữ.",
+                        "Interaction – Tương tác và phản hồi giao diện."
+                    ]
+                },
+                {
+                    heading: "03 / DESIGN APPROACH",
+                    text: "Quan tâm đến sự hài hòa giữa thẩm mỹ và khả năng sử dụng. Mỗi thành phần giao diện cần có mục đích rõ ràng và mang lại trải nghiệm trực quan."
+                },
+                {
+                    heading: "04 / PERSONAL DIRECTION",
+                    text: "Tiếp tục tìm hiểu nguyên tắc thiết kế hiện đại, nâng cao khả năng phối hợp màu sắc, bố cục và xây dựng trải nghiệm kỹ thuật số."
+                }
+            ]
         },
 
         technology: {
             title: "TECHNOLOGY",
-
-            overview: `
-                Technology (Công nghệ) là lĩnh vực tìm hiểu
-                và ứng dụng các kiến thức, phương pháp
-                và công cụ kỹ thuật để giải quyết vấn đề.
-
-                Công nghệ hiện đại bao gồm trí tuệ nhân tạo,
-                hệ thống máy tính, Internet, phần mềm
-                và các nền tảng kỹ thuật số.
-            `
+            sections: [
+                {
+                    heading: "01 / OVERVIEW",
+                    text: "Technology là lĩnh vực khám phá sự phát triển của công nghệ số, các nền tảng kỹ thuật hiện đại và những ứng dụng đang góp phần thay đổi cuộc sống."
+                },
+                {
+                    heading: "02 / CORE KNOWLEDGE",
+                    items: [
+                        "Digital Technology – Công nghệ kỹ thuật số.",
+                        "Artificial Intelligence – Trí tuệ nhân tạo (AI).",
+                        "Internet – Mạng Internet và các nền tảng trực tuyến.",
+                        "Innovation – Những xu hướng công nghệ mới."
+                    ]
+                },
+                {
+                    heading: "03 / EXPLORATION",
+                    text: "Chủ động tìm hiểu các công nghệ mới, quan sát cách chúng được ứng dụng và khám phá những khả năng mà công nghệ mang lại."
+                },
+                {
+                    heading: "04 / PERSONAL DIRECTION",
+                    text: "Mở rộng kiến thức về công nghệ thông tin, trí tuệ nhân tạo và khả năng ứng dụng công nghệ trong học tập cũng như các dự án cá nhân."
+                }
+            ]
         }
+
     };
 
-    // Đóng tab chi tiết
-    function closeTab() {
-        const page = document.getElementById("skill-detail-page");
+    let previousBodyOverflow = "";
 
-        if (page) {
-            page.remove();
-        }
+    /* OPEN DETAIL PAGE */
 
-        document.body.style.overflow = "";
-    }
+    function openSkillDetail(skillId) {
 
-    // Tạo nội dung các phần chi tiết
-    function createSections(sections) {
-        if (!Array.isArray(sections)) {
-            return "";
-        }
+        const data = skillData[skillId];
 
-        return sections.map(section => `
-            <div class="detail-section detail-extra-section">
+        if (!data) return;
 
-                <div class="detail-section-label">
-                    ${section.title}
-                </div>
+        detailTitle.textContent = data.title;
 
-                <h3>${section.heading}</h3>
+        detailContent.innerHTML = data.sections.map(section => {
 
-                <p>${section.content.trim()}</p>
+            const items = section.items
+                ? `<ul class="detail-list">
+                    ${section.items.map(item =>
+                        `<li>${item}</li>`
+                    ).join("")}
+                   </ul>`
+                : `<p>${section.text}</p>`;
 
-            </div>
-        `).join("");
-    }
+            return `
+                <section class="detail-section">
+                    <h3>${section.heading}</h3>
+                    ${items}
+                </section>
+            `;
 
-    // Mở tab chi tiết kỹ năng
-    function openTab(id) {
-        const item = data[id];
+        }).join("");
 
-        if (!item) {
-            console.warn("Không tìm thấy dữ liệu kỹ năng:", id);
-            return;
-        }
+        previousBodyOverflow = document.body.style.overflow;
 
-        closeTab();
-
-        const page = document.createElement("div");
-        page.id = "skill-detail-page";
-
-        page.innerHTML = `
-            <div class="detail-container">
-
-                <button type="button" class="detail-close">
-                    ❎ ĐÓNG TAB
-                </button>
-
-                <div class="detail-heading">
-                    04 / MY SKILL
-                </div>
-
-                <h2 class="detail-title">
-                    ${item.title}
-                </h2>
-
-                <div class="detail-line"></div>
-
-                <div class="detail-section">
-
-                    <div class="detail-section-label">
-                        OVERVIEW
-                    </div>
-
-                    <h3>Tổng quan</h3>
-
-                    <p>${item.overview.trim()}</p>
-
-                </div>
-
-                ${createSections(item.sections)}
-
-                ${
-                    item.quote
-                    ? `
-                        <div class="detail-quote">
-
-                            <p class="detail-quote-en">
-                                "${item.quote}"
-                            </p>
-
-                            <p class="detail-quote-vi">
-                                ${item.quoteVi || ""}
-                            </p>
-
-                        </div>
-                    `
-                    : ""
-                }
-
-            </div>
-        `;
-
-        document.body.appendChild(page);
-
-        // Nút đóng tab
-        const closeButton = page.querySelector(".detail-close");
-
-        closeButton.addEventListener("click", closeTab);
-
-        // Hiển thị trang chi tiết
-        page.style.display = "flex";
+        detailPage.classList.add("active");
+        detailPage.setAttribute("aria-hidden", "false");
 
         document.body.style.overflow = "hidden";
+
+        detailPage.querySelector(".detail-container").scrollTop = 0;
+
+        closeButton.focus();
+
     }
 
-    // Xử lý click nút VIEW DETAILS hoặc nút mũi tên
-    document.addEventListener("click", function (event) {
-        const button = event.target.closest(
-            "#skill button[data-skill]"
-        );
+    /* CLOSE DETAIL PAGE */
 
-        if (!button) {
-            return;
+    function closeSkillDetail() {
+
+        detailPage.classList.remove("active");
+        detailPage.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = previousBodyOverflow;
+
+        detailContent.innerHTML = "";
+
+        const firstCard = skillSection.querySelector(".info-item");
+
+        if (firstCard) {
+            firstCard.focus({ preventScroll: true });
         }
 
-        event.preventDefault();
+    }
 
-        const skillId = button.dataset.skill;
+    /* CARD CLICK */
 
-        openTab(skillId);
+    skillSection.addEventListener("click", function(event) {
+
+        const card = event.target.closest(".info-item[data-skill]");
+
+        if (!card || !skillSection.contains(card)) return;
+
+        openSkillDetail(card.dataset.skill);
+
+    });
+
+    /* CLOSE BUTTON */
+
+    closeButton.addEventListener("click", closeSkillDetail);
+
+    /* KEYBOARD ESCAPE */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (
+            event.key === "Escape" &&
+            detailPage.classList.contains("active")
+        ) {
+            closeSkillDetail();
+        }
+
     });
 
 })();

@@ -2697,7 +2697,11 @@ footer {
 </script>
 
 
-<!-- FLOATING CONTACT -->
+
+<!-- =========================================
+     FLOATING CONTACT SYSTEM
+========================================= -->
+
 <div class="floating-contact" id="floating-contact">
 
     <div class="floating-contact-header">
@@ -2705,6 +2709,7 @@ footer {
     </div>
 
     <!-- CURRENT DATE & TIME -->
+
     <div class="datetime-card">
 
         <div class="contact-heading">
@@ -2722,6 +2727,7 @@ footer {
     </div>
 
     <!-- LEAVE A MESSAGE -->
+
     <div class="message-card">
 
         <div class="contact-heading">
@@ -2761,13 +2767,16 @@ footer {
 
 </div>
 
-<!-- COLLAPSE BUTTON -->
+<!-- CONTACT TOGGLE BUTTON -->
+
 <button
     class="contact-toggle"
     id="contact-toggle"
+    type="button"
     aria-label="Close contact panel">
     ×
 </button>
+
 
 <!-- =================================
      NHẠC MỞ ĐẦU
@@ -7263,152 +7272,196 @@ updateMusicButton();
 
 /* =========================================
    FLOATING CONTACT SYSTEM
+   NGUYEN LE THANH LOC
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
 
-    const panel = document.getElementById("floating-contact");
-    const toggle = document.getElementById("contact-toggle");
+    function initFloatingContact() {
 
-    const timeElement = document.getElementById("current-time");
-    const dateElement = document.getElementById("current-date");
+        const panel = document.getElementById("floating-contact");
+        const toggle = document.getElementById("contact-toggle");
 
-    const form = document.getElementById("message-form");
-    const status = document.getElementById("message-status");
+        const timeElement = document.getElementById("current-time");
+        const dateElement = document.getElementById("current-date");
 
-
-    /* =====================================
-       CURRENT DATE & TIME
-       VIETNAM TIMEZONE UTC+7
-    ===================================== */
-
-    function updateDateTime() {
-
-        const now = new Date();
-
-        if (timeElement) {
-            timeElement.textContent =
-                new Intl.DateTimeFormat("vi-VN", {
-                    timeZone: "Asia/Ho_Chi_Minh",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: false
-                }).format(now);
-        }
-
-        if (dateElement) {
-            dateElement.textContent =
-                new Intl.DateTimeFormat("vi-VN", {
-                    timeZone: "Asia/Ho_Chi_Minh",
-                    weekday: "long",
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric"
-                }).format(now);
-        }
-
-    }
-
-    updateDateTime();
-
-    setInterval(updateDateTime, 1000);
+        const form = document.getElementById("message-form");
+        const status = document.getElementById("message-status");
 
 
-    /* =====================================
-       OPEN / CLOSE CONTACT
-    ===================================== */
+        /* =====================================
+           CURRENT DATE & TIME
+           VIETNAM TIMEZONE UTC+7
+        ===================================== */
 
-    if (panel && toggle) {
+        function updateDateTime() {
 
-        toggle.addEventListener("click", function () {
+            const now = new Date();
 
-            const isHidden = panel.classList.toggle("hidden");
-
-            toggle.textContent = isHidden ? "✉" : "×";
-
-            toggle.setAttribute(
-                "aria-label",
-                isHidden
-                    ? "Open contact panel"
-                    : "Close contact panel"
-            );
-
-        });
-
-    }
-
-
-    /* =====================================
-       TELEGRAM MESSAGE
-    ===================================== */
-
-    if (form && status) {
-
-        form.addEventListener("submit", function (e) {
-
-            e.preventDefault();
-
-            const name = document
-                .getElementById("visitor-name")
-                .value.trim();
-
-            const message = document
-                .getElementById("visitor-message")
-                .value.trim();
-
-            if (!name || !message) {
-
-                status.textContent =
-                    "Vui lòng nhập đầy đủ thông tin.";
-
-                return;
+            if (timeElement) {
+                timeElement.textContent =
+                    new Intl.DateTimeFormat("vi-VN", {
+                        timeZone: "Asia/Ho_Chi_Minh",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: false
+                    }).format(now);
             }
 
-            const text =
-                "NEW WEBSITE MESSAGE\n\n" +
-                "Name: " + name + "\n\n" +
-                "Message: " + message + "\n\n" +
-                "From: Nguyen Le Thanh Loc Personal Website";
+            if (dateElement) {
+                dateElement.textContent =
+                    new Intl.DateTimeFormat("vi-VN", {
+                        timeZone: "Asia/Ho_Chi_Minh",
+                        weekday: "long",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    }).format(now);
+            }
 
-            if (navigator.clipboard && window.isSecureContext) {
+        }
 
-                navigator.clipboard.writeText(text)
-                    .then(function () {
+        if (window.floatingContactTimer) {
+            clearInterval(window.floatingContactTimer);
+        }
 
-                        status.textContent =
-                            "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
+        updateDateTime();
 
-                        window.open(
-                            "https://t.me/reisenauerjenna",
-                            "_blank"
-                        );
+        window.floatingContactTimer =
+            setInterval(updateDateTime, 1000);
 
-                    })
-                    .catch(function () {
 
-                        status.textContent =
-                            "Không thể sao chép tự động. Vui lòng thử lại.";
+        /* UPDATE WHEN RETURNING */
 
-                    });
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                updateDateTime();
+            }
+        });
 
-            } else {
 
-                status.textContent =
-                    "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
+        /* =====================================
+           OPEN / CLOSE CONTACT
+        ===================================== */
 
-                window.open(
-                    "https://t.me/reisenauerjenna",
-                    "_blank"
+        if (panel && toggle) {
+
+            toggle.addEventListener("click", function () {
+
+                const isHidden =
+                    panel.classList.toggle("hidden");
+
+                toggle.textContent = isHidden ? "✉" : "×";
+
+                toggle.setAttribute(
+                    "aria-label",
+                    isHidden
+                        ? "Open contact panel"
+                        : "Close contact panel"
                 );
 
-            }
+            });
 
-        });
+        }
+
+
+        /* =====================================
+           TELEGRAM MESSAGE
+        ===================================== */
+
+        if (form && status) {
+
+            form.addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                const nameElement =
+                    document.getElementById("visitor-name");
+
+                const messageElement =
+                    document.getElementById("visitor-message");
+
+                if (!nameElement || !messageElement) return;
+
+                const name = nameElement.value.trim();
+                const message = messageElement.value.trim();
+
+                if (!name || !message) {
+
+                    status.textContent =
+                        "Vui lòng nhập đầy đủ thông tin.";
+
+                    return;
+                }
+
+                const text =
+                    "NEW WEBSITE MESSAGE\n\n" +
+                    "Name: " + name + "\n\n" +
+                    "Message: " + message + "\n\n" +
+                    "From: Nguyen Le Thanh Loc Personal Website";
+
+                if (navigator.clipboard && window.isSecureContext) {
+
+                    navigator.clipboard.writeText(text)
+
+                        .then(function () {
+
+                            status.textContent =
+                                "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
+
+                            window.open(
+                                "https://t.me/reisenauerjenna",
+                                "_blank"
+                            );
+
+                        })
+
+                        .catch(function () {
+
+                            status.textContent =
+                                "Không thể sao chép tự động. Vui lòng thử lại.";
+
+                        });
+
+                } else {
+
+                    status.textContent =
+                        "Trình duyệt không hỗ trợ sao chép tự động. Hãy mở Telegram và gửi thủ công.";
+
+                    window.open(
+                        "https://t.me/reisenauerjenna",
+                        "_blank"
+                    );
+
+                }
+
+            });
+
+        }
 
     }
 
-});
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initFloatingContact,
+            { once: true }
+        );
+
+    } else {
+
+        initFloatingContact();
+
+    }
+
+})();
 
 
 

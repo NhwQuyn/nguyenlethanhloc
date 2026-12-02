@@ -12,170 +12,161 @@
 
 <style>
 
-
-/* =========================================
-   FLOATING CONTACT
-   DARK BLUE - CYAN
-   OPEN / CLOSE ANIMATION
-========================================= */
+/* =================================
+   FLOATING CONTACT - BOTTOM RIGHT
+================================= */
 
 .floating-contact {
     position: fixed;
     right: 18px;
-    bottom: 85px;
+    bottom: 18px;
 
     width: 270px;
     max-width: calc(100vw - 30px);
-    box-sizing: border-box;
-    padding: 16px;
-
-    background: rgba(5, 17, 33, 0.97);
-    border: 1px solid rgba(116, 208, 255, 0.35);
-    border-radius: 14px;
-
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45),
-                0 0 20px rgba(0, 140, 255, 0.12);
 
     z-index: 99999;
+    padding: 15px;
+
+    border: 1px solid rgba(70,170,255,.35);
+    border-radius: 17px;
+
+    background: rgba(3,17,36,.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 15px rgba(0,130,255,.15),
+        0 0 30px rgba(0,130,255,.12);
 
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) scale(1);
-    transform-origin: bottom right;
-    pointer-events: auto;
+    transform: translateY(0);
 
     transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0.3s ease;
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s ease;
 }
-
-/* =========================================
-   CLOSE PANEL
-========================================= */
 
 .floating-contact.hidden {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(15px) scale(0.95);
     pointer-events: none;
+    transform: translateY(15px);
 }
 
 /* HEADER */
-
 .floating-contact-header {
-    color: #74D0FF;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-
-    border-bottom: 1px solid rgba(116, 208, 255, 0.2);
-}
-
-/* MESSAGE CARD */
-
-.message-card {
-    padding: 13px;
-    background: rgba(12, 35, 60, 0.75);
-    border: 1px solid rgba(116, 208, 255, 0.18);
-    border-radius: 10px;
-}
-
-/* HEADING */
-
-.contact-heading {
-    color: #9FCDEC;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    margin-bottom: 12px;
-}
-
-/* FORM */
-
-.message-form {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
 }
 
-/* INPUT */
+.floating-contact-header span {
+    color: #8bd8ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-.message-form input,
-.message-form textarea {
-    width: 100%;
+/* CLOCK */
+.floating-contact .datetime-card,
+.floating-contact .message-card {
+    padding: 12px;
+    border: 1px solid rgba(80,170,255,.2);
+    border-radius: 12px;
+    background: rgba(8,35,68,.55);
+}
+
+.floating-contact .message-card {
+    margin-top: 10px;
+}
+
+.floating-contact .contact-heading {
+    color: #8bd8ff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.floating-contact .clock-time {
+    font-size: 27px;
+    font-weight: bold;
+    color: #b9eaff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(0,145,255,.4);
+}
+
+.floating-contact .clock-date {
+    margin-top: 5px;
+    color: #9cb8d4;
+    font-size: 10px;
+}
+
+/* MESSAGE FORM */
+.floating-contact .message-form {
+    display: grid;
+    gap: 9px;
+}
+
+.floating-contact .message-form input,
+.floating-contact .message-form textarea {
     box-sizing: border-box;
-    padding: 11px 12px;
+    width: 100%;
+    padding: 10px;
 
-    color: #FFFFFF;
-    background: #07182B;
+    border: 1px solid rgba(100,190,255,.2);
+    border-radius: 8px;
 
-    border: 1px solid rgba(116, 208, 255, 0.25);
-    border-radius: 7px;
     outline: none;
+    background: rgba(0,10,25,.7);
+    color: white;
 
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11px;
 
-    transition: border-color 0.3s ease;
+    transition: .25s ease;
 }
 
-.message-form input:focus,
-.message-form textarea:focus {
-    border-color: #74D0FF;
+.floating-contact .message-form input:focus,
+.floating-contact .message-form textarea:focus {
+    border-color: #35aaff;
+    box-shadow: 0 0 12px rgba(0,145,255,.2);
 }
 
-.message-form input::placeholder,
-.message-form textarea::placeholder {
-    color: #7893AC;
-}
-
-.message-form textarea {
-    min-height: 95px;
+.floating-contact .message-form textarea {
+    min-height: 65px;
     resize: vertical;
 }
 
-/* SEND BUTTON */
-
-.message-form button {
-    padding: 11px;
-
-    color: #07182B;
-    background: #74D0FF;
-
+.floating-contact .message-form button {
+    padding: 10px;
     border: none;
-    border-radius: 7px;
+    border-radius: 20px;
+
+    background: linear-gradient(90deg,#07549a,#087bdb);
+    color: white;
 
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-
+    font-weight: bold;
     cursor: pointer;
 
-    transition: 0.3s ease;
+    transition: .25s ease;
 }
 
-.message-form button:hover {
-    background: #A4E3FF;
+.floating-contact .message-form button:hover {
     transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(0,145,255,.4);
 }
 
-/* STATUS */
-
-.message-status {
-    color: #9FCDEC;
-    font-size: 11px;
+.floating-contact .message-status {
+    color: #8bd8ff;
+    font-size: 10px;
     line-height: 1.5;
-    overflow-wrap: anywhere;
 }
 
-/* =========================================
-   TOGGLE BUTTON
-========================================= */
-
+/* LETTER TOGGLE BUTTON */
 .contact-toggle {
     position: fixed;
     right: 18px;
@@ -184,48 +175,39 @@
     width: 48px;
     height: 48px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #07182B;
-    background: #74D0FF;
-
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-
-    font-size: 25px;
-    font-weight: 600;
-
-    cursor: pointer;
     z-index: 100000;
 
-    box-shadow: 0 0 18px rgba(0, 160, 255, 0.3);
+    border: 1px solid rgba(80,180,255,.5);
+    border-radius: 50%;
 
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease;
+    background: linear-gradient(145deg,#087bdb,#063c78);
+    color: white;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(0,145,255,.35);
+    transition: .25s ease;
 }
 
 .contact-toggle:hover {
-    background: #A4E3FF;
     transform: scale(1.08);
+    box-shadow: 0 0 25px #087bdb;
 }
 
 /* MOBILE */
-
-@media (max-width: 480px) {
+@media (max-width:600px) {
     .floating-contact {
-        right: 15px;
-        bottom: 78px;
+        right: 12px;
+        bottom: 72px;
+        width: min(270px,calc(100vw - 24px));
     }
 
     .contact-toggle {
-        right: 15px;
-        bottom: 15px;
+        right: 14px;
+        bottom: 14px;
     }
 }
-
 
 
 * {
@@ -2716,15 +2698,32 @@ footer {
 
 
 
-
 <!-- =========================================
-     FLOATING CONTACT - LEAVE A MESSAGE
+     FLOATING CONTACT SYSTEM
 ========================================= -->
 
 <div class="floating-contact" id="floating-contact">
 
     <div class="floating-contact-header">
         <span>✉ MY CONTACT</span>
+    </div>
+
+    <!-- CURRENT DATE & TIME -->
+
+    <div class="datetime-card">
+
+        <div class="contact-heading">
+            ◷ CURRENT DATE & TIME
+        </div>
+
+        <div class="clock-time" id="current-time">
+            --:--:--
+        </div>
+
+        <div class="clock-date" id="current-date">
+            Đang cập nhật...
+        </div>
+
     </div>
 
     <!-- LEAVE A MESSAGE -->
@@ -2768,7 +2767,7 @@ footer {
 
 </div>
 
-<!-- COLLAPSE BUTTON -->
+<!-- CONTACT TOGGLE BUTTON -->
 
 <button
     class="contact-toggle"
@@ -2777,6 +2776,7 @@ footer {
     aria-label="Close contact panel">
     ×
 </button>
+
 
 <!-- =================================
      NHẠC MỞ ĐẦU
@@ -7271,171 +7271,142 @@ updateMusicButton();
 
 
 
-
-
 /* =========================================
-   FLOATING CONTACT SYSTEM
-   LEAVE A MESSAGE + OPEN / CLOSE
+   FLOATING CONTACT
+   CLOCK + LEAVE A MESSAGE
 ========================================= */
 
 (function () {
+
     "use strict";
 
-    function initFloatingContact() {
+    /* =================================
+       02. LEAVE A MESSAGE
+    ================================= */
 
-        const panel = document.getElementById("floating-contact");
-        const toggle = document.getElementById("contact-toggle");
+    const messageForm = document.querySelector(
+        ".floating-contact .message-form"
+    );
 
-        const form = document.getElementById("message-form");
-        const status = document.getElementById("message-status");
+    const messageStatus = document.querySelector(
+        ".floating-contact .message-status"
+    );
 
-        const nameInput = document.getElementById("visitor-name");
-        const messageInput = document.getElementById("visitor-message");
+    if (messageForm) {
 
-        /* =====================================
-           CHECK ELEMENTS
-        ===================================== */
-
-        if (!panel || !toggle) {
-            console.error("Floating Contact: Missing HTML elements.");
-            return;
-        }
-
-        /* =====================================
-           OPEN / CLOSE
-        ===================================== */
-
-        if (toggle.dataset.initialized !== "true") {
-
-            toggle.dataset.initialized = "true";
-
-            function updateContact() {
-
-                const isOpen = !panel.classList.contains("hidden");
-
-                toggle.textContent = isOpen ? "×" : "✉";
-
-                toggle.setAttribute(
-                    "aria-label",
-                    isOpen ? "Đóng bảng liên hệ" : "Mở bảng liên hệ"
-                );
-
-                toggle.setAttribute(
-                    "aria-expanded",
-                    String(isOpen)
-                );
-            }
-
-            updateContact();
-
-            toggle.addEventListener("click", function (event) {
-
-                event.preventDefault();
-
-                panel.classList.toggle("hidden");
-
-                updateContact();
-
-            });
-        }
-
-        /* =====================================
-           LEAVE A MESSAGE
-        ===================================== */
-
-        if (!form || !status || !nameInput || !messageInput) {
-            console.error("Leave a Message: Missing form elements.");
-            return;
-        }
-
-        if (form.dataset.initialized === "true") return;
-
-        form.dataset.initialized = "true";
-
-        form.addEventListener("submit", function (event) {
+        messageForm.addEventListener("submit", function (event) {
 
             event.preventDefault();
+
+            const nameInput = messageForm.querySelector(
+                'input[type="text"]'
+            );
+
+            const messageInput = messageForm.querySelector(
+                "textarea"
+            );
+
+            if (!nameInput || !messageInput) return;
 
             const name = nameInput.value.trim();
             const message = messageInput.value.trim();
 
             if (!name || !message) {
-                status.textContent = "Vui lòng nhập đầy đủ thông tin.";
+
+                if (messageStatus) {
+                    messageStatus.textContent =
+                        "Please complete all fields.";
+                }
+
                 return;
             }
 
-            const text =
-                "NEW WEBSITE MESSAGE\n\n" +
-                "Name: " + name + "\n\n" +
-                "Message: " + message + "\n\n" +
-                "From: Nguyen Le Thanh Loc Personal Website";
-
-            /* COPY MESSAGE */
-
-            if (navigator.clipboard && window.isSecureContext) {
-
-                navigator.clipboard.writeText(text)
-
-                    .then(function () {
-
-                        status.textContent =
-                            "Đã sao chép lời nhắn. Hãy dán vào Telegram để gửi.";
-
-                        window.open(
-                            "https://t.me/reisenauerjenna",
-                            "_blank",
-                            "noopener"
-                        );
-
-                    })
-
-                    .catch(function () {
-
-                        status.textContent =
-                            "Không thể sao chép. Vui lòng thử lại.";
-
-                    });
-
-            } else {
-
-                status.textContent =
-                    "Trình duyệt không hỗ trợ sao chép. Hãy mở Telegram và gửi thủ công.";
-
-                window.open(
-                    "https://t.me/reisenauerjenna",
-                    "_blank",
-                    "noopener"
-                );
-
+            if (messageStatus) {
+                messageStatus.textContent =
+                    "Opening Telegram...";
             }
 
+            // Mở Telegram cá nhân
+            const telegramURL =
+                "https://t.me/reisenauerjenna";
+
+            window.open(
+                telegramURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
         });
-
-    }
-
-    /* =====================================
-       DOM READY
-    ===================================== */
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            initFloatingContact,
-            { once: true }
-        );
-
-    } else {
-
-        initFloatingContact();
 
     }
 
 })();
 
 
+</script>
 
 
+<script>
+/* =========================================
+   STANDALONE CLOCK
+   GITHUB PAGES / IPHONE
+========================================= */
+(function () {
+    "use strict";
+
+    function startClock() {
+        const clockTime = document.getElementById("current-time");
+        const clockDate = document.getElementById("current-date");
+
+        if (!clockTime || !clockDate) {
+            console.error("Không tìm thấy phần tử đồng hồ (#current-time / #current-date).");
+            return;
+        }
+
+        const timeFormatter = new Intl.DateTimeFormat("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+        });
+
+        const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            weekday: "long",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+
+        function updateClock() {
+            const now = new Date();
+            clockTime.textContent = timeFormatter.format(now);
+            clockDate.textContent = dateFormatter.format(now).toUpperCase();
+        }
+
+        // Hiển thị ngay, không chờ đến tick đầu tiên.
+        updateClock();
+
+        // Dọn bộ đếm cũ nếu script được khởi chạy lại.
+        if (window.__websiteClockTimer) {
+            clearInterval(window.__websiteClockTimer);
+        }
+
+        window.__websiteClockTimer = window.setInterval(updateClock, 1000);
+
+        // Đồng bộ lại sau khi quay về tab hoặc khôi phục trang trên iPhone.
+        document.addEventListener("visibilitychange", updateClock);
+        window.addEventListener("pageshow", updateClock);
+        window.addEventListener("focus", updateClock);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startClock, { once: true });
+    } else {
+        startClock();
+    }
+})();
 </script>
 
 </body>

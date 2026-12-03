@@ -1127,6 +1127,196 @@ body {
     }
 }
 
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 28px 10px 15px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.5);
+}
+
+/* =================================
+   BACK TO TOP
+================================= */
+
+.back-top {
+    position: fixed;
+    right: 17px;
+    bottom: 20px;
+    width: 39px;
+    height: 39px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(100,190,255,.4);
+    border-radius: 50%;
+    color: white;
+    background: rgba(3,20,43,.9);
+    text-decoration: none;
+    font-size: 18px;
+    z-index: 10;
+    transition: .3s;
+}
+
+.back-top:hover {
+    background: #087bdb;
+    transform: translateY(-4px);
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from { width: 0; }
+    to { width: var(--progress); }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width:600px) {
+
+    .welcome-content {
+        padding: 22px 13px;
+        transform: translateY(50px);
+    }
+
+    .welcome-avatar {
+        width: 68px;
+        height: 68px;
+    }
+
+    .welcome-title {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .welcome-name {
+        font-size: 16px;
+    }
+
+    .welcome-subtitle,
+    .welcome-description {
+        font-size: 11px;
+    }
+
+    .welcome-footer {
+        font-size: 8px;
+    }
+
+    .container {
+        width: 92%;
+        padding-top: 78px;
+    }
+
+    .profile-header {
+        padding: 27px 15px;
+    }
+
+    .profile-avatar {
+        width: 95px;
+        height: 95px;
+    }
+
+    .profile-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .profile-intro {
+        font-size: 12px;
+    }
+
+    .section-card {
+        padding: 20px 16px;
+    }
+
+    .section-title {
+        font-size: 13px;
+    }
+
+    .info-list,
+    .interest-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .info-item {
+        padding: 12px 10px;
+    }
+
+    .info-value {
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 7px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .music-control {
+        top: 12px;
+        right: 12px;
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .music-card {
+        max-width: 360px;
+        padding: 25px 18px;
+    }
+}
+
+@media(max-width:340px) {
+    .welcome-title {
+        font-size: 11px;
+    }
+
+    .welcome-name {
+        font-size: 15px;
+    }
+
+    .info-list,
+    .interest-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .music-card,
+    .music-icon {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 

@@ -1317,6 +1317,111 @@ footer {
     }
 }
 
+/* =========================================
+   THANK YOU FOR VISITING
+   GLASS FRAME - DARK BLUE / CYAN
+========================================= */
+
+.ending {
+    position: relative;
+    width: calc(100% - 36px);
+    max-width: 900px;
+    margin: 45px auto 25px;
+    padding: 45px 25px 35px;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    background: rgba(4, 19, 39, 0.58);
+
+    border: 1px solid rgba(80, 174, 235, 0.45);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 20px rgba(35, 145, 225, 0.12),
+        inset 0 0 25px rgba(45, 135, 210, 0.07);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    overflow: hidden;
+}
+
+/* ÁNH SÁNG VIỀN */
+
+.ending::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(105, 205, 255, 0.65),
+        transparent 40%,
+        rgba(70, 150, 230, 0.35),
+        transparent
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+/* NỘI DUNG */
+
+.ending > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* TIÊU ĐỀ */
+
+.ending h2,
+.ending h3 {
+    color: #9BDFFF;
+    letter-spacing: 3px;
+}
+
+/* MÔ TẢ */
+
+.ending p {
+    line-height: 1.9;
+}
+
+/* SOCIAL BUTTONS */
+
+.ending a {
+    transition: 0.3s ease;
+}
+
+.ending a:hover {
+    box-shadow: 0 0 18px rgba(80, 190, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .ending {
+        width: calc(100% - 28px);
+        padding: 35px 16px 28px;
+        margin: 35px auto 20px;
+        border-radius: 20px;
+    }
+
+    .ending h2 {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+}
+
+
 </style>
 </head>
 

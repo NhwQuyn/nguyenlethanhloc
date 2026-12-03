@@ -6757,23 +6757,14 @@ closeButton.addEventListener("click", () => {
 
 
 
+
 /* =========================================
-   MY SKILL - DETAIL PAGE SYSTEM
+   MY SKILL - SHARED PERSONAL DETAIL PAGE
 ========================================= */
 
 (() => {
-
     const skillSection = document.getElementById("skill");
-    const detailPage = document.getElementById("skill-detail-page");
-    const detailTitle = document.getElementById("skill-detail-title");
-    const detailContent = document.getElementById("skill-detail-content");
-    const closeButton = document.getElementById("skill-detail-close");
-
-    if (!skillSection || !detailPage || !detailTitle ||
-        !detailContent || !closeButton) {
-        console.error("MY SKILL: Missing required HTML elements.");
-        return;
-    }
+    if (!skillSection) return;
 
     const skillData = {
 
@@ -6888,72 +6879,39 @@ closeButton.addEventListener("click", () => {
 
     };
 
-    let previousBodyOverflow = "";
-
-    /* OPEN DETAIL PAGE */
-
     function openSkillDetail(skillId) {
-
         const data = skillData[skillId];
-
         if (!data) return;
 
-        detailTitle.textContent = data.title;
+        const content = data.sections.map(section => {
 
-        detailContent.innerHTML = data.sections.map(section => {
-
-            const items = section.items
-                ? `<ul class="detail-list">
-                    ${section.items.map(item =>
-                        `<li>${item}</li>`
-                    ).join("")}
+            const body = section.items
+                ? `<ul>
+                    ${section.items.map(item => `<li>${item}</li>`).join("")}
                    </ul>`
                 : `<p>${section.text}</p>`;
 
             return `
-                <section class="detail-section">
+                <section>
                     <h3>${section.heading}</h3>
-                    ${items}
+                    ${body}
                 </section>
             `;
 
         }).join("");
 
-        previousBodyOverflow = document.body.style.overflow;
-
-        detailPage.classList.add("active");
-        detailPage.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-        detailPage.querySelector(".detail-container").scrollTop = 0;
-
-        closeButton.focus();
-
+        // Sử dụng chung View Details với PERSONAL INFORMATION.
+        openDetailPage({
+            label: "04 / MY SKILL",
+            title: data.title,
+            subtitle: "SKILL PROFILE",
+            icon: "💻",
+            content: content
+        });
     }
 
-    /* CLOSE DETAIL PAGE */
-
-    function closeSkillDetail() {
-
-        detailPage.classList.remove("active");
-        detailPage.setAttribute("aria-hidden", "true");
-
-        document.body.style.overflow = previousBodyOverflow;
-
-        detailContent.innerHTML = "";
-
-        const firstCard = skillSection.querySelector(".info-item");
-
-        if (firstCard) {
-            firstCard.focus({ preventScroll: true });
-        }
-
-    }
-
-    /* CARD CLICK */
-
-    skillSection.addEventListener("click", function(event) {
+    // Xử lý sự kiện nhấn vào từng thẻ MY SKILL.
+    skillSection.addEventListener("click", event => {
 
         const card = event.target.closest(".info-item[data-skill]");
 
@@ -6963,24 +6921,8 @@ closeButton.addEventListener("click", () => {
 
     });
 
-    /* CLOSE BUTTON */
-
-    closeButton.addEventListener("click", closeSkillDetail);
-
-    /* KEYBOARD ESCAPE */
-
-    document.addEventListener("keydown", function(event) {
-
-        if (
-            event.key === "Escape" &&
-            detailPage.classList.contains("active")
-        ) {
-            closeSkillDetail();
-        }
-
-    });
-
 })();
+
 
 
 

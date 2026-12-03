@@ -6257,7 +6257,27 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
    OPEN DETAIL PAGE
 ================================= */
 
-function openDetailPage(type) {
+window.openDetailPage = function(type) {
+
+    const page = detailPages[type];
+
+    if (!page) {
+        console.error("Không tìm thấy nội dung:", type);
+        return;
+    }
+
+    // Mở tab mới ngay trong thao tác nhấn nút
+    const newTab = window.open("", "_blank");
+
+    if (!newTab) {
+        alert("Trình duyệt đang chặn tab mới. Hãy cho phép mở cửa sổ mới.");
+        return;
+    }
+
+    // Giữ nguyên phần tạo pageHTML hiện tại
+    // và phần newTab.document.write(pageHTML)
+    // trong hàm cũ của bạn.
+};
 
     const page = detailPages[type];
     if (!page) return;

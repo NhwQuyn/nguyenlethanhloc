@@ -1137,17 +1137,15 @@ footer {
 
 
 
+
 /* =========================================
-   04 / MY SKILL
-   ABOUT ME MATCH - DARK BLUE CYAN
+   MY SKILL - LEARNING PROGRESS
 ========================================= */
 
 #skill {
     background: transparent;
     position: relative;
 }
-
-/* SECTION TITLE */
 
 #skill .section-title {
     color: #9FCDEC !important;
@@ -1160,390 +1158,108 @@ footer {
     text-shadow: none;
 }
 
-/* =========================================
-   SKILL GRID - 2 COLUMNS / 2 ROWS
-========================================= */
-
-#skill .info-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    width: 100%;
-}
-
-/* =========================================
-   SKILL CARDS
-========================================= */
-
-#skill .info-item {
-    position: relative;
-    display: block;
-    width: 100%;
-    min-width: 0;
-    text-align: left;
-    cursor: pointer;
-
-    padding: 18px;
-    margin-bottom: 0;
-
-    background: linear-gradient(
-        135deg,
-        #0A203A,
-        #050F1E
-    );
-
-    border: 1px solid rgba(96,192,255,.22);
-    border-radius: 16px;
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    box-shadow: 0 8px 24px rgba(0,0,0,.25);
-
-    transition: all .35s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-#skill .info-item:hover {
-    transform: translateY(-4px);
-
-    background: linear-gradient(
-        135deg,
-        #102D4B,
-        #07182B
-    );
-
-    border-color: #60C0FF;
-
-    box-shadow:
-        0 12px 30px rgba(0,0,0,.3),
-        0 0 18px rgba(96,192,255,.13);
-}
-
-#skill .info-item:focus-visible {
-    outline: 2px solid #74D0FF;
-    outline-offset: 4px;
-}
-
-/* SKILL NAME */
-
-#skill .info-label {
-    color: #74D0FF !important;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .7px;
-    margin-bottom: 8px;
-}
-
-/* SKILL DESCRIPTION */
-
-#skill .info-value {
-    color: #FFFFFF !important;
+.skill-progress-intro {
+    color: #AFC4D9;
     font-size: 12px;
     line-height: 1.7;
+    margin: 0 0 20px;
 }
 
-/* VIEW DETAILS */
+.skill-progress-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+    width: 100%;
+}
 
-#skill .info-open {
-    display: inline-block;
-    margin-top: 14px;
+.skill-progress-item {
+    padding: 16px 18px;
+    background: linear-gradient(
+        135deg,
+        rgba(10,32,58,.92),
+        rgba(5,15,30,.96)
+    );
+    border: 1px solid rgba(96,192,255,.22);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
 
-    color: #74D0FF !important;
+.skill-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+.skill-progress-name {
+    color: #EAF6FF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.skill-progress-value {
+    color: #74D0FF;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: .7px;
-
-    transition: all .3s ease;
+    white-space: nowrap;
 }
 
-#skill .info-item:hover .info-open {
-    color: #74D0FF !important;
-    letter-spacing: 1px;
-}
-
-/* =========================================
-   DETAIL OVERLAY
-========================================= */
-
-#skill-detail-page {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-
-    display: none;
-    align-items: center;
-    justify-content: center;
-
-    padding: 18px;
-
-    background:
-        radial-gradient(
-            ellipse at top,
-            rgba(28,75,115,.15),
-            transparent 65%
-        ),
-        rgba(3,12,24,.98);
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    overflow-y: auto;
-}
-
-#skill-detail-page.active {
-    display: flex;
-}
-
-/* DETAIL CONTAINER */
-
-#skill-detail-page .detail-container {
-    position: relative;
-
+.skill-progress-track {
     width: 100%;
-    max-width: 620px;
-    max-height: 75vh;
-
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-
-    padding: 23px;
-
-    background: linear-gradient(
-        145deg,
-        #091C32,
-        #040D1A
-    );
-
-    border: 1px solid rgba(96,192,255,.3);
-    border-radius: 18px;
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.45),
-        0 0 22px rgba(96,192,255,.08);
-
-    animation: skillDetailEnter .35s ease both;
+    height: 8px;
+    overflow: hidden;
+    background: rgba(148,177,205,.16);
+    border-radius: 20px;
 }
 
-/* DETAIL ANIMATION */
-
-@keyframes skillDetailEnter {
-    from {
-        opacity: 0;
-        transform: translateY(18px) scale(.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* DETAIL HEADING */
-
-#skill-detail-page .detail-heading {
-    color: #74D0FF;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-/* DETAIL TITLE */
-
-#skill-detail-page .detail-title {
-    margin-top: 18px;
-    margin-bottom: 16px;
-
-    color: #74D0FF;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .8px;
-    line-height: 1.5;
-}
-
-/* DETAIL LINE */
-
-#skill-detail-page .detail-line {
-    width: 100%;
-    height: 2px;
-    margin-bottom: 24px;
-
+.skill-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
     background: linear-gradient(
         90deg,
-        #60C0FF,
-        rgba(96,192,255,.05)
+        #258ACB,
+        #74D0FF
     );
-
-    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(96,192,255,.35);
+    transition: width 1.1s ease;
 }
 
-/* =========================================
-   DETAIL CONTENT
-========================================= */
-
-#skill-detail-content {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-#skill-detail-content .detail-section h3 {
-    color: #74D0FF;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .6px;
-    margin-bottom: 10px;
-}
-
-#skill-detail-content .detail-section p {
-    color: #FFFFFF;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
-#skill-detail-content .detail-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    padding: 0;
-    margin: 0;
-
-    list-style: none;
-}
-
-#skill-detail-content .detail-list li {
-    position: relative;
-    padding-left: 20px;
-
-    color: #FFFFFF;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-#skill-detail-content .detail-list li::before {
-    content: "✦";
-    position: absolute;
-    left: 0;
-    color: #74D0FF;
-}
-
-/* CLOSE BUTTON */
-
-#skill-detail-page .detail-close {
+.skill-progress-status {
     display: block;
-    width: 100%;
-
-    margin-top: 24px;
-    padding: 12px;
-
-    color: #74D0FF;
-    background: rgba(96,192,255,.07);
-
-    border: 1px solid rgba(96,192,255,.35);
-    border-radius: 11px;
-
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .8px;
-
-    cursor: pointer;
-    transition: all .3s ease;
+    margin-top: 8px;
+    color: #91A9C0;
+    font-size: 11px;
 }
 
-#skill-detail-page .detail-close:hover {
-    color: #07182B;
-    background: #74D0FF;
-    border-color: #74D0FF;
-
-    box-shadow: 0 0 18px rgba(96,192,255,.3);
-}
-
-/* SCROLLBAR */
-
-#skill-detail-page .detail-container::-webkit-scrollbar {
-    width: 5px;
-}
-
-#skill-detail-page .detail-container::-webkit-scrollbar-thumb {
-    background: rgba(96,192,255,.5);
-    border-radius: 10px;
-}
-
-/* =========================================
-   MOBILE - IPHONE
-   KEEP 2 COLUMNS
-========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
-
     #skill .section-title {
         font-size: 13px;
     }
 
-    #skill .info-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    #skill .info-item {
-        width: 100%;
+    .skill-progress-item {
         padding: 14px;
-        margin-bottom: 0;
-        border-radius: 13px;
+        border-radius: 12px;
     }
 
-    #skill .info-label {
-        font-size: 12px;
-    }
-
-    #skill .info-value {
-        font-size: 12px;
-    }
-
-    #skill .info-open {
-        font-size: 12px;
-    }
-
-    #skill .info-item:hover {
-        transform: translateY(-2px);
-    }
-
-    #skill-detail-page {
-        padding: 16px;
-    }
-
-    #skill-detail-page .detail-container {
-        width: 100%;
-        max-width: 400px;
-        max-height: 75vh;
-
-        padding: 19px;
-        border-radius: 16px;
-    }
-
-    #skill-detail-page .detail-title {
-        font-size: 13px;
-    }
-
-    #skill-detail-content .detail-section h3,
-    #skill-detail-content .detail-section p,
-    #skill-detail-content .detail-list li {
+    .skill-progress-name {
         font-size: 12px;
     }
 }
 
-/* ACCESSIBILITY */
+/* REDUCE MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-    #skill *,
-    #skill-detail-page * {
-        animation: none !important;
-        transition: none !important;
+    #skill .skill-progress-fill {
+        transition: none;
     }
 }
+
 
 
 
@@ -2762,73 +2478,103 @@ WELCOME TO MY WORLD!
 
     
 
+
 <section class="section-card" id="skill">
 
     <h2 class="section-title">
         <span>04 /</span> MY SKILL
     </h2>
 
-    <div class="info-list">
+    <p class="skill-progress-intro">
+        Theo dõi quá trình học tập và rèn luyện các kỹ năng công nghệ thông tin.
+    </p>
 
-        <button class="info-item" type="button" data-skill="web">
-            <div class="info-label">WEB DEVELOPMENT</div>
-            <div class="info-value">Website Design &amp; Development</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-        </button>
+    <div class="skill-progress-list">
 
-        <button class="info-item" type="button" data-skill="programming">
-            <div class="info-label">PROGRAMMING</div>
-            <div class="info-value">Programming Fundamentals</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-        </button>
+        <div class="skill-progress-item">
+            <div class="skill-progress-heading">
+                <span class="skill-progress-name">WEB DEVELOPMENT</span>
+                <span class="skill-progress-value">65%</span>
+            </div>
 
-        <button class="info-item" type="button" data-skill="uiux">
-            <div class="info-label">UI / UX DESIGN</div>
-            <div class="info-value">User Interface &amp; Experience</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-        </button>
+            <div class="skill-progress-track"
+                 role="progressbar"
+                 aria-label="Web Development"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="65">
+                <span class="skill-progress-fill" data-progress="65"></span>
+            </div>
 
-        <button class="info-item" type="button" data-skill="technology">
-            <div class="info-label">TECHNOLOGY</div>
-            <div class="info-value">Digital Technology &amp; AI</div>
-            <span class="info-open">VIEW DETAILS ↗</span>
-        </button>
+            <span class="skill-progress-status">
+                Đang học và thực hành xây dựng website
+            </span>
+        </div>
+
+        <div class="skill-progress-item">
+            <div class="skill-progress-heading">
+                <span class="skill-progress-name">PROGRAMMING</span>
+                <span class="skill-progress-value">40%</span>
+            </div>
+
+            <div class="skill-progress-track"
+                 role="progressbar"
+                 aria-label="Programming"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="40">
+                <span class="skill-progress-fill" data-progress="40"></span>
+            </div>
+
+            <span class="skill-progress-status">
+                Đang củng cố tư duy và kiến thức lập trình
+            </span>
+        </div>
+
+        <div class="skill-progress-item">
+            <div class="skill-progress-heading">
+                <span class="skill-progress-name">UI / UX DESIGN</span>
+                <span class="skill-progress-value">45%</span>
+            </div>
+
+            <div class="skill-progress-track"
+                 role="progressbar"
+                 aria-label="UI / UX Design"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="45">
+                <span class="skill-progress-fill" data-progress="45"></span>
+            </div>
+
+            <span class="skill-progress-status">
+                Đang tìm hiểu bố cục và trải nghiệm người dùng
+            </span>
+        </div>
+
+        <div class="skill-progress-item">
+            <div class="skill-progress-heading">
+                <span class="skill-progress-name">TECHNOLOGY</span>
+                <span class="skill-progress-value">55%</span>
+            </div>
+
+            <div class="skill-progress-track"
+                 role="progressbar"
+                 aria-label="Technology"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="55">
+                <span class="skill-progress-fill" data-progress="55"></span>
+            </div>
+
+            <span class="skill-progress-status">
+                Đang khám phá công nghệ số và AI
+            </span>
+        </div>
 
     </div>
 
 </section>
 
-
-<!-- =================================
-     MY SKILL DETAIL PAGE
-================================= -->
-
-<div id="skill-detail-page" aria-hidden="true">
-
-    <div class="detail-container">
-
-        <div class="detail-top">
-            <span class="detail-heading">04 / MY SKILL</span>
-        </div>
-
-        <h2 class="detail-title" id="skill-detail-title">
-            WEB DEVELOPMENT
-        </h2>
-
-        <div class="detail-line"></div>
-
-        <div id="skill-detail-content"></div>
-
-        <button
-            type="button"
-            class="detail-close"
-            id="skill-detail-close">
-            ❎ ĐÓNG TAB
-        </button>
-
-    </div>
-
-</div>
 
     
 <section class="section-card" id="goals">
@@ -6758,168 +6504,74 @@ closeButton.addEventListener("click", () => {
 
 
 
+
 /* =========================================
-   MY SKILL - SHARED PERSONAL DETAIL PAGE
+   MY SKILL - LEARNING PROGRESS BARS
 ========================================= */
 
 (() => {
     const skillSection = document.getElementById("skill");
+
     if (!skillSection) return;
 
-    const skillData = {
+    const progressBars = skillSection.querySelectorAll(
+        ".skill-progress-fill"
+    );
 
-        web: {
-            title: "WEB DEVELOPMENT",
-            sections: [
-                {
-                    heading: "01 / OVERVIEW",
-                    text: "Web Development là lĩnh vực xây dựng và phát triển website, bao gồm thiết kế giao diện, xây dựng cấu trúc nội dung, lập trình chức năng và tối ưu khả năng hiển thị trên nhiều thiết bị."
-                },
-                {
-                    heading: "02 / CORE KNOWLEDGE",
-                    items: [
-                        "HTML – Xây dựng cấu trúc và nội dung website.",
-                        "CSS – Thiết kế giao diện, màu sắc và bố cục.",
-                        "JavaScript – Xây dựng các chức năng tương tác.",
-                        "Responsive Design – Tối ưu website trên nhiều kích thước màn hình."
-                    ]
-                },
-                {
-                    heading: "03 / DEVELOPMENT",
-                    text: "Tìm hiểu quy trình xây dựng website từ ý tưởng đến giao diện hoàn chỉnh. Tập trung vào khả năng tổ chức nội dung, thiết kế trải nghiệm và phát triển chức năng."
-                },
-                {
-                    heading: "04 / PERSONAL DIRECTION",
-                    text: "Tiếp tục trau dồi kiến thức HTML, CSS và JavaScript, hướng đến khả năng tự xây dựng và hoàn thiện những dự án website cá nhân."
-                }
-            ]
-        },
+    const animateProgress = () => {
 
-        programming: {
-            title: "PROGRAMMING",
-            sections: [
-                {
-                    heading: "01 / OVERVIEW",
-                    text: "Programming là quá trình sử dụng ngôn ngữ lập trình để xây dựng chương trình, xử lý dữ liệu và phát triển các chức năng phục vụ những mục đích khác nhau."
-                },
-                {
-                    heading: "02 / CORE KNOWLEDGE",
-                    items: [
-                        "Programming Logic – Tư duy logic và giải quyết vấn đề.",
-                        "Algorithms – Tìm hiểu thuật toán cơ bản.",
-                        "Variables & Functions – Biến và hàm.",
-                        "Problem Solving – Phân tích và xử lý vấn đề."
-                    ]
-                },
-                {
-                    heading: "03 / LEARNING",
-                    text: "Từng bước tìm hiểu cách chương trình vận hành, cách tổ chức mã nguồn và cách sử dụng ngôn ngữ lập trình để giải quyết những bài toán thực tế."
-                },
-                {
-                    heading: "04 / PERSONAL DIRECTION",
-                    text: "Phát triển tư duy lập trình, nâng cao khả năng phân tích và tiếp tục khám phá những ngôn ngữ lập trình mới."
-                }
-            ]
-        },
+        progressBars.forEach(bar => {
 
-        uiux: {
-            title: "UI / UX DESIGN",
-            sections: [
-                {
-                    heading: "01 / OVERVIEW",
-                    text: "UI/UX Design là lĩnh vực tập trung vào việc thiết kế giao diện trực quan và xây dựng trải nghiệm sử dụng thuận tiện, dễ hiểu và nhất quán cho người dùng."
-                },
-                {
-                    heading: "02 / CORE KNOWLEDGE",
-                    items: [
-                        "UI Design – Thiết kế giao diện người dùng.",
-                        "UX Design – Nghiên cứu trải nghiệm người dùng.",
-                        "Layout – Bố cục và sắp xếp nội dung.",
-                        "Color & Typography – Màu sắc và kiểu chữ.",
-                        "Interaction – Tương tác và phản hồi giao diện."
-                    ]
-                },
-                {
-                    heading: "03 / DESIGN APPROACH",
-                    text: "Quan tâm đến sự hài hòa giữa thẩm mỹ và khả năng sử dụng. Mỗi thành phần giao diện cần có mục đích rõ ràng và mang lại trải nghiệm trực quan."
-                },
-                {
-                    heading: "04 / PERSONAL DIRECTION",
-                    text: "Tiếp tục tìm hiểu nguyên tắc thiết kế hiện đại, nâng cao khả năng phối hợp màu sắc, bố cục và xây dựng trải nghiệm kỹ thuật số."
-                }
-            ]
-        },
+            const value = Math.max(
+                0,
+                Math.min(100, Number(bar.dataset.progress) || 0)
+            );
 
-        technology: {
-            title: "TECHNOLOGY",
-            sections: [
-                {
-                    heading: "01 / OVERVIEW",
-                    text: "Technology là lĩnh vực khám phá sự phát triển của công nghệ số, các nền tảng kỹ thuật hiện đại và những ứng dụng đang góp phần thay đổi cuộc sống."
-                },
-                {
-                    heading: "02 / CORE KNOWLEDGE",
-                    items: [
-                        "Digital Technology – Công nghệ kỹ thuật số.",
-                        "Artificial Intelligence – Trí tuệ nhân tạo (AI).",
-                        "Internet – Mạng Internet và các nền tảng trực tuyến.",
-                        "Innovation – Những xu hướng công nghệ mới."
-                    ]
-                },
-                {
-                    heading: "03 / EXPLORATION",
-                    text: "Chủ động tìm hiểu các công nghệ mới, quan sát cách chúng được ứng dụng và khám phá những khả năng mà công nghệ mang lại."
-                },
-                {
-                    heading: "04 / PERSONAL DIRECTION",
-                    text: "Mở rộng kiến thức về công nghệ thông tin, trí tuệ nhân tạo và khả năng ứng dụng công nghệ trong học tập cũng như các dự án cá nhân."
-                }
-            ]
-        }
+            bar.style.width = value + "%";
+
+            const track = bar.closest('[role="progressbar"]');
+
+            if (track) {
+                track.setAttribute(
+                    "aria-valuenow",
+                    String(value)
+                );
+            }
+
+        });
 
     };
 
-    function openSkillDetail(skillId) {
-        const data = skillData[skillId];
-        if (!data) return;
+    if ("IntersectionObserver" in window) {
 
-        const content = data.sections.map(section => {
+        const observer = new IntersectionObserver(
+            (entries, currentObserver) => {
 
-            const body = section.items
-                ? `<ul>
-                    ${section.items.map(item => `<li>${item}</li>`).join("")}
-                   </ul>`
-                : `<p>${section.text}</p>`;
+                entries.forEach(entry => {
 
-            return `
-                <section>
-                    <h3>${section.heading}</h3>
-                    ${body}
-                </section>
-            `;
+                    if (entry.isIntersecting) {
 
-        }).join("");
+                        animateProgress();
 
-        // Sử dụng chung View Details với PERSONAL INFORMATION.
-        openDetailPage({
-            label: "04 / MY SKILL",
-            title: data.title,
-            subtitle: "SKILL PROFILE",
-            icon: "💻",
-            content: content
-        });
+                        currentObserver.disconnect();
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.2
+            }
+        );
+
+        observer.observe(skillSection);
+
+    } else {
+
+        animateProgress();
+
     }
-
-    // Xử lý sự kiện nhấn vào từng thẻ MY SKILL.
-    skillSection.addEventListener("click", event => {
-
-        const card = event.target.closest(".info-item[data-skill]");
-
-        if (!card || !skillSection.contains(card)) return;
-
-        openSkillDetail(card.dataset.skill);
-
-    });
 
 })();
 
